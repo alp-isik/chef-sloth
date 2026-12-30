@@ -106,8 +106,8 @@ test('the filter that is on is marked, and with a part also the word of its sect
 
 test('"All" has every button, and a word only the parts of its section', () => {
   const drinks = ['Coffee', 'Matcha and tea', 'Treats', 'Syrups and sauces']
-  expect(inRow(open(''))).toHaveLength(12)
-  expect(inRow(open('bolognese'))).toHaveLength(12)
+  expect(inRow(open(''))).toHaveLength(15)
+  expect(inRow(open('bolognese'))).toHaveLength(15)
   expect(inRow(open('', 'kind=drink'))).toEqual(drinks)
   expect(inRow(open('', 'kind=drink&group=Coffee'))).toEqual(drinks)
   expect(inRow(open('', 'kind=dessert'))).toEqual(['From the oven', 'No oven'])

@@ -70,8 +70,8 @@ test('the number on each filter is the number of tiles that it shows, also 0', (
   for (const choice of choices) {
     for (const allergies of [[], ['milk'], ['eggs', 'wheat']]) {
       const kinds = listKinds(pages, listFittingPages(pages, { allergies, ...choice }))
-      // Four words and twelve buttons.
-      expect(kinds).toHaveLength(16)
+      // Four words and fifteen buttons.
+      expect(kinds).toHaveLength(19)
       for (const filter of kinds) {
         const { tiles } = findFor(allergies, { filter, ...choice })
         expect(filter.count, filter.label).toBe(tiles.length)

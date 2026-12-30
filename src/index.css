@@ -491,8 +491,13 @@
       max-width: none;
     }
 
+    /* At 360 px the start of the fourth button shows, so the row says that it goes on. */
     .kinds a {
-      padding-inline: 0.9375rem;
+      padding-inline: 0.8125rem;
+    }
+
+    .kinds .count {
+      margin-left: 0.375rem;
     }
 
     /* On a phone the recipe gets the whole screen while somebody cooks. */
