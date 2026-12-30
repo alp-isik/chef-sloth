@@ -46,6 +46,10 @@ export function BackIcon() {
   return <Icon path="M15 5l-7 7 7 7" />
 }
 
+export function ForwardIcon() {
+  return <Icon path="M9 5l7 7-7 7" />
+}
+
 // The share sign of a phone: out of the box and up.
 export function SendIcon() {
   return <Icon path="M12 15V3.5M7.5 8L12 3.5L16.5 8M8 11.5H5.5v9h13v-9H16" />

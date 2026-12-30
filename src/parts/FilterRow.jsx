@@ -4,6 +4,7 @@
 
 import { useEffect, useRef } from 'react'
 import { PageLink } from './PageLink.jsx'
+import { RowArrows } from './RowArrows.jsx'
 
 export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
   const rowRef = useRef(null)
@@ -26,6 +27,14 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
       row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2
     }
   }, [chosen?.label])
+
+  // The browser may leave a pill under an arrow when the keyboard gets there. Not for a press: the pill would move away
+  // under the mouse.
+  function showWhole({ target }) {
+    if (target.matches(':focus-visible')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+  }
 
   // The filter that is on is the "page". With a part of a section on, the word of that section is marked too.
   const markOf = ({ label, section, isWord }) => {
@@ -61,13 +70,16 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
           <li key={word.label}>{linkTo(word)}</li>
         ))}
       </ul>
-      <ul ref={rowRef} className="kinds sideways">
-        {parts.map((filter, index) => (
-          <li key={filter.label} className={isNewSection(index) ? 'new-section' : undefined}>
-            {linkTo(filter)}
-          </li>
-        ))}
-      </ul>
+      <div className="kinds-line">
+        <ul ref={rowRef} className="kinds sideways" onFocus={showWhole}>
+          {parts.map((filter, index) => (
+            <li key={filter.label} className={isNewSection(index) ? 'new-section' : undefined}>
+              {linkTo(filter)}
+            </li>
+          ))}
+        </ul>
+        <RowArrows rowRef={rowRef} content={chosen?.section} />
+      </div>
     </>
   )
 }

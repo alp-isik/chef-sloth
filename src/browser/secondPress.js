@@ -8,7 +8,7 @@ const NEAR_PX = 40
 let lastPress = null
 let pressThatMoved = null
 
-// address.js calls this each time that something else comes in view.
+// address.js calls this each time that something else comes in view, and RowArrows.jsx when its arrow goes away.
 export function noteMove() {
   pressThatMoved = lastPress
 }

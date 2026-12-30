@@ -174,7 +174,7 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 - `src/browser/`: what the app asks of the browser, such as the address, the theme and what the phone remembers.
 - `src/index.css`: the colors and the look of all pages. A large part has a file of its own in `src/parts/`.
 - `src/amounts/`: the math of the servings.
-- `src/kinds.js`: the kinds, the kitchens of the dishes, the groups and the versions of the drinks, their order on the page, the filters of the list, and the split of the list in its parts. `src/parts/FilterRow.jsx` shows the filters.
+- `src/kinds.js`: the kinds, the kitchens of the dishes, the groups and the versions of the drinks, their order on the page, the filters of the list, and the split of the list in its parts. `src/parts/FilterRow.jsx` shows the filters, and `src/parts/RowArrows.jsx` the arrows of their row for a mouse. `src/rowSteps.js` is the math of one press.
 - `src/wall.js`: which tiles of the list are large.
 - `src/pickForMe.js`: what "Just pick for me" can pick. `src/parts/PickForMe.jsx` is its button and the roll.
 - `src/laziness.js`: the stops of the slider, and which recipes fit each one.
