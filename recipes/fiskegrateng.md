@@ -2,7 +2,7 @@
 
 also: Norwegian fish and macaroni bake
 kind: dish
-group: Other
+group: Northern European
 about: Soft and mild inside, golden and crisp on top
 servings: 4
 work: 20 min

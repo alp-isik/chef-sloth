@@ -62,7 +62,20 @@ test('the numbers of the words add up to "All", and those of the parts to their 
 })
 
 test.each([
-  ['Food', ['Breakfast', 'Turkish', 'Italian', 'American and Mexican', 'Asian', 'More dishes']],
+  [
+    'Food',
+    [
+      'Breakfast',
+      'Turkish',
+      'Italian',
+      'Greek and Middle Eastern',
+      'Indian',
+      'Asian',
+      'Mexican',
+      'American',
+      'Northern European',
+    ],
+  ],
   ['Desserts', ['From the oven', 'No oven']],
   ['Drinks', ['Coffee', 'Matcha and tea', 'Treats', 'Syrups and sauces']],
 ])('the parts of %s, and each recipe of a part is in it', (label, expected) => {
@@ -101,6 +114,9 @@ test.each([
   ['pizza', '', 'All'],
   ['drink', 'Treats', 'Drinks'],
   ['dish', 'Asian', 'Food'],
+  // Old links to the kitchens before the split.
+  ['dish', 'American and Mexican', 'Food'],
+  ['dish', 'Other', 'Food'],
   ['dish', 'Coffee', 'Food'],
   ['dessert', 'No oven', 'Desserts'],
 ])('the address kind=%s group=%s chooses %s', (kind, group, expected) => {
@@ -126,7 +142,7 @@ test('pictures come first, and then the order of the kinds and the groups', () =
 })
 
 test('the kitchens stay mixed in what a search finds', () => {
-  const soup = { name: 'A soup', kind: 'dish', group: 'Other', picture: 'soup' }
+  const soup = { name: 'A soup', kind: 'dish', group: 'Indian', picture: 'soup' }
   expect(sortForWall([soup, BEANS])).toEqual([soup, BEANS])
 })
 

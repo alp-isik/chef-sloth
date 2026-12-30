@@ -265,7 +265,7 @@ describe('a mistake gets its line and what to do', () => {
     [
       DISH,
       'kind: dish\ngroup: Thai',
-      '4: A dish needs a group, such as "group: Turkish". The groups are: Turkish, Italian, American and Mexican, Asian, Other.',
+      '4: A dish needs a group, such as "group: Turkish". The groups are: Turkish, Italian, Greek and Middle Eastern, Indian, Asian, Mexican, American, Northern European.',
     ],
     [DISH, 'kind: dish\ngroup: Coffee', '4: A dish needs a group'],
     [DISH, 'kind: drink\ngroup: Turkish', '4: A drink needs a group'],
@@ -305,7 +305,7 @@ describe('a mistake gets its line and what to do', () => {
 
   test('a file with no ingredients and steps', () => {
     const messages = parseRecipe(
-      '# Tea\n\nkind: dish\ngroup: Other\nservings: 1\nwork: 5 min\n',
+      '# Tea\n\nkind: dish\ngroup: Turkish\nservings: 1\nwork: 5 min\n',
     ).problems
     expect(messages).toEqual([
       { line: 6, message: 'The recipe has no ingredients. Add them under "## Ingredients".' },

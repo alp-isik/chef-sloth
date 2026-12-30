@@ -2,7 +2,7 @@
 
 also: Mississippi pot roast
 kind: dish
-group: American and Mexican
+group: American
 about: Beef that you eat with a spoon
 servings: 6
 work: 15 min

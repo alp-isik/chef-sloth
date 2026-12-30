@@ -1,7 +1,7 @@
 # Hot honey beef bowl
 
 kind: dish
-group: American and Mexican
+group: American
 about: Sweet potato, spicy beef, cold cottage cheese and chili honey
 servings: 4
 work: 20 min

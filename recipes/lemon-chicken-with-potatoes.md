@@ -1,7 +1,7 @@
 # Lemon chicken with potatoes
 
 kind: dish
-group: Other
+group: Greek and Middle Eastern
 about: Dinner in one oven dish
 servings: 4
 work: 20 min

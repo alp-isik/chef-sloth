@@ -1,7 +1,7 @@
 # Smash burger tacos
 
 kind: dish
-group: American and Mexican
+group: American
 about: A crispy burger on a small tortilla
 servings: 4
 work: 30 min

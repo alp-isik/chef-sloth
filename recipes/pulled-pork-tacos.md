@@ -2,7 +2,7 @@
 
 also: Carnitas
 kind: dish
-group: American and Mexican
+group: Mexican
 about: The oven cooks it until it falls apart
 servings: 4
 work: 30 min

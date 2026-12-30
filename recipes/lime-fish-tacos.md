@@ -1,7 +1,7 @@
 # Lime fish tacos
 
 kind: dish
-group: American and Mexican
+group: Mexican
 about: Crunchy red cabbage, soft fish and a pink chili cream
 servings: 4
 work: 25 min

@@ -103,6 +103,8 @@ describe('the book', () => {
       expect.arrayContaining([
         'red-lentil-soup',
         'creamy-tomato-chickpeas',
+        'red-lentil-dal',
+        'chickpea-curry',
         'feta-borek',
         'turkish-breakfast',
       ]),

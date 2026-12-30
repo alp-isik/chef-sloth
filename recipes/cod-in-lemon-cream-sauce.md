@@ -1,7 +1,7 @@
 # Cod in lemon cream sauce
 
 kind: dish
-group: Other
+group: Northern European
 about: The sauce makes itself in the oven dish
 servings: 4
 work: 10 min

@@ -1,7 +1,7 @@
 # Crispy smashed potatoes
 
 kind: dish
-group: Other
+group: American
 about: Boil, press flat, bake: thin crisp edges, soft inside
 servings: 4
 work: 10 min

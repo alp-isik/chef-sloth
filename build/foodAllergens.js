@@ -187,6 +187,13 @@ export const FOODS_WITH_ALLERGENS = [
     has: ['wheat'],
     check: ['milk', 'soy', 'sesame', 'eggs'],
   },
+  // The bought ones are often made with milk powder or yoghurt.
+  {
+    names: ['naan', 'naan bread'],
+    has: ['wheat', 'milk'],
+    check: ['eggs', 'soy', 'sesame'],
+    traces: NUT_TRACES,
+  },
   {
     names: ['pasta', 'short pasta', 'spaghetti', 'penne', 'macaroni', 'orzo'],
     has: ['wheat'],
@@ -246,6 +253,13 @@ export const FOODS_WITH_ALLERGENS = [
   {
     names: ['korma sauce', 'korma paste'],
     check: ['almonds', 'cashews', 'milk', 'mustard'],
+    traces: [...NUT_TRACES, 'celery', 'sesame'],
+  },
+  // Made with cream or yoghurt, and some with nuts. The label of many warns for almonds, cashews and peanuts.
+  {
+    names: ['tikka masala sauce', 'tikka masala paste'],
+    has: ['milk'],
+    check: ['almonds', 'cashews', 'mustard'],
     traces: [...NUT_TRACES, 'celery', 'sesame'],
   },
   // Many have shrimp paste.

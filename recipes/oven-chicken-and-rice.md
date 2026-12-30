@@ -1,7 +1,7 @@
 # Oven chicken and rice
 
 kind: dish
-group: Other
+group: Northern European
 about: The rice drinks up the chicken juice
 servings: 4
 work: 15 min

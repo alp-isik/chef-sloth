@@ -1,7 +1,7 @@
 # Beef and potato stew
 
 kind: dish
-group: Other
+group: Northern European
 tried: yes
 about: One pot that cooks alone
 servings: 4

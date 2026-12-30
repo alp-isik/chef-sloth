@@ -1,7 +1,7 @@
 # Tomato soup with chicken
 
 kind: dish
-group: Other
+group: Northern European
 tried: yes
 about: All in one pan, then blended
 servings: 4

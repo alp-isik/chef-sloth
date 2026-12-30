@@ -1,7 +1,7 @@
 # BBQ ribs
 
 kind: dish
-group: American and Mexican
+group: American
 about: Soft in foil, then sticky with sauce
 servings: 4
 work: 20 min

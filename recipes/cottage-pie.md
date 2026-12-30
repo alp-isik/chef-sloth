@@ -1,7 +1,7 @@
 # Cottage pie
 
 kind: dish
-group: Other
+group: Northern European
 tried: yes
 about: Dark meat gravy under a crisp, buttery mash
 servings: 6

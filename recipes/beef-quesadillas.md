@@ -1,7 +1,7 @@
 # Beef quesadillas
 
 kind: dish
-group: American and Mexican
+group: Mexican
 about: Crisp outside, cheese that pulls, all on one tray
 servings: 4
 work: 25 min

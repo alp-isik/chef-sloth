@@ -29,6 +29,7 @@ export const NOT_VEGETARIAN = [
   // Often with beef or chicken in the powder, or a label that says only "flavor".
   ...['brown gravy', 'brun saus', 'brown gravy mix', 'brun saus med løk'],
   ...['taco seasoning', 'taco spice', 'spice mix', 'korma sauce', 'korma paste'],
+  ...['tikka masala sauce', 'tikka masala paste'],
   // Some are fried in fat from beef.
   ...['oven fries', 'ovnsfrites'],
   // Some are made clear with gelatin or a part of fish.
@@ -69,7 +70,18 @@ export const VEGETARIAN = [
   ...['sandwich bread', 'baguette', 'loff', 'bun', 'brioche', 'challah', 'yufka', 'filo'],
   ...['filodeig', 'spring roll sheets', 'corn flour', 'yellow corn flour', 'maismel'],
   ...['corn starch', 'Maizena', 'baking powder', 'baking soda', 'natron', 'tortillas', 'tortilla'],
-  ...['flatbread', 'lavash', 'lavaş', 'pita', 'pita bread', 'pasta', 'short pasta', 'spaghetti'],
+  ...[
+    'flatbread',
+    'lavash',
+    'lavaş',
+    'pita',
+    'pita bread',
+    'naan',
+    'naan bread',
+    'pasta',
+    'short pasta',
+    'spaghetti',
+  ],
   ...['penne', 'macaroni', 'orzo', 'wide pasta', 'pappardelle', 'tagliatelle', 'rice'],
   ...['risotto rice', 'basmati rice', 'jasmine rice', 'baldo rice', 'rice noodles'],
   ...['porridge rice', 'grøtris', 'red lentils', 'white beans', 'black beans', 'chickpeas'],

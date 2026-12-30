@@ -15,7 +15,16 @@ const DRINK_GROUPS = ['Coffee', 'Matcha and tea', 'Treats', SYRUPS]
 
 // The kinds that name a group in their files.
 export const GROUPS = {
-  dish: ['Turkish', 'Italian', 'American and Mexican', 'Asian', 'Other'],
+  dish: [
+    'Turkish',
+    'Italian',
+    'Greek and Middle Eastern',
+    'Indian',
+    'Asian',
+    'Mexican',
+    'American',
+    'Northern European',
+  ],
   drink: DRINK_GROUPS,
 }
 
@@ -57,9 +66,7 @@ const FILTERS = [
   word('Desserts', 'dessert'),
   word('Drinks', 'drink'),
   part('food', 'breakfast', '', 'Breakfast'),
-  ...GROUPS.dish.map((group) =>
-    part('food', 'dish', group, group === 'Other' ? 'More dishes' : group),
-  ),
+  ...GROUPS.dish.map((group) => part('food', 'dish', group)),
   ...[OVEN, NO_OVEN].map((group) => part('dessert', 'dessert', group)),
   ...DRINK_GROUPS.map((group) => part('drink', 'drink', group)),
 ]

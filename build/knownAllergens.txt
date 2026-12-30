@@ -46,6 +46,8 @@ cod, cod fillet: fish
 olives: almonds, fish
 pesto: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, eggs
 korma sauce: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, mustard, celery, sesame
+tikka masala sauce, tikka masala paste: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, mustard, celery, sesame
+naan, naan bread: wheat, milk, eggs, soy, sesame, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
 red curry paste, curry paste: shellfish, fish, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, soy, mustard, celery
 fish sauce: fish, shellfish, wheat
 soy sauce, dark soy sauce: soy, wheat

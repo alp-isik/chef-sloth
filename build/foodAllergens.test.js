@@ -138,7 +138,7 @@ test('no pair of food and allergen that was looked up goes missing', () => {
 describe('a food that nobody looked at', () => {
   const problemsOf = (ingredient) =>
     parseRecipe(
-      `# Soup\n\nkind: dish\ngroup: Other\nservings: 2\nwork: 5 min\n\n## Ingredients\n\n- ${ingredient}\n\n## Steps\n\n1. Eat it.\n`,
+      `# Soup\n\nkind: dish\ngroup: Turkish\nservings: 2\nwork: 5 min\n\n## Ingredients\n\n- ${ingredient}\n\n## Steps\n\n1. Eat it.\n`,
       'soup',
     ).problems
 

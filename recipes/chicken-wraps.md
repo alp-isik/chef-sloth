@@ -1,7 +1,7 @@
 # Chicken wraps
 
 kind: dish
-group: American and Mexican
+group: American
 tried: yes
 about: Everyone fills their own
 servings: 4

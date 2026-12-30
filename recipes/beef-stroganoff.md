@@ -2,7 +2,7 @@
 
 also: Biff Stroganoff
 kind: dish
-group: Other
+group: Northern European
 about: Tender beef and mushrooms in a sour cream sauce
 servings: 4
 work: 25 min

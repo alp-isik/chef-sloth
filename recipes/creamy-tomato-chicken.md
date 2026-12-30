@@ -2,7 +2,7 @@
 
 also: Marry me chicken
 kind: dish
-group: American and Mexican
+group: American
 about: Golden chicken in a sauce with dried tomatoes
 servings: 4
 work: 25 min

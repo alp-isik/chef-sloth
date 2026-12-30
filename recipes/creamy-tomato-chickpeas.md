@@ -1,7 +1,7 @@
 # Creamy tomato chickpeas
 
 kind: dish
-group: American and Mexican
+group: American
 about: A sauce of dried tomatoes and parmesan, with bread to mop it up
 servings: 4
 work: 15 min

@@ -150,7 +150,7 @@ describe('dishes that are served together', () => {
     const line = serveWith ? `\nserve with: ${serveWith}` : ''
     writeRecipe(
       `${slug}.md`,
-      `# ${slug}\n\nkind: dish\ngroup: Other\nservings: 4${line}\nwork: 10 min\n\n## Ingredients\n\n- salt\n\n## Steps\n\n1. Cook it.\n`,
+      `# ${slug}\n\nkind: dish\ngroup: Turkish\nservings: 4${line}\nwork: 10 min\n\n## Ingredients\n\n- salt\n\n## Steps\n\n1. Cook it.\n`,
     )
   }
 

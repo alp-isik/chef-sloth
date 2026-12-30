@@ -1,7 +1,7 @@
 # Chicken korma
 
 kind: dish
-group: Asian
+group: Indian
 tried: yes
 about: Mild and creamy, with rice
 servings: 4

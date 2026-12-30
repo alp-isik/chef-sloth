@@ -1,7 +1,7 @@
 # Loaded fries
 
 kind: dish
-group: American and Mexican
+group: American
 about: A bag of oven fries under cheese, bacon and gravy
 servings: 4
 work: 15 min

@@ -1,7 +1,7 @@
 # Cheesy garlic pull-apart bread
 
 kind: dish
-group: American and Mexican
+group: American
 about: Garlic butter and melted cheese in every cut
 makes: 1 loaf, for 6 to 8
 work: 12 min

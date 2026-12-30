@@ -1,7 +1,7 @@
 # Beef enchiladas
 
 kind: dish
-group: American and Mexican
+group: Mexican
 about: Rolled tortillas in red sauce, under melted cheese
 servings: 4
 work: 20 min
