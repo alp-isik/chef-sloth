@@ -25,7 +25,9 @@ tags: oven, stovetop, rice
 - 300 g basmati rice
 - 600 ml water, for the rice
 - 1/2 tsp salt, for the rice
+- 1/2 red onion(s) (optional)
 - fresh coriander (optional)
+- naan bread, to dip (optional)
 
 ## Steps
 
@@ -36,7 +38,7 @@ tags: oven, stovetop, rice
 5. Rice (4 min): Rinse 300 g rice until the water runs clear. Put it in a pan with 600 ml water and 1/2 tsp salt. Bring it to a boil. Then the lowest heat, lid on, 12 min. Heat off, and leave the lid on until you eat.
 6. Sauce (8 min): Heat 1 tbsp oil in a wide pan on medium heat. Fry the onion and the pepper until soft, and the garlic for the last minute. Stir in {1} jar(s) of tikka masala sauce and 100 ml cream. Let it bubble softly.
 7. Together (2 min): Put the chicken in the sauce, with the juice from the tray, and let it bubble for 2 min.
-8. Serve: Put it next to the rice. With coriander: tear a small handful over it.
+8. Serve: Put it next to the rice. With red onion: slice {1/2} very thin, and put it on top. With coriander: tear a small handful over it. With naan: warm it as the pack says.
 
 ## Notes
 

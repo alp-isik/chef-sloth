@@ -30,6 +30,7 @@ tags: stovetop, rice, no meat, quick
 - 300 g basmati rice
 - 600 ml water, for the rice
 - 1/2 tsp salt, for the rice
+- 1 green chili(s), in thin slices (optional)
 - 150 g thick yoghurt (optional)
 - fresh coriander (optional)
 
@@ -40,7 +41,7 @@ tags: stovetop, rice, no meat, quick
 3. Fry (8 min): Heat 3 tbsp oil in a wide pan on medium-high heat. Fry the onions until they are brown at the edges: that gives the sauce its taste. Add the garlic, the ginger, 2 tsp cumin, 2 tsp ground coriander, 1/2 tsp turmeric and 2 tbsp tomato paste, and stir for 1 min. With chili flakes: stir in 1/2 tsp too.
 4. Simmer (15 min): Add the chickpeas, {1} tin(s) of tomatoes, 200 ml water, 1 tsp salt and 1 tsp sugar. Low heat, lid a little open. Stir now and then.
 5. Finish (2 min): Press a few spoons of the chickpeas against the side of the pan, so the sauce gets thick. Stir in 2 tsp garam masala and the juice of {1/2} lemon(s).
-6. Serve: Put it next to the rice. With yoghurt: put a spoon of the 150 g on each plate. With coriander: tear a small handful over it.
+6. Serve: Put it next to the rice. With green chili: put the slices on top. With yoghurt: put a spoon of the 150 g on each plate. With coriander: tear a small handful over it.
 
 ## Notes
 

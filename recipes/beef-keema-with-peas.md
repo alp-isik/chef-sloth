@@ -28,6 +28,8 @@ tags: stovetop, rice, quick
 - 300 g basmati rice
 - 600 ml water, for the rice
 - 1/2 tsp salt, for the rice
+- 1/2 red onion(s) (optional)
+- 1/2 lemon(s) (optional)
 - 150 g thick yoghurt (optional)
 - fresh coriander or mint (optional)
 
@@ -39,7 +41,7 @@ tags: stovetop, rice, quick
 4. Spices (2 min): Add the garlic, the ginger, 2 tsp garam masala, 2 tsp cumin, 1/2 tsp turmeric and 2 tbsp tomato paste. Stir for 1 min. With chili flakes: stir in 1/2 tsp too.
 5. Simmer (10 min): Add {1} tin(s) of tomatoes, 100 ml water and 1 tsp salt. Low heat, lid on, and stir now and then.
 6. Peas (3 min): Stir in 200 g frozen peas and 1 tsp garam masala. Lid off, until the peas are hot and the sauce is thick.
-7. Serve: Put it next to the rice. With yoghurt: put a spoon of the 150 g on each plate. With coriander or mint: tear a small handful over it.
+7. Serve: Put it next to the rice. With red onion: slice {1/2} very thin, and put it on top. With lemon: cut {1/2} in wedges, and squeeze one over each plate. With yoghurt: put a spoon of the 150 g on each plate. With coriander or mint: tear a small handful over it.
 
 ## Notes
 
