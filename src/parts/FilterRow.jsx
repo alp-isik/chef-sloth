@@ -6,10 +6,12 @@
 import { useEffect, useRef } from 'react'
 import { addressOf } from '../kinds.js'
 import { PageLink } from './PageLink.jsx'
+import { RowArrows } from './RowArrows.jsx'
 
 export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
   const rowRef = useRef(null)
-  const isRowStaying = useRef(false)
+  // The part that the row does not move for, because it was pressed there under "All".
+  const placedPart = useRef('')
   // The section of the word that is on. It is empty for "All", and on a recipe, where the row has every part too.
   const rowSection = chosen?.section ?? ''
   const words = filters.filter(({ isWord }) => isWord)
@@ -20,21 +22,26 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
   // Another section has other parts, so its row begins at the start.
   useEffect(() => {
     rowRef.current.scrollLeft = 0
+    placedPart.current = ''
   }, [rowSection])
 
   // The chosen one can be outside of the screen, such as after a link to the last one.
-  // When a part goes off, or on under "All", the row stays where the finger is.
+  // When a part goes off, or on under "All", the row stays where the finger is, also after a recipe and back.
   useEffect(() => {
-    if (isRowStaying.current) {
-      isRowStaying.current = false
-      return
-    }
     const row = rowRef.current
     const link = row.querySelector('[aria-current]')
-    if (link) {
+    if (link && chosen.label !== placedPart.current) {
       row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2
     }
   }, [chosen?.label])
+
+  // The browser may leave a pill under an arrow when the keyboard gets there. Not for a press: the pill would move away
+  // under the mouse.
+  function showWhole({ target }) {
+    if (target.matches(':focus-visible')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+  }
 
   // The filter that is on is the "page". With a part on, the word that it stands under is marked too.
   const markOf = ({ label, section, isWord }) => {
@@ -52,7 +59,7 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
       : { ...filter, section: rowSection }
     const search = { q: query, lazy, tried, ...addressOf(next) }
     const open = () => {
-      isRowStaying.current = !isWord && rowSection === ''
+      placedPart.current = !isWord && rowSection === '' ? label : ''
       onChange(search)
     }
     return (
@@ -76,13 +83,16 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
           <li key={word.label}>{linkTo(word)}</li>
         ))}
       </ul>
-      <ul ref={rowRef} className="kinds sideways">
-        {parts.map((filter, index) => (
-          <li key={filter.label} className={isNewSection(index) ? 'new-section' : undefined}>
-            {linkTo(filter)}
-          </li>
-        ))}
-      </ul>
+      <div className="kinds-line">
+        <ul ref={rowRef} className="kinds sideways" onFocus={showWhole}>
+          {parts.map((filter, index) => (
+            <li key={filter.label} className={isNewSection(index) ? 'new-section' : undefined}>
+              {linkTo(filter)}
+            </li>
+          ))}
+        </ul>
+        <RowArrows rowRef={rowRef} content={chosen?.section} />
+      </div>
     </>
   )
 }

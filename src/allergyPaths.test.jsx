@@ -16,7 +16,10 @@ import { listCandidates } from './pickForMe.js'
 import { recipes } from './recipes.js'
 
 // What the app asks of the browser, which a test does not have.
-const browser = vi.hoisted(() => ({ address: null, allergies: [] }))
+const browser = vi.hoisted(() => {
+  globalThis.window = { addEventListener: () => {} }
+  return { address: null, allergies: [] }
+})
 vi.mock('./browser/address.js', () => ({
   useAddress: () => browser.address,
   useIsDialogOpen: () => false,

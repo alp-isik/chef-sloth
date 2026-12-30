@@ -325,12 +325,20 @@
     }
   }
 
+  .kinds-line {
+    /* The room above is for the focus ring, which the row would cut off. */
+    --above: 0.3125rem;
+    --below: 0.875rem;
+    /* What an arrow covers of the row: the side of the page, the button, a gap and the fade. */
+    --arrow-room: calc(var(--side) + 44px + 2rem);
+    position: relative;
+  }
+
   .kinds {
     display: flex;
     gap: 0.5rem;
-    /* The room above is for the focus ring, which the row would cut off. */
     margin: 0 calc(-1 * var(--side));
-    padding: 0.3125rem var(--side) 0.875rem;
+    padding: var(--above) var(--side) var(--below);
 
     a {
       display: block;
@@ -344,6 +352,53 @@
       margin-left: 0.25rem;
       padding-left: 0.75rem;
       background: linear-gradient(var(--color-line), var(--color-line)) left / 1px 60% no-repeat;
+    }
+  }
+
+  /* An arrow at an end of the row that has more, and the row fades out under it. Only for a mouse. */
+  .row-arrow {
+    display: none;
+    position: absolute;
+    inset-block: 0;
+    align-items: center;
+    width: var(--arrow-room);
+    padding: var(--above) var(--side) var(--below);
+    background: linear-gradient(var(--to-row), var(--color-page) calc(100% - 1.5rem), transparent);
+    /* A press on the fade is for the pill under it. */
+    pointer-events: none;
+
+    &.left {
+      --to-row: to right;
+      left: calc(-1 * var(--side));
+    }
+
+    &.right {
+      --to-row: to left;
+      right: calc(-1 * var(--side));
+      justify-content: flex-end;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      background: var(--color-page);
+      pointer-events: auto;
+    }
+
+    /* High contrast takes the fade away, and the words would run under the button. */
+    @media (forced-colors: active) {
+      background: Canvas;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* What gets the focus stops next to an arrow, not under it. */
+    .kinds {
+      scroll-padding-inline: var(--arrow-room);
+    }
+
+    .row-arrow {
+      display: flex;
     }
   }
 

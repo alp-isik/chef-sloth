@@ -147,6 +147,18 @@ test('"All" has every button, and a word only the parts of its section', () => {
   expect(inRow(open('', 'kind=dessert'))).toEqual(['From the oven', 'No oven'])
 })
 
+test('the row has an arrow for each way with a clear name, and the Tab key goes past both', () => {
+  const arrows = [...open('').matchAll(/<button [^>]*title="(Show more[^"]*)"[^>]*>/g)]
+  expect(arrows.map(([, title]) => title)).toEqual([
+    'Show more to the left',
+    'Show more to the right',
+  ])
+  for (const [button, title] of arrows) {
+    expect(button).toContain(`aria-label="${title}"`)
+    expect(button).toContain('tabindex="-1"')
+  }
+})
+
 // Each heading under the title, as "2 Turkish", with the first recipe under it.
 const headings = (html) =>
   [...html.matchAll(/<h([123])[^>]*>([^<]+)<\/h\1>/g)].map(([, level, text]) => `${level} ${text}`)
