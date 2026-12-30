@@ -68,7 +68,7 @@ test.each([
       'Breakfast',
       'Turkish',
       'Italian',
-      'Mediterranean',
+      'Greek and Lebanese',
       'Indian',
       'Asian',
       'Mexican',

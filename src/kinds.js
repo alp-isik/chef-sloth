@@ -18,7 +18,7 @@ export const GROUPS = {
   dish: [
     'Turkish',
     'Italian',
-    'Mediterranean',
+    'Greek and Lebanese',
     'Indian',
     'Asian',
     'Mexican',

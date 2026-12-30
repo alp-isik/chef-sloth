@@ -1,7 +1,7 @@
 # Baked feta pasta
 
 kind: dish
-group: Mediterranean
+group: Greek and Lebanese
 about: The oven makes the sauce
 servings: 4
 work: 15 min
