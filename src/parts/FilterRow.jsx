@@ -1,5 +1,6 @@
 // The filters of the list: "All" and three words, and under them one row. Only one filter is on at a time.
 // A word shows its whole section, and the row then holds only the parts of it. With "All", the row holds every part.
+// A second press on a part takes it off, so its whole section shows again.
 
 import { useEffect, useRef } from 'react'
 import { PageLink } from './PageLink.jsx'
@@ -11,11 +12,19 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
     ({ isWord, section }) => !isWord && (!chosen?.section || section === chosen.section),
   )
 
+  // Another section has other parts, so its row begins at the start.
+  useEffect(() => {
+    rowRef.current.scrollLeft = 0
+  }, [chosen?.section])
+
   // The chosen one can be outside of the screen, such as after a link to the last one.
+  // When a part goes off, the row stays where the finger is.
   useEffect(() => {
     const row = rowRef.current
     const link = row.querySelector('[aria-current]')
-    row.scrollLeft = link ? link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2 : 0
+    if (link) {
+      row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2
+    }
   }, [chosen?.label])
 
   // The filter that is on is the "page". With a part of a section on, the word of that section is marked too.
@@ -27,7 +36,9 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
   }
 
   const linkTo = (filter) => {
-    const { label, kind, group, count, most } = filter
+    const { label, count, most, section, isWord } = filter
+    const isPartThatIsOn = !isWord && label === chosen?.label
+    const { kind, group } = isPartThatIsOn ? words.find((word) => word.section === section) : filter
     const search = { q: query, lazy, tried, kind, group }
     return (
       <PageLink search={search} onOpen={() => onChange(search)} aria-current={markOf(filter)}>

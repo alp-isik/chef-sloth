@@ -104,6 +104,16 @@ test('the filter that is on is marked, and with a part also the word of its sect
   expect(marked(open('bolognese'))).toEqual([])
 })
 
+// Where a button leads that is on, and one that is off.
+test('a second press on a button shows its whole section again, and keeps the search', () => {
+  const linkOf = (html, label) => html.match(new RegExp(`href="([^"]+)"[^>]*>${label}<`))[1]
+  const coffee = open('', 'kind=drink&group=Coffee&lazy=20')
+  expect(linkOf(coffee, 'Coffee')).toBe('/?lazy=20&amp;kind=drink')
+  expect(linkOf(coffee, 'Treats')).toBe('/?lazy=20&amp;kind=drink&amp;group=Treats')
+  expect(linkOf(open('', 'kind=breakfast'), 'Breakfast')).toBe('/?kind=food')
+  expect(linkOf(open('', 'kind=food'), 'Breakfast')).toBe('/?kind=breakfast')
+})
+
 test('"All" has every button, and a word only the parts of its section', () => {
   const drinks = ['Coffee', 'Matcha and tea', 'Treats', 'Syrups and sauces']
   expect(inRow(open(''))).toHaveLength(15)
