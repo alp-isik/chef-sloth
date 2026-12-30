@@ -43,7 +43,12 @@ export function App() {
       ),
     [allergies, isShowingHidden, searched, lazy, tried],
   )
-  const chosenKind = chooseKind(kinds, search.get('kind') ?? '', search.get('group') ?? '')
+  const chosenKind = chooseKind(
+    kinds,
+    search.get('kind') ?? '',
+    search.get('group') ?? '',
+    search.get('under') ?? '',
+  )
 
   // Some phones share the canonical address of the page. It is the one of the file that the browser loaded, so after
   // a page change or with a search it is wrong. Without it, they share the address in the bar.

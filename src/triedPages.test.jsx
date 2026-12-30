@@ -105,8 +105,32 @@ test('the filter that is on is marked, and with a part also the word of its sect
 })
 
 // Where a button leads that is on, and one that is off.
+const linkOf = (html, label) => html.match(new RegExp(`href="([^"]+)"[^>]*>${label}<`))[1]
+// Presses a button on the page and opens where it leads.
+const press = (html, label) =>
+  open('', linkOf(html, label).split('?')[1]?.replaceAll('&amp;', '&') ?? '')
+
+test('a part pressed under "All" leaves the word and the row, and a second press shows all again', () => {
+  const all = open('', 'lazy=20')
+  const turkish = press(all, 'Turkish')
+  expect(marked(turkish)).toEqual(['All true', 'Turkish page'])
+  expect(inRow(turkish)).toEqual(inRow(all))
+  expect(tilesIn(turkish)).toEqual(tilesIn(open('', 'kind=dish&group=Turkish&lazy=20')))
+  expect(marked(press(turkish, 'Treats'))).toEqual(['All true', 'Treats page'])
+  expect(press(turkish, 'Turkish')).toBe(all)
+  expect(marked(press(turkish, 'Desserts'))).toEqual(['Desserts page'])
+})
+
+test('a part pressed under "Food" leaves that word on, and a second press shows all food again', () => {
+  const food = press(open(''), 'Food')
+  const turkish = press(food, 'Turkish')
+  expect(marked(turkish)).toEqual(['Food true', 'Turkish page'])
+  expect(inRow(turkish)).toEqual(inRow(food))
+  expect(marked(press(turkish, 'Italian'))).toEqual(['Food true', 'Italian page'])
+  expect(press(turkish, 'Turkish')).toBe(food)
+})
+
 test('a second press on a button shows its whole section again, and keeps the search', () => {
-  const linkOf = (html, label) => html.match(new RegExp(`href="([^"]+)"[^>]*>${label}<`))[1]
   const coffee = open('', 'kind=drink&group=Coffee&lazy=20')
   expect(linkOf(coffee, 'Coffee')).toBe('/?lazy=20&amp;kind=drink')
   expect(linkOf(coffee, 'Treats')).toBe('/?lazy=20&amp;kind=drink&amp;group=Treats')

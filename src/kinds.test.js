@@ -1,7 +1,15 @@
 import { expect, test } from 'vitest'
 import { readRecipes } from '../build/readRecipes.js'
 import { groupByPage } from './drinkVersions.js'
-import { chooseKind, isInFilter, listKinds, placeOf, sortForWall, splitInParts } from './kinds.js'
+import {
+  addressOf,
+  chooseKind,
+  isInFilter,
+  listKinds,
+  placeOf,
+  sortForWall,
+  splitInParts,
+} from './kinds.js'
 
 const BEANS = { name: 'Beans', kind: 'dish', group: 'Turkish', picture: 'beans' }
 const BREAD = {
@@ -121,6 +129,21 @@ test.each([
   ['dessert', 'No oven', 'Desserts'],
 ])('the address kind=%s group=%s chooses %s', (kind, group, expected) => {
   expect(chooseKind(KIND_BUTTONS, kind, group).label).toBe(expected)
+})
+
+test.each([
+  // A link with only a part stands under its own section.
+  ['dish', 'Turkish', '', 'Turkish', 'food'],
+  ['dish', 'Turkish', 'all', 'Turkish', ''],
+  ['dish', 'Turkish', 'pizza', 'Turkish', 'food'],
+  // A word stands under nothing, and a part that is not there opens its word.
+  ['food', '', 'all', 'Food', 'food'],
+  ['dish', 'Asian', 'all', 'Food', 'food'],
+])('kind=%s group=%s under=%s is %s in the section "%s"', (kind, group, under, label, section) => {
+  const chosen = chooseKind(KIND_BUTTONS, kind, group, under)
+  expect([chosen.label, chosen.section]).toEqual([label, section])
+  const address = addressOf(chosen)
+  expect(chooseKind(KIND_BUTTONS, address.kind, address.group, address.under)).toEqual(chosen)
 })
 
 test.each([

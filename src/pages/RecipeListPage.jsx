@@ -3,7 +3,7 @@ import { changeSearch } from '../browser/address.js'
 import { usePageStart } from '../browser/usePageStart.js'
 import { emptyListText } from '../emptyList.js'
 import { findTiles } from '../findTiles.js'
-import { placeOf, sortForWall, splitInParts } from '../kinds.js'
+import { addressOf, placeOf, sortForWall, splitInParts } from '../kinds.js'
 import { HiddenLine } from '../parts/HiddenLine.jsx'
 import { LazySlider } from '../parts/LazySlider.jsx'
 import { PageFoot } from '../parts/PageFoot.jsx'
@@ -62,8 +62,7 @@ export function RecipeListPage({
       q: query,
       lazy,
       tried,
-      kind: chosenKind.kind,
-      group: chosenKind.group,
+      ...addressOf(chosenKind),
       ...choice,
     })
   }
