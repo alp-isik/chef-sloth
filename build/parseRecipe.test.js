@@ -265,7 +265,7 @@ describe('a mistake gets its line and what to do', () => {
     [
       DISH,
       'kind: dish\ngroup: Thai',
-      '4: A dish needs a group, such as "group: Turkish". The groups are: Turkish, Italian, Greek and Middle Eastern, Indian, Asian, Mexican, American, Northern European.',
+      '4: A dish needs a group, such as "group: Turkish". The groups are: Turkish, Italian, Mediterranean, Indian, Asian, Mexican, American, Northern European.',
     ],
     [DISH, 'kind: dish\ngroup: Coffee', '4: A dish needs a group'],
     [DISH, 'kind: drink\ngroup: Turkish', '4: A drink needs a group'],

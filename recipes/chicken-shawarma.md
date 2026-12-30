@@ -2,7 +2,7 @@
 
 also: Shawarma
 kind: dish
-group: Greek and Middle Eastern
+group: Mediterranean
 about: The kebab shop at home, with lemon yoghurt
 servings: 4
 work: 30 min

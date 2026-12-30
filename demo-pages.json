@@ -22,7 +22,7 @@
   {
     "name": "Food",
     "path": "/?kind=food",
-    "note": "Breakfasts and dishes, with a button and a heading for each kitchen. White beans with beef comes first in Turkish. The row slides sideways on a phone: Turkish, Italian, Greek and Middle Eastern, Indian, Asian, Mexican, American, Northern European. A search for italian or turkish finds a kitchen too. Each dish has at most 30 minutes of work (the white beans may take 35). The page of a dish shows the work next to the total time. \"Just pick for me\" lets the photos roll and stop on a dish."
+    "note": "Breakfasts and dishes, with a button and a heading for each kitchen. White beans with beef comes first in Turkish. The row slides sideways on a phone: Turkish, Italian, Mediterranean, Indian, Asian, Mexican, American, Northern European. A search for italian or turkish finds a kitchen too. Each dish has at most 30 minutes of work (the white beans may take 35). The page of a dish shows the work next to the total time. \"Just pick for me\" lets the photos roll and stop on a dish."
   },
   {
     "name": "Indian",
