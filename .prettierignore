@@ -1,0 +1,4 @@
+package-lock.json
+dist
+# A person writes these by hand, in the form that the build checks.
+recipes

@@ -1,0 +1,111 @@
+[
+  {
+    "name": "Recipes",
+    "path": "/",
+    "note": "All recipes, each part of the row under its own heading: Breakfast, Turkish, Italian and so on. In a part, the ones with a picture come first. A search shows one wall with no headings. The words and the buttons on top stay in sight: press Food, and the row holds only the parts of the food. The search goes over names, addresses, kinds, kitchens, tags and ingredients: try fasulye, sutlac, italian, pumpkin, or vegetarian."
+  },
+  {
+    "name": "How lazy are you today?",
+    "path": "/?lazy=10",
+    "note": "Slide the sloth: to the right he gets sleepier, and the list keeps only what takes little work. All the way to the left shows everything again. Pick Asian and slide to the end: the page says what to do."
+  },
+  {
+    "name": "Tried by the cook",
+    "path": "/?tried=yes",
+    "note": "Only the recipes that were really made. The same button opens the list with All recipes and Not tried yet. Search for tiramisu with it on: the page says what to do. The page of any other recipe says Not cooked yet, and the foot of each page says that the photos are AI-generated."
+  },
+  {
+    "name": "Not tried yet",
+    "path": "/?tried=no",
+    "note": "Only the recipes that nobody made yet. The numbers on the filters follow, and Just pick for me stays in it."
+  },
+  {
+    "name": "Food",
+    "path": "/?kind=food",
+    "note": "Breakfasts and dishes, with a button and a heading for each kitchen. White beans with beef comes first in Turkish. A search for italian or turkish finds a kitchen too. Each dish has at most 30 minutes of work (the white beans may take 35). The page of a dish shows the work next to the total time. \"Just pick for me\" lets the photos roll and stop on a dish."
+  },
+  {
+    "name": "Desserts",
+    "path": "/?kind=dessert",
+    "note": "Cakes, puddings and cookies, under two headings: From the oven and No oven. One with no picture yet shows its name on a plain tile. Pick an allergy such as eggs, then press \"Show them\": the sign stands above the name."
+  },
+  {
+    "name": "Drinks",
+    "path": "/?kind=drink",
+    "note": "Coffee first, then matcha and tea, then treats, then the syrups and sauces, each under its heading. A drink with more kinds says how many. One with no picture yet shows its name on a plain tile."
+  },
+  {
+    "name": "Syrups and sauces",
+    "path": "/?kind=drink&group=Syrups+and+sauces",
+    "note": "A part of the drinks: the word Drinks stays marked, and only this button is black. A chosen part is one wall with no headings."
+  },
+  {
+    "name": "Latte",
+    "path": "/iced-latte/",
+    "note": "Pick hot or iced and a flavor: the picture, the amounts and the steps change, the address too, and nothing above the ingredients moves. A kind with no picture yet shows its name."
+  },
+  {
+    "name": "Shaken espresso",
+    "path": "/iced-brown-sugar-oat-espresso/",
+    "note": "Each flavor has a button. The first one keeps its old address, and the search still finds it with brown sugar or shaken."
+  },
+  {
+    "name": "Iced tea",
+    "path": "/peach-iced-tea/",
+    "note": "Lemon and peach share one page. The lemon one is for one glass, the peach one is a jug for four."
+  },
+  {
+    "name": "Hot chocolate",
+    "path": "/salted-caramel-hot-chocolate/",
+    "note": "Plain and salted caramel share one page. The caramel sauce has its own recipe, with a quiet or buy it."
+  },
+  {
+    "name": "White beans with beef",
+    "path": "/slow-cooked-white-beans-with-beef/",
+    "note": "Change the servings: the amounts in the list and in the steps change. Tick an ingredient and reload: the tick stays. Start again clears it. The card under the name opens the rice, and the rice leads back. Send at the top copies the link on a computer, and opens the share sheet on a phone."
+  },
+  {
+    "name": "Rice pilaf",
+    "path": "/rice-pilaf/",
+    "note": "Goes with shows each dish that needs the rice, above the ingredients."
+  },
+  {
+    "name": "Köfte",
+    "path": "/kofte/",
+    "note": "A fast dinner with a card that opens the rice. The search finds it as kofte too."
+  },
+  {
+    "name": "Sticky toffee pudding",
+    "path": "/sticky-toffee-pudding/",
+    "note": "A dessert with a sauce of the book: Recipe opens the caramel sauce, and the way back leads here."
+  },
+  {
+    "name": "A long list of allergens",
+    "path": "/dumpling-bake/",
+    "note": "Press Allergies and pick milk and almonds: each warning says which label to read."
+  },
+  {
+    "name": "Allergies",
+    "path": "/chicken-korma/",
+    "note": "Press Allergies on top and pick almonds: the korma says what to leave out and which label to read, and marks the lines. Its tile in the list says the same. Pick milk too: recipes with milk leave the list, and a line there shows them again. The choice stays after a reload."
+  },
+  {
+    "name": "A large picture",
+    "path": "/bbq-ribs/",
+    "note": "Press the picture: it opens over the whole window. Zoom with two fingers, a double tap, a click or the wheel, and drag to move. Escape, back or a press next to it closes it."
+  },
+  {
+    "name": "Banana bread",
+    "path": "/nutty-banana-bread-with-ferrero-rocher/",
+    "note": "One loaf, so it has no servings to change."
+  },
+  {
+    "name": "A drink with a syrup",
+    "path": "/cold-brew-with-vanilla-sweet-cream/",
+    "note": "Recipe next to an ingredient opens the syrup or sauce. The way back leads to this drink."
+  },
+  {
+    "name": "A wrong address",
+    "path": "/no-such-recipe"
+  }
+]

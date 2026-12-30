@@ -1,0 +1,992 @@
+@import 'tailwindcss';
+
+/* Besley for the names and Jost for the rest, both from public/fonts. index.html loads them early.
+   A phone that has no font in time uses its own for that visit: "optional" never swaps, so nothing moves.
+   The second file of each font holds letters such as "ş" and "ğ", and is loaded only when they are used. */
+@font-face {
+  font-family: 'Besley';
+  src: url('/fonts/besley-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+0131, U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Besley';
+  src: url('/fonts/besley-latin-ext.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: optional;
+  unicode-range: U+0100-0130, U+0132-02BA, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+0131, U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: optional;
+  unicode-range: U+0100-0130, U+0132-02BA, U+1E00-1EFF;
+}
+
+/* A white page, warm gray tiles, black text and one red. At night the same on near black.
+   Text has a contrast of 4.5:1 or more in both modes, the edge of a button 3:1.
+   The page color is also in index.html, theme.js and appNamePlugin.js. */
+@theme {
+  --color-page: #ffffff;
+  --color-tile: #f3f1ee;
+  --color-ink: #1a1c19;
+  --color-muted: #5f655d;
+  --color-accent: #c8361d;
+  --color-edge: #858b82;
+  --color-line: #dfe2dc;
+
+  --font-sans: 'Jost', system-ui, sans-serif;
+  --font-title: 'Besley', Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: #141613;
+  --color-tile: #262320;
+  --color-ink: #f1f2ec;
+  --color-muted: #a5aca1;
+  --color-accent: #ff8d73;
+  --color-edge: #757c72;
+  --color-line: #2f332d;
+}
+
+/* On paper: always the light colors, and only what helps in the kitchen. */
+@media print {
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --color-page: #ffffff;
+    --color-tile: #f3f1ee;
+    --color-ink: #1a1c19;
+    --color-muted: #5f655d;
+    --color-accent: #c8361d;
+    --color-edge: #858b82;
+    --color-line: #dfe2dc;
+  }
+
+  .top-bar,
+  .back-link,
+  .versions,
+  .zoom-sign,
+  .recipe-body button {
+    display: none !important;
+  }
+}
+
+@layer base {
+  /* A short page keeps the scroll bar, so nothing moves sideways between two pages. */
+  html {
+    overflow-y: scroll;
+    /* The bar on top at its highest, on a phone, and the focus ring. So it never hides what has the focus. */
+    scroll-padding-top: 14rem;
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-family: var(--font-title);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* The focus lands here after a page change. It is not a control, so it shows no ring. */
+  h1:focus-visible {
+    outline: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .top-bar > *,
+  .wall-page,
+  .recipe-page {
+    --side: 2rem;
+    margin-inline: auto;
+    padding-inline: max(var(--side), env(safe-area-inset-left))
+      max(var(--side), env(safe-area-inset-right));
+
+    @media (max-width: 43.75rem) {
+      --side: 1rem;
+    }
+  }
+
+  .top-bar > *,
+  .wall-page {
+    max-width: 90rem;
+  }
+
+  .wall-page,
+  .recipe-page {
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* The last line of a page. */
+  .page-foot {
+    margin-top: 3.5rem;
+    color: var(--color-muted);
+    font-size: 1rem;
+
+    a {
+      display: inline-block;
+      padding-block: 0.5rem;
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  /* What is too long for the screen scrolls sideways, with no bar. */
+  .sideways {
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  /* The bar on top */
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: env(safe-area-inset-top);
+    background: var(--color-page);
+  }
+
+  .bar-line {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 1rem 0.75rem;
+  }
+
+  .book-name {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 2.75rem;
+    white-space: nowrap;
+
+    img {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 22%;
+    }
+  }
+
+  .search {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    max-width: 30rem;
+    height: 2.875rem;
+    margin-left: auto;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 9999px;
+
+    &:focus-within {
+      border-color: var(--color-ink);
+    }
+
+    /* The focus shows on the whole field, not on the text inside. */
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-ink);
+      outline-offset: -1px;
+    }
+
+    svg {
+      width: 20px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      outline: none;
+      text-overflow: ellipsis;
+    }
+
+    input::placeholder {
+      color: var(--color-muted);
+      opacity: 1;
+    }
+  }
+
+  /* The words over the row, with a line under the one that is on or has a part that is on. */
+  .words {
+    display: flex;
+
+    li + li {
+      border-left: 1px solid var(--color-line);
+    }
+
+    li {
+      margin-block: 0.625rem;
+      line-height: 1.5rem;
+    }
+
+    a {
+      display: block;
+      margin-block: -0.625rem;
+      padding: 0.625rem 1.125rem;
+      color: var(--color-muted);
+    }
+
+    li:first-child a {
+      padding-left: 0;
+    }
+
+    li:last-child a {
+      padding-right: 0;
+    }
+
+    [aria-current] {
+      color: var(--color-ink);
+      text-shadow: 0.4px 0 currentColor;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.375rem;
+    }
+
+    .count {
+      display: inline-block;
+      margin-left: 0.5rem;
+      text-shadow: none;
+    }
+
+    /* The narrowest phones have room for the words only. */
+    @media (max-width: 23rem) {
+      .count {
+        display: none;
+      }
+    }
+
+    @media (max-width: 43.75rem) {
+      justify-content: space-between;
+
+      li {
+        flex: 1 0 auto;
+      }
+
+      a {
+        padding-inline: 0.5rem;
+        text-align: center;
+      }
+
+      li:first-child a {
+        text-align: left;
+      }
+
+      li:last-child a {
+        text-align: right;
+      }
+    }
+  }
+
+  .kinds {
+    display: flex;
+    gap: 0.5rem;
+    /* The room above is for the focus ring, which the row would cut off. */
+    margin: 0 calc(-1 * var(--side));
+    padding: 0.3125rem var(--side) 0.875rem;
+
+    a {
+      display: block;
+    }
+
+    .count {
+      margin-left: 0.5rem;
+    }
+
+    .new-section {
+      margin-left: 0.25rem;
+      padding-left: 0.75rem;
+      background: linear-gradient(var(--color-line), var(--color-line)) left / 1px 60% no-repeat;
+    }
+  }
+
+  /* A filter as a pill, black when it is on. */
+  .kinds a,
+  .tried-choice {
+    padding: 0.625rem 1.125rem;
+    border-radius: 9999px;
+    background: var(--color-tile);
+    white-space: nowrap;
+
+    &[aria-current],
+    &.is-on {
+      background: var(--color-ink);
+      color: var(--color-page);
+    }
+  }
+
+  /* The words that show, and over them the real list, which nobody sees until it opens. The box has the width of
+     the longest words, so it holds still when the choice changes. */
+  .tried-choice {
+    display: inline-grid;
+    position: relative;
+    grid-template-columns: auto 1.125rem;
+    align-items: center;
+    column-gap: 0.375rem;
+    min-height: 2.75rem;
+    padding-block: 0;
+    padding-right: 0.8125rem;
+
+    > span {
+      grid-area: 1 / 1;
+    }
+
+    svg {
+      width: 1.125rem;
+    }
+
+    select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* The open list has the colors of the page, not those of the black pill. */
+    option {
+      background: var(--color-page);
+      color: var(--color-ink);
+    }
+
+    /* A browser that can draw the list in the page gives it the look of the app. Others show their own list. */
+    @supports (appearance: base-select) {
+      select,
+      ::picker(select) {
+        appearance: base-select;
+      }
+
+      ::picker(select) {
+        margin-top: 0.375rem;
+        padding: 0.375rem;
+        border: 1px solid var(--color-line);
+        border-radius: 1.25rem;
+        background: var(--color-page);
+        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2);
+      }
+
+      option {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 0.875rem;
+        cursor: pointer;
+
+        &::checkmark {
+          order: 1;
+          margin-left: auto;
+          padding-left: 1rem;
+        }
+
+        &:checked {
+          font-weight: 600;
+        }
+
+        &:hover,
+        &:focus-visible {
+          background: var(--color-tile);
+        }
+
+        &:focus-visible {
+          outline: 3px solid var(--color-accent);
+          outline-offset: -3px;
+        }
+      }
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .count {
+    display: inline-block;
+    margin-left: 0.125rem;
+    text-align: right;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+
+    [aria-current] & {
+      color: inherit;
+    }
+  }
+
+  @media (hover: hover) {
+    .kinds a:hover,
+    .tried-choice:hover {
+      box-shadow: inset 0 0 0 1.5px var(--color-ink);
+    }
+  }
+
+  @media (max-width: 43.75rem) {
+    .bar-line {
+      flex-wrap: wrap;
+      gap: 0.25rem 0.625rem;
+      padding-block: 0.5rem;
+    }
+
+    /* The name and the two buttons share one line, also on a phone of 320 px. */
+    .book-name {
+      gap: 0.5rem;
+      font-size: clamp(1.1rem, 9vw - 0.7rem, 1.75rem);
+    }
+
+    .bar-buttons {
+      gap: 0.25rem;
+      margin-left: auto;
+    }
+
+    .search {
+      flex: 1 1 100%;
+      order: 1;
+      max-width: none;
+    }
+
+    .kinds a {
+      padding-inline: 0.9375rem;
+    }
+
+    /* On a phone the recipe gets the whole screen while somebody cooks. */
+    .top-bar.on-recipe {
+      position: static;
+    }
+  }
+
+  /* A phone on its side has no room for a bar that stays. */
+  @media (max-height: 30rem) {
+    .top-bar {
+      position: static;
+    }
+  }
+
+  /* A picture on its tile */
+
+  .picture {
+    display: grid;
+    position: relative;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--color-tile);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 0.25s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      img {
+        transition: none;
+      }
+    }
+  }
+
+  /* With no picture yet, the name stands on the tile. */
+  .name-only {
+    /* On a small phone a bit smaller, so a long word such as "Fiskegrateng" fits. */
+    --name-size: clamp(1.1875rem, 2.2vw, 1.75rem);
+    padding: 1rem;
+
+    > :not(.allergy-sign) {
+      color: var(--color-muted);
+      font-family: var(--font-title);
+      font-size: var(--name-size);
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 43.75rem) {
+      --name-size: clamp(1rem, 5vw, 1.1875rem);
+      padding: 0.75rem;
+    }
+  }
+
+  /* The wall of recipes */
+
+  .wall-part {
+    margin-top: 1.5rem;
+
+    + .wall-part {
+      margin-top: 3rem;
+    }
+
+    > h2 {
+      margin-bottom: 1rem;
+      font-family: var(--font-title);
+      font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+    }
+  }
+
+  .wall {
+    display: grid;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.875rem 1.125rem;
+
+    .large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    @media (max-width: 62.5rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 43.75rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 0.75rem;
+    }
+  }
+
+  .recipe-tile {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 1rem;
+    outline-offset: 4px;
+
+    h2,
+    h3 {
+      margin-top: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin-top: 0.125rem;
+      color: var(--color-muted);
+      font-size: 1rem;
+    }
+
+    .name-only {
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: var(--name-size);
+      }
+
+      + p {
+        margin-top: 0.6875rem;
+      }
+    }
+
+    .large & {
+      /* As high as the two small tiles next to it, and never lower than a square. */
+      .picture {
+        flex: 1 0 auto;
+        border-radius: 1.25rem;
+      }
+
+      h2,
+      h3 {
+        font-family: var(--font-title);
+        font-size: 1.75rem;
+        font-weight: 700;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover img {
+        scale: 1.035;
+      }
+
+      &:hover :is(h2, h3) {
+        color: var(--color-accent);
+      }
+    }
+
+    @media (max-width: 43.75rem) {
+      h2,
+      h3 {
+        margin-top: 0.5625rem;
+        font-size: 1.09375rem;
+      }
+
+      p {
+        font-size: 0.9375rem;
+      }
+
+      .large & {
+        .picture {
+          flex: none;
+          aspect-ratio: 1.08;
+        }
+
+        h2,
+        h3 {
+          font-size: 1.4375rem;
+        }
+      }
+    }
+  }
+
+  /* Buttons and links */
+
+  .text-link,
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    font-size: 1.125rem;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+    }
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .back-link {
+    /* The arrow, not its box, stands on the edge of the page. */
+    margin-left: -0.4375rem;
+    color: var(--color-muted);
+  }
+
+  /* In px: with a larger text size in the browser, the words need the room more. */
+  .icon-button,
+  .round-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+
+    &:active {
+      background: var(--color-line);
+    }
+  }
+
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    /* The icon, not its button, stands on the edge of the page. */
+    margin-right: -10px;
+  }
+
+  .bar-buttons {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* A dialog in the middle of the page */
+
+  .allergy-dialog,
+  .pick-dialog {
+    width: min(34rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-page);
+    color: var(--color-ink);
+    overscroll-behavior: contain;
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.5);
+    }
+
+    h2 {
+      font-family: var(--font-title);
+      font-size: 1.625rem;
+      font-weight: 700;
+    }
+  }
+
+  .round-button {
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid var(--color-edge);
+
+    &[aria-disabled='true'] {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    @media (hover: hover) {
+      &:not([aria-disabled='true']):hover {
+        border-color: var(--color-ink);
+      }
+    }
+  }
+
+  /* One recipe. On a wide screen the picture stands on the right, and the ingredients next to the steps. */
+
+  .recipe-page {
+    max-width: 73.75rem;
+    padding-top: 0.75rem;
+
+    h1 {
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      line-height: 2.75rem;
+    }
+  }
+
+  .recipe-top {
+    display: grid;
+    gap: 1.625rem;
+    margin-top: 0.5rem;
+
+    h1 {
+      font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+      line-height: 1.05;
+    }
+
+    .picture {
+      aspect-ratio: 1.15;
+      border-radius: 1.25rem;
+    }
+
+    @media (max-width: 47.99rem) {
+      .picture {
+        order: -1;
+      }
+    }
+  }
+
+  .recipe-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .recipe-top:has(.picture) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      column-gap: 3.5rem;
+    }
+
+    /* On top, also next to a long row of cards. */
+    .recipe-top .picture-button {
+      align-self: start;
+    }
+
+    .recipe-body {
+      grid-template-columns: minmax(17rem, 21.25rem) minmax(0, 1fr);
+      column-gap: clamp(2.5rem, 6vw, 4.5rem);
+      margin-top: 3rem;
+    }
+  }
+
+  /* The versions of a drink. The chosen one differs only in color, so the row never moves. */
+  .versions {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 1rem 0.75rem;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    a {
+      display: block;
+      padding: 0.5625rem 0.9375rem;
+      border: 1px solid var(--color-line);
+      border-radius: 9999px;
+      color: var(--color-muted);
+      font-size: 1.125rem;
+      line-height: 1.5rem;
+    }
+
+    [aria-current] {
+      border-color: var(--color-ink);
+      background: var(--color-tile);
+      color: var(--color-ink);
+    }
+
+    @media (hover: hover) {
+      a:hover {
+        border-color: var(--color-ink);
+      }
+    }
+  }
+
+  .summary {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  /* Each fact has its name above it. */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+
+    dt {
+      color: var(--color-muted);
+      font-size: 1rem;
+    }
+  }
+
+  .ingredients {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 0.75rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    label {
+      display: flex;
+      flex: 1 1 8rem;
+      min-width: 0;
+      gap: 0.875rem;
+      padding-block: 0.75rem;
+      cursor: pointer;
+    }
+
+    input {
+      flex-shrink: 0;
+      width: 1.625rem;
+      height: 1.625rem;
+      accent-color: var(--color-accent);
+    }
+
+    label:has(:checked) {
+      color: var(--color-muted);
+      text-decoration: line-through;
+    }
+  }
+
+  .steps {
+    counter-reset: step;
+    max-width: 38rem;
+    margin-top: 1.25rem;
+    font-size: 1.3125rem;
+    line-height: 1.45;
+
+    > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    > li + li {
+      margin-top: 1.625rem;
+    }
+
+    > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-family: var(--font-title);
+      font-weight: 700;
+    }
+
+    h3 {
+      line-height: 1.45;
+    }
+  }
+
+  /* "optional" and "or buy it" behind the name of an ingredient. */
+  .quiet-word {
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    white-space: nowrap;
+  }
+
+  .step-time {
+    margin-left: 0.375rem;
+    color: var(--color-muted);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .notes {
+    max-width: 38rem;
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: 1.1875rem;
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <!-- "Add to Home Screen": build/appNamePlugin.js adds the manifest, with the name and the
+         icons. An iPhone takes its icon from apple-touch-icon first. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="application-name" content="%APP_NAME%" />
+    <meta
+      name="description"
+      content="Easy food, desserts and drinks for little work. Made for the phone in the kitchen."
+    />
+    <link rel="preload" href="/fonts/besley-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The bar of the phone: the color of the page, the same as --color-page in index.css. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141613" media="(prefers-color-scheme: dark)" />
+    <!-- Which color the empty page has before the first styles. The script puts in the saved choice. -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Sets light or dark before the page draws, so it never flashes the
+      // wrong one. Same key and colors as src/browser/theme.js.
+      ;(function () {
+        // A browser that blocks site data throws here: then the system decides.
+        let saved = null
+        try {
+          saved = localStorage.getItem('recipes.theme')
+        } catch {
+          // No saved choice.
+        }
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+        const theme = saved || (systemDark ? 'dark' : 'light')
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="color-scheme"]').content = theme
+        // Both tags, so the bar follows a saved choice, not the system setting.
+        const barColor = theme === 'dark' ? '#141613' : '#ffffff'
+        for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
+          tag.content = barColor
+        }
+      })()
+    </script>
+    <!-- The page color while the styles load, and when they do not come, so a night page is never
+         white. The same as --color-page in src/index.css. -->
+    <style>
+      html {
+        color-scheme: light;
+        background-color: #ffffff;
+      }
+      html[data-theme='dark'] {
+        color-scheme: dark;
+        background-color: #141613;
+      }
+      .not-yet,
+      noscript {
+        display: block;
+        padding: 1.5rem;
+        font-family: system-ui, sans-serif;
+      }
+      .not-yet {
+        animation: show 0s 1s backwards;
+      }
+      @keyframes show {
+        from {
+          visibility: hidden;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        .not-yet {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <!-- The app has its own dark mode, so the Dark Reader extension leaves it alone. -->
+    <meta name="darkreader-lock" />
+    <title>%APP_NAME%</title>
+  </head>
+  <body>
+    <!-- Until the app is there. On a fast line nobody sees it: it comes after a second. -->
+    <div id="root">
+      <p class="not-yet">Getting the recipes. Nothing here after a while? Load the page again.</p>
+    </div>
+    <noscript><p>This page needs JavaScript to show the recipes.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

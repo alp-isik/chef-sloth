@@ -1,0 +1,117 @@
+/* The picture on the page of a recipe, and the large one of ZoomPicture.jsx.
+   This file loads before index.css, so it stands outside its layers. */
+
+.picture-button {
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.zoom-sign {
+  display: grid;
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: var(--color-page);
+
+  svg {
+    width: 20px;
+  }
+}
+
+.picture-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+  background: var(--color-page);
+  color: var(--color-ink);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease-out,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* The dialog itself covers the page. */
+  &::backdrop {
+    background: none;
+  }
+}
+
+.zoom-stage {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  overflow: hidden;
+  /* The app zooms the picture, not the browser the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  /* Never larger than the file, so the whole picture is always sharp. */
+  img {
+    max-width: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    cursor: zoom-in;
+  }
+
+  .gliding {
+    transition: transform 0.25s ease-out;
+  }
+
+  &.zoomed img {
+    cursor: grab;
+  }
+
+  &.zoomed:active img {
+    cursor: grabbing;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gliding {
+      transition: none;
+    }
+  }
+}
+
+.zoom-buttons {
+  display: flex;
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  gap: 0.5rem;
+
+  .round-button {
+    background: var(--color-page);
+
+    &:active {
+      background: var(--color-line);
+    }
+  }
+}
+
+/* The page behind the large picture holds still. The room of its scroll bar stays, so nothing moves
+   sideways. ZoomPicture.jsx measures it. */
+html:has(.picture-dialog[open]) {
+  overflow: hidden;
+
+  body {
+    padding-right: var(--scroll-bar);
+  }
+}

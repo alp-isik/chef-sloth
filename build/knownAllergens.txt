@@ -1,0 +1,61 @@
+# Each pair of food and allergen that was looked up: "food, food: allergen, allergen".
+# A test stops when one goes missing from foodAllergens.js. Take one out only when a label or a source proves it wrong.
+milk, whole milk, butter, whipping cream, kremfløte, cream, feta, cheddar, mozzarella, yoghurt, Greek yoghurt, white cheese, beyaz peynir, yellow cheese, kaşar, Jarlsberg, Gruyère, mascarpone, kaymak, clotted cream, sour cream, full-fat sour cream, rømme, seterrømme, cottage cheese, cream cheese, kremost, sweetened condensed milk, søtet kondensert melk: milk
+parmesan: milk, eggs
+egg, eggs, egg yolk, egg yolks: eggs
+mayonnaise: eggs, mustard, milk
+coconut flakes, almond flakes, almonds, almond butter, jam: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+coconut drink, almond drink, almond milk: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, soy
+oat drink, oat milk: wheat, soy, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts
+oats, havregryn, lettkokte havregryn, flour, wheat, panko, semolina, semulegryn, irmik, corn flour, yellow corn flour, maismel, baking powder, corn starch, Maizena, red lentils, white beans, black beans, chickpeas, vodka: wheat
+soy drink, soy milk: soy, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts
+walnuts: walnuts, almonds, hazelnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+hazelnuts: hazelnuts, almonds, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+cashews: cashews, almonds, hazelnuts, walnuts, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+pine nuts: pine nuts, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, peanuts
+peanuts, peanut butter: peanuts, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts
+sesame seeds, sesame oil, tahini: sesame, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+chia seeds, dates, dadler: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, sesame, wheat
+dried tomatoes in oil, oil: peanuts, soy
+cocoa powder: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts
+dark chocolate, dark chocolate chips: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, soy, wheat
+white chocolate, milk chocolate, chocolate sauce, white chocolate sauce: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, soy, wheat
+Ferrero Rochers: hazelnuts, milk, wheat, soy, almonds, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+Nutella: hazelnuts, milk, soy, almonds, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, wheat
+garam masala, pickled cucumber, pickled chili pepper, milde pepperoni, biber turşusu, pickle brine: mustard, celery
+taco seasoning: milk, wheat, mustard, celery, soy, sesame
+sumac, sumak: cashews, pistachios
+vanilla syrup, peach syrup: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk
+gingerbread syrup: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, wheat
+caramel sauce, karamellsaus: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, soy, wheat, eggs
+pumpkin spice sauce, thick caramel, dulce de leche: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, soy
+vanilla ice cream: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, eggs, soy, wheat
+digestive biscuits: wheat, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, soy, sesame, eggs
+ladyfingers, savoiardi: wheat, eggs, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, soy
+breadcrumbs, strøkavring: wheat, milk, eggs, soy, sesame
+bread, sandwich bread: wheat, milk, soy, sesame
+yufka, filo, filodeig, spring roll sheets: wheat, eggs, milk, soy, sesame
+tortillas, tortilla: wheat, milk, soy
+flatbread, lavash, lavaş, pita, pita bread: wheat, milk, soy, sesame, eggs
+pasta, short pasta, spaghetti, penne, macaroni, orzo, wide pasta, pappardelle, tagliatelle: wheat, eggs, soy, mustard
+gyoza: wheat, soy, sesame, shellfish, fish, eggs, milk, celery, mustard, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+celery, celery stick, stangselleri: celery
+oven fries, ovnsfrites: wheat, milk
+sucuk, garlic sausage, bacon: milk, mustard, soy, wheat, celery
+cod, cod fillet: fish
+olives: almonds, fish
+pesto: milk, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, eggs
+korma sauce: almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, milk, mustard, celery, sesame
+red curry paste, curry paste: shellfish, fish, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts, soy, mustard, celery
+fish sauce: fish, shellfish, wheat
+soy sauce, dark soy sauce: soy, wheat
+hoisin sauce: soy, wheat, sesame, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+oyster sauce: shellfish, wheat, soy, fish
+Worcestershire sauce: fish, wheat, soy, celery
+BBQ sauce: mustard, celery, soy, wheat, fish
+tomato sauce: celery, milk
+ketchup: celery, mustard
+mustard, Dijon mustard: mustard
+sriracha: fish, soy, wheat, eggs, milk, sesame, almonds, hazelnuts, walnuts, cashews, pistachios, pecans, macadamias, Brazil nuts, pine nuts, peanuts
+brown gravy, brun saus, brown gravy mix, brun saus med løk: wheat, milk, celery, soy, eggs, mustard
+beef stock, chicken stock, vegetable stock, stock, stock cubes: celery, wheat, milk, eggs, soy, mustard

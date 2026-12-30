@@ -1,0 +1,235 @@
+/* The line above the list with "Just pick for me", the slider with the sloth and "Tried or not". All of
+   them keep their place for every kind and every search.
+   This file loads before index.css, so it stands outside its layers. */
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+
+  /* A long heading takes two lines, in the room of one. It leaves room for the button and not for the slider. */
+  h1 {
+    display: flex;
+    flex: 1 1 calc(100% - 12rem);
+    align-items: center;
+    min-width: 0;
+    min-height: 3.875rem;
+    font-size: clamp(1.25rem, 6.6vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .tried-choice {
+    flex-shrink: 0;
+  }
+
+  /* On a wide screen the slider stands on the right, above the two buttons and as wide as both. The heading is
+     as high as both lines, in one size for every kind: the longest one, "Syrups and sauces", still fits in one line. */
+  @media (width > 43.75rem) {
+    display: grid;
+    reading-flow: grid-rows;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    margin-bottom: 1.5rem;
+    /* Room for the focus ring, which the bar on top would cover. */
+    padding-top: 0.375rem;
+
+    h1 {
+      grid-area: 1 / 1 / span 2;
+      min-height: 0;
+      font-size: min((100vw - 26rem) / 10.5, 5.75rem);
+      line-height: 1;
+      /* The room in the letters: with it they stand in the middle and start where the photos do. */
+      padding-bottom: 0.08em;
+      margin-left: -0.025em;
+    }
+
+    .lazy-slider {
+      grid-area: 1 / 2 / auto / span 2;
+    }
+
+    .tried-choice {
+      grid-area: 2 / 2;
+    }
+
+    .pick-button {
+      grid-area: 2 / 3;
+    }
+  }
+}
+
+/* As high as the screen, also with an empty list: else the page gets shorter and the slider jumps away under
+   the finger. */
+.wall-page:has(.lazy-slider) {
+  min-height: 100vh;
+}
+
+/* The bar is as high as the other buttons. It is red up to the sloth. */
+.lazy-slider {
+  --sloth: 2.75rem;
+  --way: calc(var(--lazy) * (100% - var(--sloth)));
+  position: relative;
+  flex: 1 1 10rem;
+  height: var(--sloth);
+  border-radius: 9999px;
+  background: linear-gradient(var(--color-accent) 0 0) no-repeat var(--color-tile);
+  background-size: calc(var(--way) + var(--sloth) / 2) 100%;
+  transition: background-size 0.15s ease-out;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: inherit;
+    appearance: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+
+  /* The handle has the size of the sloth, who lies under it. */
+  input::-webkit-slider-thumb {
+    width: var(--sloth);
+    height: var(--sloth);
+    appearance: none;
+    background: none;
+    cursor: grab;
+  }
+
+  input::-moz-range-thumb {
+    width: var(--sloth);
+    height: var(--sloth);
+    border: 0;
+    background: none;
+    cursor: grab;
+  }
+
+  &:has(:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: inset 0 0 0 1.5px var(--color-ink);
+    }
+  }
+}
+
+.lazy-words {
+  display: grid;
+  position: absolute;
+  inset-block: 0;
+  place-items: center;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &.after {
+    right: 0;
+    left: calc(var(--way) + var(--sloth));
+    padding-right: 0.5rem;
+  }
+
+  &.before {
+    right: calc(100% - var(--way));
+    left: 0;
+    padding: 0 1.75rem 0 0.75rem;
+    color: var(--color-page);
+  }
+}
+
+/* The way that he can go. */
+.lazy-way {
+  position: absolute;
+  right: 1rem;
+  color: var(--color-muted);
+
+  svg {
+    width: 1.125rem;
+    rotate: -90deg;
+  }
+}
+
+.lazy-long {
+  @media (width <= 43.75rem) {
+    display: none;
+  }
+}
+
+.lazy-sloth {
+  position: absolute;
+  top: 0;
+  left: var(--way);
+  width: var(--sloth);
+  transition: left 0.15s ease-out;
+
+  /* His head sinks to the side. */
+  img {
+    border-radius: 9999px;
+    rotate: calc(var(--lazy) * -65deg);
+    transition: rotate 0.15s ease-out;
+  }
+
+  /* Each "z" is smaller and lower than the one before, back to his head. */
+  span {
+    position: absolute;
+    color: var(--color-page);
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  span:nth-of-type(1) {
+    top: 1rem;
+    left: -0.5rem;
+    font-size: 0.75rem;
+  }
+
+  span:nth-of-type(2) {
+    top: 0.5rem;
+    left: -1rem;
+    font-size: 0.875rem;
+  }
+
+  span:nth-of-type(3) {
+    top: 0.125rem;
+    left: -1.625rem;
+    font-size: 1rem;
+  }
+}
+
+/* What he says, only while somebody moves him. It lies over the page, so nothing makes room for it. */
+.lazy-mood {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 0.375rem);
+  left: clamp(3.5rem, calc(var(--way) + var(--sloth) / 2), calc(100% - 3.5rem));
+  translate: -50% 0;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-page);
+  border-radius: 0.875rem;
+  background: var(--color-ink);
+  color: var(--color-page);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+
+  :is(input:active, input:focus-visible) + & {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lazy-slider,
+  .lazy-sloth,
+  .lazy-sloth img,
+  .lazy-mood {
+    transition: none;
+  }
+}

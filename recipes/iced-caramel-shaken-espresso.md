@@ -1,0 +1,30 @@
+# Caramel shaken espresso
+
+kind: drink
+tried: yes
+group: Coffee
+page: Shaken espresso
+flavor: Caramel
+about: Caramel in the coffee and on the foam
+servings: 1
+glass: tall glass
+size: 400 ml
+
+## Ingredients
+
+- 3 espresso shot(s) of 30 ml
+- 1 1/2 tbsp [caramel sauce](caramel-sauce)
+- 150 g ice cubes
+- 100 ml whole milk
+
+## Steps
+
+1. Espresso: Put 1 tbsp caramel sauce in a large jar. Pull {3} hot espresso shot(s) on top, and stir until the sauce is melted. Do it before the ice goes in: cold sauce stays in lumps.
+2. Shake (15 sec): Add 150 g ice cubes, close the lid, and shake until it foams.
+3. Serve: Pour it all into {1} tall glass(es), and top it up with 100 ml cold milk. Finish with 1/2 tbsp caramel sauce in a thin line.
+
+## Notes
+
+- Too thick from the fridge? Warm the sauce for a few seconds.
+- No espresso machine? Use 90 ml strong coffee from a moka pot, or 1 1/2 tbsp instant coffee in 90 ml hot water.
+- For more than two glasses, shake in rounds.

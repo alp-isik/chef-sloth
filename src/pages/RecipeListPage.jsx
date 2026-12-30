@@ -1,0 +1,152 @@
+import { useId } from 'react'
+import { changeSearch } from '../browser/address.js'
+import { usePageStart } from '../browser/usePageStart.js'
+import { emptyListText } from '../emptyList.js'
+import { findTiles } from '../findTiles.js'
+import { placeOf, sortForWall, splitInParts } from '../kinds.js'
+import { HiddenLine } from '../parts/HiddenLine.jsx'
+import { LazySlider } from '../parts/LazySlider.jsx'
+import { PageFoot } from '../parts/PageFoot.jsx'
+import { PickForMe } from '../parts/PickForMe.jsx'
+import { RecipeTile } from '../parts/RecipeTile.jsx'
+import { TriedChoice } from '../parts/TriedChoice.jsx'
+import { isLargeTile } from '../wall.js'
+import { recipesText } from '../words.js'
+
+const FIRST_RECIPE = 'slow-cooked-white-beans-with-beef'
+
+// `searched` is the `query` with its typing mistakes made good.
+export function RecipeListPage({
+  pages,
+  query,
+  searched,
+  lazy,
+  tried,
+  chosenKind,
+  onChange,
+  allergies,
+  isShowingHidden,
+  onShowHidden,
+}) {
+  const place = placeOf(chosenKind)
+  const headingRef = usePageStart(place)
+  const isSearch = query.trim() !== ''
+  const isLazy = lazy !== ''
+
+  const findWith = (choices) =>
+    findTiles(pages, {
+      query: searched,
+      filter: chosenKind,
+      allergies,
+      isShowingHidden,
+      ...choices,
+    })
+  const { tiles: found, hiddenCount, hiddenIds } = findWith({ lazy, tried })
+  const isNothingFound = found.length === 0 && hiddenCount === 0
+  const sorted = sortForWall(found)
+  const ordered = [
+    ...sorted.filter(({ slug }) => slug === FIRST_RECIPE),
+    ...sorted.filter(({ slug }) => slug !== FIRST_RECIPE),
+  ]
+  // What a search finds is one wall.
+  const parts = isSearch ? [{ label: '', tiles: ordered }] : splitInParts(ordered, chosenKind)
+  const tiles = parts.flatMap((part) => part.tiles)
+
+  const listName = chosenKind.kind === '' ? 'All recipes' : chosenKind.label
+  const foundText = isNothingFound ? 'Nothing found' : `${recipesText(found.length)} found`
+  const heading = isSearch ? foundText : listName
+
+  // The page stays where it is, so the control does not move away under the finger.
+  function changeInPlace(choice) {
+    changeSearch({
+      q: query,
+      lazy,
+      tried,
+      kind: chosenKind.kind,
+      group: chosenKind.group,
+      ...choice,
+    })
+  }
+
+  function showAll() {
+    onChange({})
+    headingRef.current.focus({ preventScroll: true })
+  }
+
+  return (
+    <main className="wall-page">
+      <div className="list-head">
+        <h1 ref={headingRef} tabIndex={-1}>
+          {heading}
+        </h1>
+        <PickForMe tiles={tiles} hiddenCount={hiddenCount} />
+        <LazySlider lazy={lazy} onChange={(minutes) => changeInPlace({ lazy: minutes })} />
+        <TriedChoice tried={tried} onChange={(value) => changeInPlace({ tried: value })} />
+      </div>
+
+      <div role="status">
+        {searched !== query && found.length + hiddenCount > 0 && (
+          <p className="mb-4 text-muted">
+            Nothing for “{query.trim()}”, so this is “{searched}”.
+          </p>
+        )}
+        {(isSearch || isLazy || tried !== '') && found.length > 0 && (
+          <p className="sr-only">{foundText}</p>
+        )}
+        {isNothingFound && (
+          <p className="text-xl">
+            {emptyListText({ query: query.trim(), place, lazy, tried }, (choices) => {
+              const { tiles: others, hiddenCount: hiddenOthers } = findWith(choices)
+              return others.length + hiddenOthers > 0
+            })}
+          </p>
+        )}
+      </div>
+      {isNothingFound && (
+        <button type="button" className="text-link mt-2" onClick={showAll}>
+          Show all recipes
+        </button>
+      )}
+
+      <HiddenLine
+        count={hiddenCount}
+        ids={hiddenIds}
+        allergies={allergies}
+        isShowing={isShowingHidden}
+        onChange={onShowHidden}
+      />
+
+      {parts.map((part) => (
+        <WallPart key={part.label} {...part} />
+      ))}
+      {found.length > 0 && <PageFoot />}
+    </main>
+  )
+}
+
+// The tiles of one part of the list under its heading, or the whole list with no heading of its own.
+function WallPart({ label, tiles }) {
+  const headingId = useId()
+  const isInPart = label !== ''
+  const wall = (
+    <ul className="wall">
+      {tiles.map((recipe, index) => {
+        const isLarge = isLargeTile(tiles, index, isInPart)
+        return (
+          <li key={recipe.slug} className={isLarge ? 'large' : undefined}>
+            <RecipeTile recipe={recipe} isLarge={isLarge} NameTag={isInPart ? 'h3' : 'h2'} />
+          </li>
+        )
+      })}
+    </ul>
+  )
+  if (!isInPart) {
+    return wall
+  }
+  return (
+    <section className="wall-part" aria-labelledby={headingId}>
+      <h2 id={headingId}>{label}</h2>
+      {wall}
+    </section>
+  )
+}

@@ -1,0 +1,202 @@
+/* The button and the slot machine of PickForMe.jsx. index.css has the look of the dialog itself.
+   This file loads before index.css, so it stands outside its layers. */
+
+.pick-button {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  /* Narrower on a small phone, so the heading next to it has room. */
+  padding-inline: clamp(0.75rem, 11vw - 1.45rem, 1.25rem);
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-weight: 600;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+/* The lower edge holds still, so the buttons never move under a finger when the warnings differ. */
+.pick-dialog {
+  --below: max(1rem, 50dvh - 22rem);
+  flex-direction: column;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 1rem - var(--below));
+  margin-bottom: var(--below);
+
+  &[open] {
+    display: flex;
+  }
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.125rem, 8.5vw - 0.6rem, 1.625rem);
+  }
+}
+
+.pick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* It gives its height to the warnings when the screen is small, so nobody has to scroll to see them. */
+.pick-window {
+  flex: 0 1 min(22rem, 100vw - 5rem);
+  container-type: size;
+  min-height: 5rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+
+  .picture {
+    height: 100cqh;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+}
+
+/* The result stands on top, and the strip rolls down to it. */
+.pick-strip:not(.done) {
+  transform: translateY(calc(-100% + 100cqh));
+}
+
+.pick-words {
+  display: grid;
+  margin-top: 0.75rem;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.pick-wait {
+  text-wrap: balance;
+  align-self: center;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.pick-line {
+  color: var(--color-muted);
+}
+
+.pick-result {
+  text-align: center;
+
+  .allergy-info {
+    margin-top: 0.75rem;
+  }
+
+  .allergy-warning {
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.875rem;
+    font-size: 1rem;
+    text-align: left;
+  }
+}
+
+/* Room for a name of two lines. */
+.pick-name {
+  display: grid;
+  min-height: 3.5rem;
+  place-items: center;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.pick-labels {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* It keeps its room, but nobody can see or hear it. */
+.hidden-yet {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick-strip.done,
+  .pick-result:not(.hidden-yet) {
+    animation: pick-fade 0.2s ease-out;
+  }
+}
+
+@keyframes pick-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Stays in sight under warnings that are longer than the screen. */
+.pick-end {
+  display: flex;
+  position: sticky;
+  bottom: -1.5rem;
+  gap: 0.625rem;
+  margin: 0.25rem -1.5rem -1.5rem;
+  padding: 0.75rem 1.5rem 1.5rem;
+  background: var(--color-page);
+
+  > * {
+    display: grid;
+    flex: 1;
+    min-height: 3rem;
+    place-items: center;
+    border: 1.5px solid var(--color-edge);
+    border-radius: 9999px;
+    font-weight: 600;
+  }
+
+  .cook {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-page);
+  }
+}
+
+/* On a phone on its side, the photo stands on the left, so the warnings have room above the buttons. */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .pick-dialog {
+    width: min(42rem, calc(100vw - 2rem));
+
+    &[open]:has(.pick-window) {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      column-gap: 1.25rem;
+    }
+  }
+
+  .pick-window {
+    grid-row: 1 / 4;
+    min-height: 12rem;
+    margin: 0;
+  }
+
+  .pick-top,
+  .pick-words,
+  .pick-end {
+    grid-column: 2;
+  }
+
+  .pick-window ~ .pick-end {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .pick-line {
+    display: none;
+  }
+
+  .pick-name {
+    min-height: 0;
+  }
+}

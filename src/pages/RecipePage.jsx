@@ -1,0 +1,139 @@
+import { listFitting, signOf } from '../allergyWarnings.js'
+import { goBack } from '../browser/address.js'
+import { useAllergies } from '../browser/useAllergies.js'
+import { readProgress, saveProgress, useCookingProgress } from '../browser/useCookingProgress.js'
+import { usePageStart } from '../browser/usePageStart.js'
+import { useScreenOn } from '../browser/useScreenOn.js'
+import { listChoices } from '../drinkVersions.js'
+import { AllergyMark } from '../parts/AllergyMark.jsx'
+import { AllergyWarning } from '../parts/AllergyWarning.jsx'
+import { BackIcon } from '../parts/icons.jsx'
+import { IngredientList } from '../parts/IngredientList.jsx'
+import { NoteList } from '../parts/NoteList.jsx'
+import { PageLink } from '../parts/PageLink.jsx'
+import { PageFoot } from '../parts/PageFoot.jsx'
+import { RecipePicture } from '../parts/RecipePicture.jsx'
+import { RecipeSummary } from '../parts/RecipeSummary.jsx'
+import { SendButton } from '../parts/SendButton.jsx'
+import { ServeWith } from '../parts/ServeWith.jsx'
+import { ServingsControl } from '../parts/ServingsControl.jsx'
+import { StartAgainButton } from '../parts/StartAgainButton.jsx'
+import { StepList } from '../parts/StepList.jsx'
+import { VersionPicker } from '../parts/VersionPicker.jsx'
+import { ZoomPicture } from '../parts/ZoomPicture.jsx'
+
+const SCREEN_TEXT = {
+  '': '',
+  on: 'The screen stays on while this page is open.',
+  off: 'The screen can turn off while this page is open.',
+}
+
+// `recipe` is the chosen version of the `page`. `recipeBefore` is the recipe that this one was opened from,
+// when there is one, such as the drink of a syrup. `serveWith` are the dishes that this one names,
+// `goesWith` the ones that name this one.
+export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) {
+  const headingRef = usePageStart(recipe.name)
+  const screen = useScreenOn()
+  const [allergies] = useAllergies()
+  const { versions } = page
+  // As in the list, only the versions that fit. The open one stays, also when a link leads to one that does not.
+  const fitting = listFitting(versions, allergies)
+  const offered = versions.filter((version) => version === recipe || fitting.includes(version))
+  const hasPicture = versions.some(({ picture }) => picture !== '')
+
+  // Two iced lattes stay two when they become hot ones, also when the file of the other one is written for four.
+  function keepServings(slug) {
+    const servings = readProgress(recipe.slug).servings ?? recipe.servings
+    const written = versions.find((version) => version.slug === slug).servings
+    saveProgress(slug, { servings: servings === written ? null : servings })
+  }
+
+  return (
+    <main className="recipe-page">
+      <div className="flex items-center justify-between gap-x-4">
+        <PageLink slug={recipeBefore?.slug ?? ''} onOpen={goBack} className="back-link">
+          <BackIcon />
+          <span className="flex flex-wrap items-center gap-x-3">
+            <span>Back to {recipeBefore?.name ?? 'the recipes'}</span>
+            {recipeBefore && <AllergyMark mark={signOf(recipeBefore, [recipeBefore], allergies)} />}
+          </span>
+        </PageLink>
+        <SendButton key={recipe.slug} recipe={recipe} />
+      </div>
+
+      <header className="recipe-top">
+        <div>
+          <h1 ref={headingRef} tabIndex={-1}>
+            {page.name}
+          </h1>
+          {versions.length > 1 && (
+            <VersionPicker choices={listChoices(offered, recipe)} onLeave={keepServings} />
+          )}
+          <RecipeSummary versions={versions} chosen={recipe} />
+          <ServeWith title="Serve with" recipes={serveWith} />
+          <ServeWith title="Goes with" recipes={goesWith} />
+        </div>
+        {recipe.picture !== '' && <ZoomPicture recipe={recipe} />}
+        {recipe.picture === '' && hasPicture && <RecipePicture recipe={recipe} />}
+      </header>
+
+      <RecipeBody
+        key={recipe.slug}
+        recipe={recipe}
+        dishes={[...serveWith, ...goesWith]}
+        screenText={SCREEN_TEXT[screen]}
+      />
+      <PageFoot />
+    </main>
+  )
+}
+
+// The part to cook from. Each version keeps its own ticks.
+function RecipeBody({ recipe, dishes, screenText }) {
+  const { progress, saveProgress: save, saveTick } = useCookingProgress(recipe.slug)
+  const servings = progress.servings ?? recipe.servings
+  const factor = recipe.servings ? servings / recipe.servings : 1
+  const [allergies] = useAllergies()
+
+  return (
+    <div className="recipe-body">
+      <AllergyWarning recipe={recipe} allergies={allergies} />
+      <section aria-labelledby="ingredients">
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <h2 id="ingredients">Ingredients</h2>
+          <StartAgainButton progress={progress} onChange={save} />
+        </div>
+        {recipe.servings && (
+          <ServingsControl
+            servings={servings}
+            written={recipe.servings}
+            hasTimesNote={recipe.kind !== 'drink'}
+            onChange={(value) => save({ servings: value === recipe.servings ? null : value })}
+          />
+        )}
+        <IngredientList
+          ingredients={recipe.ingredients}
+          factor={factor}
+          allergies={allergies}
+          ticked={progress.ticked}
+          onTick={saveTick}
+        />
+      </section>
+
+      <div>
+        <section aria-labelledby="steps">
+          <h2 id="steps">Steps</h2>
+          <p className="min-h-6 text-muted">{screenText}</p>
+          <StepList steps={recipe.steps} factor={factor} dishes={dishes} allergies={allergies} />
+        </section>
+
+        {recipe.notes.length > 0 && (
+          <section aria-labelledby="notes" className="mt-10">
+            <h2 id="notes">Notes</h2>
+            <NoteList notes={recipe.notes} factor={factor} dishes={dishes} allergies={allergies} />
+          </section>
+        )}
+      </div>
+    </div>
+  )
+}

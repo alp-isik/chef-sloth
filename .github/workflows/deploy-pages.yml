@@ -1,0 +1,59 @@
+# Checks and builds the app, and puts it on GitHub Pages: on every push to main, and by hand (Actions tab, "Run workflow").
+# In Settings > Pages, the source must be "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    # The last line that fits a file counts. A recipe is an .md file too, so it comes back in at the end.
+    paths:
+      - '**'
+      - '!**.md'
+      - '!docs/**'
+      - '!devlog/**'
+      - 'recipes/**'
+  workflow_dispatch:
+
+# Each job gets only the rights it needs. The build runs npm packages, so it cannot deploy.
+permissions:
+  contents: read
+
+# Only one deploy at a time, and a new one waits for the one that runs.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only the repo with this name has the site. A copy of it does not deploy.
+    if: github.repository == 'alp-isik/chef-sloth'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

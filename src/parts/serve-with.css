@@ -1,0 +1,65 @@
+/* The cards of ServeWith.jsx. This file loads before index.css, so it stands outside its layers. */
+
+.serve-with {
+  margin-top: 1.5rem;
+}
+
+.serve-with-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.serve-with-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  min-height: 5rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--color-tile);
+
+  &:not(:has(.picture)) {
+    padding-left: 1rem;
+  }
+
+  /* In px: with a larger text size in the browser, the words need the room more. */
+  .picture {
+    flex-shrink: 0;
+    width: 104px;
+    height: 104px;
+    border-radius: 0.625rem;
+  }
+
+  .serve-with-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* A short sign stands next to the time, so the card keeps its height. The picture is too small for one. */
+  .serve-with-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  .allergy-sign {
+    position: static;
+    max-width: 100%;
+  }
+
+  &:active .serve-with-name {
+    color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    &:hover .serve-with-name {
+      color: var(--color-accent);
+    }
+  }
+}

@@ -1,0 +1,62 @@
+// The filters of the list: "All" and three words, and under them one row. Only one filter is on at a time.
+// A word shows its whole section, and the row then holds only the parts of it. With "All", the row holds every part.
+
+import { useEffect, useRef } from 'react'
+import { PageLink } from './PageLink.jsx'
+
+export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
+  const rowRef = useRef(null)
+  const words = filters.filter(({ isWord }) => isWord)
+  const parts = filters.filter(
+    ({ isWord, section }) => !isWord && (!chosen?.section || section === chosen.section),
+  )
+
+  // The chosen one can be outside of the screen, such as after a link to the last one.
+  useEffect(() => {
+    const row = rowRef.current
+    const link = row.querySelector('[aria-current]')
+    row.scrollLeft = link ? link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2 : 0
+  }, [chosen?.label])
+
+  // The filter that is on is the "page". With a part of a section on, the word of that section is marked too.
+  const markOf = ({ label, section, isWord }) => {
+    if (label === chosen?.label) {
+      return 'page'
+    }
+    return isWord && section === chosen?.section ? 'true' : undefined
+  }
+
+  const linkTo = (filter) => {
+    const { label, kind, group, count, most } = filter
+    const search = { q: query, lazy, tried, kind, group }
+    return (
+      <PageLink search={search} onOpen={() => onChange(search)} aria-current={markOf(filter)}>
+        {label}
+        {/* The room of the highest number, so the row holds still when a filter changes it. */}
+        <span className="count" style={{ minWidth: `${String(most).length}ch` }}>
+          {' '}
+          {count}
+        </span>
+      </PageLink>
+    )
+  }
+
+  const isNewSection = (index) => index > 0 && parts[index - 1].section !== parts[index].section
+
+  return (
+    <>
+      <ul className="words">
+        {words.map((word) => (
+          <li key={word.label}>{linkTo(word)}</li>
+        ))}
+      </ul>
+      <ul ref={rowRef} className="kinds sideways">
+        {parts.map((filter, index) => (
+          <li key={filter.label} className={isNewSection(index) ? 'new-section' : undefined}>
+            {linkTo(filter)}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
