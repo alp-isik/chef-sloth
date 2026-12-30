@@ -2,6 +2,8 @@
 
 Easy food, desserts and drinks for little work, in one place, on the phone in the kitchen and on the web. Each recipe is a text file in this repo.
 
+**Live:** [alp.isik.no/chef-sloth](https://alp.isik.no/chef-sloth/)
+
 <p align="center">
   <img src="docs/chef-sloth.webp" width="1000" alt="The food on a computer, under its headings, the page of the tiramisu on a phone, and the first page at night with a sleepy sloth on the slider">
 </p>

@@ -4,7 +4,7 @@ Done work goes to the [devlog](devlog/README.md).
 
 ## Now
 
-- [ ] Online at the address in `build/siteAddress.js`: `.github/workflows/deploy-pages.yml` puts it there on each push, when the source in Settings > Pages is "GitHub Actions". Then send a link in the chat apps that my friends use, to see that each one shows the photo (they are WebP).
+- [ ] Send a link in the chat apps that my friends use, to see that each one shows the photo (they are WebP).
 
 ## Next
 
@@ -14,7 +14,7 @@ Done work goes to the [devlog](devlog/README.md).
   - Breakfasts: the Dutch baby, the pancakes, the French toasts, the two with oats, and the Turkish ones with bread or cheese.
   - Desserts: all but the banana bread. The burnt cheesecake first: its time depends on the oven.
   - Drinks: the salted caramel hot chocolate, the lassi, the cream soda and the hot apple juice. The syrups and sauces can wait: I use bought ones, and make only the vanilla sweet cream.
-- After it is online: use it with no internet.
+- Use it with no internet.
 - Add a recipe from the phone.
 
 ## Decisions

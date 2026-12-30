@@ -50,4 +50,6 @@ One wall of 105 recipes looks good, but who wants something Italian had to searc
 
 A recipe can also leave the book now: "Send" opens the share sheet of the phone, and the chat shows the photo and the name. And "vegetarian" in the search finds what has no meat or fish, worked out from the ingredients.
 
+The same day the book went online, at [alp.isik.no/chef-sloth](https://alp.isik.no/chef-sloth/).
+
 ![The parts of the wall with their headings, a recipe with the button Send, and the drinks at night](images/2026-12-30-parts.webp)
