@@ -7,8 +7,9 @@
   /* Narrower on a small phone, so the heading next to it has room. */
   padding-inline: clamp(0.75rem, 11vw - 1.45rem, 1.25rem);
   border-radius: 9999px;
-  background: var(--color-ink);
-  color: var(--color-page);
+  background: var(--color-fill);
+  color: var(--color-on-fill);
+  box-shadow: inset 0 0 0 1.5px var(--color-fill-edge);
   font-weight: 600;
 
   &:active {
@@ -157,9 +158,9 @@
   }
 
   .cook {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-page);
+    border-color: var(--color-fill-edge);
+    background: var(--color-fill);
+    color: var(--color-on-fill);
   }
 }
 

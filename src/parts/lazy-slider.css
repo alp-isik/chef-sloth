@@ -65,7 +65,7 @@
   min-height: 100vh;
 }
 
-/* The bar is as high as the other buttons. It is red up to the sloth. */
+/* The bar is as high as the other buttons. It is gold up to the sloth. */
 .lazy-slider {
   --sloth: 2.75rem;
   --way: calc(var(--lazy) * (100% - var(--sloth)));
@@ -73,9 +73,20 @@
   flex: 1 1 10rem;
   height: var(--sloth);
   border-radius: 9999px;
-  background: linear-gradient(var(--color-accent) 0 0) no-repeat var(--color-tile);
-  background-size: calc(var(--way) + var(--sloth) / 2) 100%;
-  transition: background-size 0.15s ease-out;
+  background: var(--color-tile);
+
+  /* The gold part ends under the sloth. As a gradient it also shows in high contrast. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: calc(var(--way) + var(--sloth) / 2);
+    border-radius: 9999px 0 0 9999px;
+    background: linear-gradient(var(--color-fill) 0 0);
+    box-shadow: inset 0 0 0 1.5px var(--color-fill-edge);
+    transition: width 0.15s ease-out;
+  }
 
   input {
     position: absolute;
@@ -114,7 +125,8 @@
   }
 
   @media (hover: hover) {
-    &:hover {
+    &:hover,
+    &:hover::before {
       box-shadow: inset 0 0 0 1.5px var(--color-ink);
     }
   }
@@ -139,7 +151,7 @@
     right: calc(100% - var(--way));
     left: 0;
     padding: 0 1.75rem 0 0.75rem;
-    color: var(--color-page);
+    color: var(--color-on-fill);
   }
 }
 
@@ -178,7 +190,7 @@
   /* Each "z" is smaller and lower than the one before, back to his head. */
   span {
     position: absolute;
-    color: var(--color-page);
+    color: var(--color-on-fill);
     font-family: var(--font-title);
     font-weight: 700;
     line-height: 1;
@@ -226,7 +238,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lazy-slider,
+  .lazy-slider::before,
   .lazy-sloth,
   .lazy-sloth img,
   .lazy-mood {

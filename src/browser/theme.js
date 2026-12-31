@@ -2,7 +2,7 @@
 // index.html sets the theme before the page draws, with the same key and colors as here.
 
 const THEME_KEY = 'recipes.theme'
-const BAR_COLORS = { light: '#ffffff', dark: '#141613' }
+const BAR_COLORS = { light: '#e5e3df', dark: '#24272b' }
 
 // Also holds for a browser that blocks site data, until the page closes.
 let hasChosen = false

@@ -35,17 +35,23 @@
   unicode-range: U+0100-0130, U+0132-02BA, U+1E00-1EFF;
 }
 
-/* A white page, warm gray tiles, black text and one red. At night the same on near black.
+/* By day a stone page with lighter tiles, at night slate. The gold of the sloth is on what somebody presses or
+   has picked: "fill" under the words, "fill-edge" around it by day, and "accent" for words, icons and the focus.
+   Red ("danger") is only for allergies and errors.
    Text has a contrast of 4.5:1 or more in both modes, the edge of a button 3:1.
    The page color is also in index.html, theme.js and appNamePlugin.js. */
 @theme {
-  --color-page: #ffffff;
-  --color-tile: #f3f1ee;
-  --color-ink: #1a1c19;
-  --color-muted: #5f655d;
-  --color-accent: #c8361d;
-  --color-edge: #858b82;
-  --color-line: #dfe2dc;
+  --color-page: #e5e3df;
+  --color-tile: #f5f4f1;
+  --color-ink: #24211c;
+  --color-muted: #5b564d;
+  --color-accent: #7d5200;
+  --color-fill: #f2b035;
+  --color-on-fill: #24211c;
+  --color-fill-edge: #7d5200;
+  --color-danger: #b32d14;
+  --color-edge: #7b766c;
+  --color-line: #cbc7bf;
 
   --font-sans: 'Jost', system-ui, sans-serif;
   --font-title: 'Besley', Georgia, serif;
@@ -57,26 +63,34 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-page: #141613;
-  --color-tile: #262320;
-  --color-ink: #f1f2ec;
-  --color-muted: #a5aca1;
-  --color-accent: #ff8d73;
-  --color-edge: #757c72;
-  --color-line: #2f332d;
+  --color-page: #24272b;
+  --color-tile: #34383e;
+  --color-ink: #eef0f3;
+  --color-muted: #aeb6c1;
+  --color-accent: #f4bd55;
+  --color-fill: #f4bd55;
+  --color-on-fill: #24272b;
+  --color-fill-edge: transparent;
+  --color-danger: #ff957c;
+  --color-edge: #87919e;
+  --color-line: #454a51;
 }
 
 /* On paper: always the light colors, and only what helps in the kitchen. */
 @media print {
   :root[data-theme='dark'] {
     color-scheme: light;
-    --color-page: #ffffff;
-    --color-tile: #f3f1ee;
-    --color-ink: #1a1c19;
-    --color-muted: #5f655d;
-    --color-accent: #c8361d;
-    --color-edge: #858b82;
-    --color-line: #dfe2dc;
+    --color-page: #e5e3df;
+    --color-tile: #f5f4f1;
+    --color-ink: #24211c;
+    --color-muted: #5b564d;
+    --color-accent: #7d5200;
+    --color-fill: #f2b035;
+    --color-on-fill: #24211c;
+    --color-fill-edge: #7d5200;
+    --color-danger: #b32d14;
+    --color-edge: #7b766c;
+    --color-line: #cbc7bf;
   }
 
   .top-bar,
@@ -407,7 +421,7 @@
     }
   }
 
-  /* A filter as a pill, black when it is on. */
+  /* A filter as a pill, gold when it is on. */
   .kinds a,
   .tried-choice {
     padding: 0.625rem 1.125rem;
@@ -417,8 +431,9 @@
 
     &[aria-current],
     &.is-on {
-      background: var(--color-ink);
-      color: var(--color-page);
+      background: var(--color-fill);
+      color: var(--color-on-fill);
+      box-shadow: inset 0 0 0 1.5px var(--color-fill-edge);
     }
   }
 
@@ -450,7 +465,7 @@
       cursor: pointer;
     }
 
-    /* The open list has the colors of the page, not those of the black pill. */
+    /* The open list has the colors of the page, not those of the gold pill. */
     option {
       background: var(--color-page);
       color: var(--color-ink);

@@ -15,8 +15,8 @@
     <link rel="preload" href="/fonts/besley-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- The bar of the phone: the color of the page, the same as --color-page in index.css. -->
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141613" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e5e3df" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#24272b" media="(prefers-color-scheme: dark)" />
     <!-- Which color the empty page has before the first styles. The script puts in the saved choice. -->
     <meta name="color-scheme" content="light dark" />
     <script>
@@ -35,7 +35,7 @@
         document.documentElement.dataset.theme = theme
         document.querySelector('meta[name="color-scheme"]').content = theme
         // Both tags, so the bar follows a saved choice, not the system setting.
-        const barColor = theme === 'dark' ? '#141613' : '#ffffff'
+        const barColor = theme === 'dark' ? '#24272b' : '#e5e3df'
         for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
           tag.content = barColor
         }
@@ -46,11 +46,11 @@
     <style>
       html {
         color-scheme: light;
-        background-color: #ffffff;
+        background-color: #e5e3df;
       }
       html[data-theme='dark'] {
         color-scheme: dark;
-        background-color: #141613;
+        background-color: #24272b;
       }
       .not-yet,
       noscript {
