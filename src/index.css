@@ -165,14 +165,15 @@
     margin-top: 3.5rem;
     color: var(--color-muted);
     font-size: 1rem;
+  }
 
-    a {
-      display: inline-block;
-      padding-block: 0.5rem;
-      color: var(--color-ink);
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
-    }
+  .page-foot a,
+  .underlined-link {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   /* What is too long for the screen scrolls sideways, with no bar. */

@@ -25,6 +25,7 @@ Easy food, desserts and drinks for little work, in one place, on the phone in th
 - **What to serve with it:** the beans show the rice as a card near the top, and the rice points back. A card has the same allergy sign as a tile in the list.
 - **A drink or a dessert links to its syrup or sauce,** when that has a recipe of its own. When shops sell it too, the ingredient says "or buy it".
 - **Each recipe has its own address,** to send to a friend. The chat shows its photo, its name and its line.
+- **Send me a recipe:** a form for who has a good one, with a link at the end of the list and under a search that finds nothing. It makes a text in the form of the recipe files. The share sheet of the phone sends it, a computer copies it, and a link opens an email with it. What is typed stays in the browser until it is cleared.
 - **Light and dark,** as the phone is set, with a button to change it. It can go on the home screen.
 
 What comes next is in the [plan](PLAN.md).
@@ -165,7 +166,7 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 ## Where things are
 
 - `recipes/`: the recipes and their pictures.
-- `build/`: reads and checks the recipe files, and writes a page for each one and for the shopping list. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
+- `build/`: reads and checks the recipe files, and writes a page for each one, for the shopping list and for the form that sends a recipe. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
 - `build/foodAllergens.js`: which food has which allergen. `build/readFoods.js` finds these foods in an ingredient, `build/stepFoods.js` the ones that only a step names, and `build/noteFoods.js` the ones in a note. `build/linkedAllergens.js` takes over what a linked recipe has.
 - `build/vegetarian.js`: says if a recipe is vegetarian, with the lists in `build/vegetarianFoods.js`.
 - `src/allergens.js`: what a person can pick. `src/allergyWarnings.js` is the one place that says what a person sees of a recipe: if it fits, its warnings and its sign.
@@ -186,7 +187,8 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 - `src/search.js`: the search, and the typing mistakes it forgives.
 - `src/zoom.js`: the math of the large picture.
 - `src/words.js`: small helpers for the sentences.
-- `src/names.js`: the name of the app.
+- `src/sentRecipe.js`: the text, the subject and the mail link of a recipe that somebody sends. The page is `src/pages/SendRecipePage.jsx`, and `src/browser/useRecipeDraft.js` keeps what is typed.
+- `src/names.js`: the name of the app, and the public email address of who makes it.
 - `public/fonts/`: the two fonts, each with its license.
 
 Made with React, Vite and Tailwind CSS. The fonts are [Besley](https://github.com/indestructible-type/Besley) and [Jost](https://github.com/indestructible-type/Jost), both under the SIL Open Font License. The build writes the licenses of the packages in `dist/assets/licenses.md`.

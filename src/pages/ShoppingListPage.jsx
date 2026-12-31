@@ -13,6 +13,7 @@ import { BackIcon, CloseIcon } from '../parts/icons.jsx'
 import { PageLink } from '../parts/PageLink.jsx'
 import { SendButton } from '../parts/SendButton.jsx'
 import '../parts/shopping.css'
+import { SEND_SLUG } from '../sentRecipe.js'
 import {
   amountOfDish,
   listToBuy,
@@ -24,8 +25,9 @@ import {
 const MOST_LETTERS = 100
 const ownId = (text) => `own|${text}`
 
-// `recipeBefore` is the recipe that the list was opened from, when there is one.
-export function ShoppingListPage({ recipes, recipeBefore }) {
+// `recipeBefore` is the recipe that the list was opened from, when there is one. `isFromSending`: it was opened from the
+// form that sends a recipe.
+export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
   const headingRef = usePageStart(SHOPPING_TITLE)
   const { list, isKept } = useShoppingList()
   const [allergies] = useAllergies()
@@ -103,9 +105,13 @@ export function ShoppingListPage({ recipes, recipeBefore }) {
   return (
     <main className="recipe-page">
       <div className="flex items-center justify-between gap-x-4">
-        <PageLink slug={recipeBefore?.slug ?? ''} onOpen={goBack} className="back-link">
+        <PageLink
+          slug={isFromSending ? SEND_SLUG : (recipeBefore?.slug ?? '')}
+          onOpen={goBack}
+          className="back-link"
+        >
           <BackIcon />
-          Back to {recipeBefore?.name ?? 'the recipes'}
+          Back to {recipeBefore?.name ?? (isFromSending ? 'your recipe' : 'the recipes')}
         </PageLink>
         {toBuy.length > 0 && (
           <SendButton

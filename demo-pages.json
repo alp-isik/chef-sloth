@@ -115,6 +115,11 @@
     "note": "Recipe next to an ingredient opens the syrup or sauce. The way back leads to this drink."
   },
   {
+    "name": "Send me a recipe",
+    "path": "/send-a-recipe/",
+    "note": "Fill in a dish and press Send recipe: a computer copies it as a text, and a phone opens its share sheet. Press it with an empty field: the page says what is missing. Reload: what you typed is still there. Clear has an undo. The ways to it: the end of the list, and a search that finds nothing, such as sushi."
+  },
+  {
     "name": "A wrong address",
     "path": "/no-such-recipe"
   }

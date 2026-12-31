@@ -28,9 +28,13 @@ async function send(shared, copied) {
       }
     }
   }
+  return copyText(copied)
+}
+
+export async function copyText(text) {
   try {
     // Not there on a page without https.
-    await navigator.clipboard.writeText(copied)
+    await navigator.clipboard.writeText(text)
     return 'copied'
   } catch {
     return 'failed'
