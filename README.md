@@ -19,12 +19,12 @@ Easy food, desserts and drinks for little work, in one place, on the phone in th
 - **"Just pick for me" for who is too tired to choose.** The photos roll past and stop on one recipe of the page: with "Drinks" open it is a drink. A recipe that needs something you can not eat never comes, and one with a label to read says so.
 - **The search looks in names, addresses, kinds, kitchens, tags and ingredients.** "salcasi" finds "salçası", "italian" finds the bolognese, and "chiken" finds the chicken and says so. "Vegetarian" or "veggie" finds what has no meat or fish in any ingredient, also not in an optional one or in a linked sauce.
 - **Send a recipe:** the button at the top opens the share sheet of the phone. On a computer it copies the link.
-- **Send me a recipe:** a form for who has a good one, with a link at the end of the list and under a search that finds nothing. It makes a text in the form of the recipe files. The share sheet of the phone sends it, a computer copies it, and a link opens an email with it. What is typed stays in the browser until it is cleared.
 - **One page for each drink.** Buttons pick hot or iced and the flavor, and the picture, the amounts and the steps change with them. Each version has its own address. A version with something that you can not eat has no button.
 - **Easy dishes and breakfasts only.** Each one says how long the hands are busy, next to the total time, and that is 30 minutes at most. A pot may cook alone for hours.
 - **What to serve with it:** the beans show the rice as a card near the top, and the rice points back. A card has the same allergy sign as a tile in the list.
 - **A drink or a dessert links to its syrup or sauce,** when that has a recipe of its own. When shops sell it too, the ingredient says "or buy it".
 - **Each recipe has its own address,** to send to a friend. The chat shows its photo, its name and its line.
+- **Send me a recipe:** a form for who has a good one, with a link at the end of the list and under a search that finds nothing. It makes a text in the form of the recipe files. The share sheet of the phone sends it, a computer copies it, and a link opens an email with it. What is typed stays in the browser until it is cleared.
 - **Light and dark,** as the phone is set, with a button to change it. It can go on the home screen.
 
 What comes next is in the [plan](PLAN.md).
@@ -165,7 +165,7 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 ## Where things are
 
 - `recipes/`: the recipes and their pictures.
-- `build/`: reads and checks the recipe files, and writes a page for each one and for the form that sends one. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
+- `build/`: reads and checks the recipe files, and writes a page for each one. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
 - `build/foodAllergens.js`: which food has which allergen. `build/readFoods.js` finds these foods in an ingredient, `build/stepFoods.js` the ones that only a step names, and `build/noteFoods.js` the ones in a note. `build/linkedAllergens.js` takes over what a linked recipe has.
 - `build/vegetarian.js`: says if a recipe is vegetarian, with the lists in `build/vegetarianFoods.js`.
 - `src/allergens.js`: what a person can pick. `src/allergyWarnings.js` is the one place that says what a person sees of a recipe: if it fits, its warnings and its sign.
@@ -185,7 +185,7 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 - `src/search.js`: the search, and the typing mistakes it forgives.
 - `src/zoom.js`: the math of the large picture.
 - `src/words.js`: small helpers for the sentences.
-- `src/sentRecipe.js`: the text, the subject and the mail link of a recipe that somebody sends. The page is `src/pages/SendRecipePage.jsx`, and `src/browser/useRecipeDraft.js` keeps what is typed.
+- `src/sentRecipe.js`: the text, the subject and the mail link of a recipe that somebody sends. The page is `src/pages/SendRecipePage.jsx`, and `src/browser/useRecipeDraft.js` keeps what is typed. The build writes a file for this page too.
 - `src/names.js`: the name of the app, and the public email address of who makes it.
 - `public/fonts/`: the two fonts, each with its license.
 

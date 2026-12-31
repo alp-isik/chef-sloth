@@ -90,11 +90,6 @@
     "note": "Press Allergies and pick milk and almonds: each warning says which label to read."
   },
   {
-    "name": "Send me a recipe",
-    "path": "/send-a-recipe/",
-    "note": "Fill in a dish and press Send recipe: a computer copies it as a text, and a phone opens its share sheet. Press it with an empty field: the page says what is missing. Reload: what you typed is still there. Clear has an undo. The ways to it: the end of the list, and a search that finds nothing, such as sushi."
-  },
-  {
     "name": "Allergies",
     "path": "/chicken-korma/",
     "note": "Press Allergies on top and pick almonds: the korma says what to leave out and which label to read, and marks the lines. Its tile in the list says the same. Pick milk too: recipes with milk leave the list, and a line there shows them again. The choice stays after a reload."
@@ -113,6 +108,11 @@
     "name": "A drink with a syrup",
     "path": "/cold-brew-with-vanilla-sweet-cream/",
     "note": "Recipe next to an ingredient opens the syrup or sauce. The way back leads to this drink."
+  },
+  {
+    "name": "Send me a recipe",
+    "path": "/send-a-recipe/",
+    "note": "Fill in a dish and press Send recipe: a computer copies it as a text, and a phone opens its share sheet. Press it with an empty field: the page says what is missing. Reload: what you typed is still there. Clear has an undo. The ways to it: the end of the list, and a search that finds nothing, such as sushi."
   },
   {
     "name": "A wrong address",
