@@ -53,3 +53,9 @@ A recipe can also leave the book now: "Send" opens the share sheet of the phone,
 The same day the book went online, at [alp.isik.no/chef-sloth](https://alp.isik.no/chef-sloth/).
 
 ![The parts of the wall with their headings, a recipe with the button Send, and the drinks at night](images/2026-12-30-parts.webp)
+
+## Stone and gold (December 31)
+
+The white page was clean, but also a bit cold, and the red of the buttons was the red of the allergy signs. Now the page is stone by day and slate at night, and the gold of the sloth is on what you press or have picked. Red is left for allergies and errors.
+
+![The wall by day with red allergy signs, the Italian part with the slider, and ticked ingredients at night](images/2026-12-31-stone-and-gold.webp)
