@@ -1,7 +1,7 @@
 // The test has no real browser, so its share sheet and its clipboard are small copies.
 
 import { beforeEach, expect, test, vi } from 'vitest'
-import { sendLink } from './sendLink.js'
+import { sendLink, sendText } from './send.js'
 
 const SOUP = { name: 'Red lentil soup', path: '/red-lentil-soup/' }
 const ADDRESS = 'https://book.example/red-lentil-soup/'
@@ -36,6 +36,16 @@ test('a phone opens its share sheet, with the name and the address', async () =>
   expect(await sendLink(SOUP)).toBe('')
   expect(shared).toEqual([{ title: 'Red lentil soup', url: ADDRESS }])
   expect(copied).toEqual([])
+})
+
+test('a text goes to the share sheet of a phone, and a PC copies it', async () => {
+  const list = { title: 'Shopping list', text: '- 500 g minced beef' }
+  openBrowser({ share, writeText })
+  expect(await sendText(list)).toBe('')
+  expect(shared).toEqual([list])
+  openBrowser({ isPhone: false, share, writeText })
+  expect(await sendText(list)).toBe('copied')
+  expect(copied).toEqual(['- 500 g minced beef'])
 })
 
 test('a closed share sheet is no error, and copies nothing', async () => {

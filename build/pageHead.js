@@ -2,6 +2,7 @@
 // they do not run the app. The addresses are always the public ones, also in a build for another folder.
 
 import { APP_NAME } from '../src/names.js'
+import { SEND_LINE, SEND_SLUG, SEND_TITLE } from '../src/sentRecipe.js'
 import { SITE_ADDRESS } from './siteAddress.js'
 
 const TITLE = `<title>${APP_NAME}</title>`
@@ -36,7 +37,8 @@ function writeHead({ title, description, path, picture, pictureAlt }) {
   ].join('\n    ')
 }
 
-// Takes the built index.html, and gives the page of the list, of one recipe, and of an address that does not exist.
+// Takes the built index.html, and gives the page of the list, of one recipe, of the form that sends a recipe, and of
+// an address that does not exist.
 export function makePages(builtPage) {
   const description = builtPage.match(DESCRIPTION)?.[1]
   if (!description || !builtPage.includes(TITLE)) {
@@ -69,5 +71,14 @@ export function makePages(builtPage) {
           pictureAlt: picture ? name : APP_NAME,
         }),
       ),
+    sendPage: makePage(
+      `${SEND_TITLE} - ${APP_NAME}`,
+      writeHead({
+        title: SEND_TITLE,
+        description: SEND_LINE,
+        path: `${SEND_SLUG}/`,
+        pictureAlt: APP_NAME,
+      }),
+    ),
   }
 }

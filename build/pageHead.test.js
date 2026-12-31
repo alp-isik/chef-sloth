@@ -9,7 +9,7 @@ const BUILT_PAGE = `<head>
 <title>Chef Sloth</title>
 </head>`
 
-const { listPage, notFoundPage, recipePage } = makePages(BUILT_PAGE)
+const { listPage, notFoundPage, recipePage, sendPage } = makePages(BUILT_PAGE)
 
 test('a recipe has its own title, line, address and photo, with whole addresses', () => {
   const page = recipePage(
@@ -42,6 +42,11 @@ test('the list has its own address, and the page for a wrong address has none', 
   expect(listPage).toContain('<link rel="canonical" href="https://alp.isik.no/chef-sloth/" />')
   expect(notFoundPage).toContain('noindex')
   expect(notFoundPage).not.toContain('canonical')
+})
+
+test('the form that sends a recipe has its own title and address', () => {
+  expect(sendPage).toContain('<title>Send me a recipe - Chef Sloth</title>')
+  expect(sendPage).toContain('https://alp.isik.no/chef-sloth/send-a-recipe/')
 })
 
 test('a page with no description stops the build', () => {

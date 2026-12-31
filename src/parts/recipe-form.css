@@ -1,0 +1,98 @@
+/* The page "Send me a recipe": the words on the left and the form next to them, or above it on a phone. */
+
+.send-page {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1rem;
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 700;
+  }
+
+  form {
+    max-width: 40rem;
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6875rem 1rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 1.25rem;
+
+    &::placeholder {
+      color: var(--color-muted);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      border-color: var(--color-ink);
+      outline: 2px solid var(--color-ink);
+      outline-offset: -1px;
+    }
+
+    &[aria-invalid] {
+      border-color: var(--color-accent);
+    }
+  }
+
+  /* A long recipe makes the field longer, so all of it stays in sight. */
+  textarea {
+    resize: vertical;
+    field-sizing: content;
+    min-height: 11rem;
+  }
+
+  @media (min-width: 60rem) {
+    grid-template-columns: minmax(17rem, 21.25rem) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 6vw, 4.5rem);
+    margin-top: 2rem;
+  }
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin-bottom: 0.375rem;
+    color: var(--color-muted);
+  }
+
+  .field-error {
+    color: var(--color-accent);
+  }
+}
+
+.send-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* The one main button of a page, black as "Cook this". */
+.solid-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.25rem 1.5rem;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-weight: 600;
+}
+
+/* Room for the longest answer, so the line under it holds still. */
+.send-answer {
+  min-height: 4.5rem;
+  margin-top: 0.75rem;
+}

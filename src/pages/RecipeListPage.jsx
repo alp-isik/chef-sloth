@@ -7,9 +7,11 @@ import { addressOf, placeOf, sortForWall, splitInParts } from '../kinds.js'
 import { HiddenLine } from '../parts/HiddenLine.jsx'
 import { LazySlider } from '../parts/LazySlider.jsx'
 import { PageFoot } from '../parts/PageFoot.jsx'
+import { PageLink } from '../parts/PageLink.jsx'
 import { PickForMe } from '../parts/PickForMe.jsx'
 import { RecipeTile } from '../parts/RecipeTile.jsx'
 import { TriedChoice } from '../parts/TriedChoice.jsx'
+import { SEND_SLUG } from '../sentRecipe.js'
 import { isLargeTile } from '../wall.js'
 import { recipesText } from '../words.js'
 
@@ -106,6 +108,14 @@ export function RecipeListPage({
           Show all recipes
         </button>
       )}
+      {isNothingFound && isSearch && (
+        <p className="mt-4 text-muted">
+          Do you know a good one?{' '}
+          <PageLink slug={SEND_SLUG} className="underlined-link">
+            Send me the recipe
+          </PageLink>
+        </p>
+      )}
 
       <HiddenLine
         count={hiddenCount}
@@ -118,7 +128,13 @@ export function RecipeListPage({
       {parts.map((part) => (
         <WallPart key={part.label} {...part} />
       ))}
-      {found.length > 0 && <PageFoot />}
+      {found.length > 0 && (
+        <PageFoot>
+          <p>
+            Do you have a good recipe? <PageLink slug={SEND_SLUG}>Send it to me</PageLink>
+          </p>
+        </PageFoot>
+      )}
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import { listFitting, signOf } from '../allergyWarnings.js'
-import { goBack } from '../browser/address.js'
+import { goBack, pathOf } from '../browser/address.js'
+import { sendLink } from '../browser/send.js'
 import { useAllergies } from '../browser/useAllergies.js'
 import { readProgress, saveProgress, useCookingProgress } from '../browser/useCookingProgress.js'
 import { usePageStart } from '../browser/usePageStart.js'
@@ -58,7 +59,13 @@ export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) 
             {recipeBefore && <AllergyMark mark={signOf(recipeBefore, [recipeBefore], allergies)} />}
           </span>
         </PageLink>
-        <SendButton key={recipe.slug} recipe={recipe} />
+        <SendButton
+          key={recipe.slug}
+          label="Send this recipe"
+          copied="Link copied"
+          failed="Not copied. Copy the address of this page instead."
+          send={() => sendLink({ name: recipe.name, path: pathOf(recipe.slug) })}
+        />
       </div>
 
       <header className="recipe-top">

@@ -5,6 +5,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { SEND_SLUG } from '../src/sentRecipe.js'
 import { makePages } from './pageHead.js'
 import { readRecipes } from './readRecipes.js'
 
@@ -61,11 +62,12 @@ export function recipePlugin() {
         fs.writeFileSync(path.join(outFolder, file), page)
       }
       const builtPage = fs.readFileSync(path.join(outFolder, 'index.html'), 'utf8')
-      const { listPage, notFoundPage, recipePage } = makePages(builtPage)
+      const { listPage, notFoundPage, recipePage, sendPage } = makePages(builtPage)
 
       write('index.html', listPage)
       // A static host shows this page for an address that does not exist.
       write('404.html', notFoundPage)
+      write(`${SEND_SLUG}/index.html`, sendPage)
       for (const recipe of readRecipes(recipeFolder)) {
         write(`${recipe.slug}/index.html`, recipePage(recipe, findPicture(bundle, recipe.slug)))
       }
