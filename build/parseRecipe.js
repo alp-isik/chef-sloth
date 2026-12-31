@@ -1,4 +1,4 @@
-// Reads one recipe file. The form is described in the README, and checkRecipe.js checks what is in it.
+// Reads one recipe file. The form is described in docs/add-a-recipe.md, and checkRecipe.js checks what is in it.
 // The slug is its file name without ".md".
 // Returns { recipe, problems, links }: each problem has a line number and says what is wrong and what
 // to do. The links are the other recipes that this one names, each with its line number.

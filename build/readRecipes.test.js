@@ -40,8 +40,10 @@ test('every recipe in the book is valid', () => {
   expect(readRecipes('recipes').length).toBeGreaterThan(0)
 })
 
-test('the example of the README is a valid recipe', () => {
-  const [, example] = fs.readFileSync('README.md', 'utf8').match(/```\r?\n(# Lentil soup[^]*?)```/)
+test('the example in the docs is a valid recipe', () => {
+  const [, example] = fs
+    .readFileSync('docs/add-a-recipe.md', 'utf8')
+    .match(/```\r?\n(# Lentil soup[^]*?)```/)
   writeRecipe('lentil-soup.md', example)
   expect(readRecipes(folder)).toHaveLength(1)
 })
