@@ -1,9 +1,11 @@
 import { listFitting, signOf } from '../allergyWarnings.js'
-import { goBack } from '../browser/address.js'
+import { goBack, pathOf } from '../browser/address.js'
+import { sendLink } from '../browser/send.js'
 import { useAllergies } from '../browser/useAllergies.js'
 import { readProgress, saveProgress, useCookingProgress } from '../browser/useCookingProgress.js'
 import { usePageStart } from '../browser/usePageStart.js'
 import { useScreenOn } from '../browser/useScreenOn.js'
+import { changeShoppingList, useShoppingList } from '../browser/useShoppingList.js'
 import { listChoices } from '../drinkVersions.js'
 import { AllergyMark } from '../parts/AllergyMark.jsx'
 import { AllergyWarning } from '../parts/AllergyWarning.jsx'
@@ -17,10 +19,12 @@ import { RecipeSummary } from '../parts/RecipeSummary.jsx'
 import { SendButton } from '../parts/SendButton.jsx'
 import { ServeWith } from '../parts/ServeWith.jsx'
 import { ServingsControl } from '../parts/ServingsControl.jsx'
+import { ShoppingToggle } from '../parts/ShoppingToggle.jsx'
 import { StartAgainButton } from '../parts/StartAgainButton.jsx'
 import { StepList } from '../parts/StepList.jsx'
 import { VersionPicker } from '../parts/VersionPicker.jsx'
 import { ZoomPicture } from '../parts/ZoomPicture.jsx'
+import { SHOPPING_SLUG } from '../shoppingList.js'
 
 const SCREEN_TEXT = {
   '': '',
@@ -29,13 +33,16 @@ const SCREEN_TEXT = {
 }
 
 // `recipe` is the chosen version of the `page`. `recipeBefore` is the recipe that this one was opened from,
-// when there is one, such as the drink of a syrup. `serveWith` are the dishes that this one names,
+// when there is one, such as the drink of a syrup, and `isFromShopping` says that it was the shopping list. `serveWith` are the dishes that this one names,
 // `goesWith` the ones that name this one.
-export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) {
+export function RecipePage({ page, recipe, recipeBefore, isFromShopping, serveWith, goesWith }) {
   const headingRef = usePageStart(recipe.name)
   const screen = useScreenOn()
   const [allergies] = useAllergies()
   const { versions } = page
+  // Who shopped for eight cooks for eight, also when the servings of the page are forgotten after a day.
+  const shoppingDish = useShoppingList().list.dishes.find(({ slug }) => slug === recipe.slug)
+  const planned = shoppingDish?.servings ?? recipe.servings
   // As in the list, only the versions that fit. The open one stays, also when a link leads to one that does not.
   const fitting = listFitting(versions, allergies)
   const offered = versions.filter((version) => version === recipe || fitting.includes(version))
@@ -43,7 +50,7 @@ export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) 
 
   // Two iced lattes stay two when they become hot ones, also when the file of the other one is written for four.
   function keepServings(slug) {
-    const servings = readProgress(recipe.slug).servings ?? recipe.servings
+    const servings = readProgress(recipe.slug).servings ?? planned
     const written = versions.find((version) => version.slug === slug).servings
     saveProgress(slug, { servings: servings === written ? null : servings })
   }
@@ -51,14 +58,26 @@ export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) 
   return (
     <main className="recipe-page">
       <div className="flex items-center justify-between gap-x-4">
-        <PageLink slug={recipeBefore?.slug ?? ''} onOpen={goBack} className="back-link">
+        <PageLink
+          slug={isFromShopping ? SHOPPING_SLUG : (recipeBefore?.slug ?? '')}
+          onOpen={goBack}
+          className="back-link"
+        >
           <BackIcon />
           <span className="flex flex-wrap items-center gap-x-3">
-            <span>Back to {recipeBefore?.name ?? 'the recipes'}</span>
+            <span>
+              Back to {recipeBefore?.name ?? (isFromShopping ? 'the shopping list' : 'the recipes')}
+            </span>
             {recipeBefore && <AllergyMark mark={signOf(recipeBefore, [recipeBefore], allergies)} />}
           </span>
         </PageLink>
-        <SendButton key={recipe.slug} recipe={recipe} />
+        <SendButton
+          key={recipe.slug}
+          label="Send this recipe"
+          copied="Link copied"
+          failed="Not copied. Copy the address of this page instead."
+          send={() => sendLink({ name: recipe.name, path: pathOf(recipe.slug) })}
+        />
       </div>
 
       <header className="recipe-top">
@@ -80,6 +99,7 @@ export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) 
       <RecipeBody
         key={recipe.slug}
         recipe={recipe}
+        planned={planned}
         dishes={[...serveWith, ...goesWith]}
         screenText={SCREEN_TEXT[screen]}
       />
@@ -88,12 +108,22 @@ export function RecipePage({ page, recipe, recipeBefore, serveWith, goesWith }) 
   )
 }
 
-// The part to cook from. Each version keeps its own ticks.
-function RecipeBody({ recipe, dishes, screenText }) {
+// The part to cook from. Each version keeps its own ticks. `planned` are the servings until somebody changes them here.
+function RecipeBody({ recipe, planned, dishes, screenText }) {
   const { progress, saveProgress: save, saveTick } = useCookingProgress(recipe.slug)
-  const servings = progress.servings ?? recipe.servings
+  const servings = progress.servings ?? planned
   const factor = recipe.servings ? servings / recipe.servings : 1
   const [allergies] = useAllergies()
+
+  // The shopping list buys for as many as the page shows.
+  function changeServings(value) {
+    save({ servings: value === recipe.servings ? null : value })
+    changeShoppingList(({ dishes: listed }) => ({
+      dishes: listed.map((dish) =>
+        dish.slug === recipe.slug ? { ...dish, servings: value } : dish,
+      ),
+    }))
+  }
 
   return (
     <div className="recipe-body">
@@ -108,9 +138,10 @@ function RecipeBody({ recipe, dishes, screenText }) {
             servings={servings}
             written={recipe.servings}
             hasTimesNote={recipe.kind !== 'drink'}
-            onChange={(value) => save({ servings: value === recipe.servings ? null : value })}
+            onChange={changeServings}
           />
         )}
+        <ShoppingToggle slug={recipe.slug} servings={servings} />
         <IngredientList
           ingredients={recipe.ingredients}
           factor={factor}

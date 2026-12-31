@@ -55,6 +55,10 @@ export function SendIcon() {
   return <Icon path="M12 15V3.5M7.5 8L12 3.5L16.5 8M8 11.5H5.5v9h13v-9H16" />
 }
 
+export function CheckIcon() {
+  return <Icon path="M5 12.5l4.5 4.5L19 7.5" />
+}
+
 export function MinusIcon() {
   return <Icon path="M6 12h12" />
 }

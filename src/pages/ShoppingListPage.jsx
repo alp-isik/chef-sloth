@@ -1,0 +1,259 @@
+// What to buy for the picked dishes, to tick off in the shop. On a phone the food stands first and the dishes under it.
+
+import { useState } from 'react'
+import { markOf } from '../allergyWarnings.js'
+import { goBack } from '../browser/address.js'
+import { sendText } from '../browser/send.js'
+import { useAllergies } from '../browser/useAllergies.js'
+import { usePageStart } from '../browser/usePageStart.js'
+import { changeShoppingList, EMPTY_LIST, useShoppingList } from '../browser/useShoppingList.js'
+import { AllergyMark } from '../parts/AllergyMark.jsx'
+import { AllergySign } from '../parts/AllergySign.jsx'
+import { BackIcon, CloseIcon } from '../parts/icons.jsx'
+import { PageLink } from '../parts/PageLink.jsx'
+import { SendButton } from '../parts/SendButton.jsx'
+import '../parts/shopping.css'
+import {
+  amountOfDish,
+  listToBuy,
+  SHOPPING_TITLE,
+  withoutTicksOf,
+  writeListText,
+} from '../shoppingList.js'
+
+const MOST_LETTERS = 100
+const ownId = (text) => `own|${text}`
+
+// `recipeBefore` is the recipe that the list was opened from, when there is one.
+export function ShoppingListPage({ recipes, recipeBefore }) {
+  const headingRef = usePageStart(SHOPPING_TITLE)
+  const { list, isKept } = useShoppingList()
+  const [allergies] = useAllergies()
+  // The list before the last "Clear" or a dish that went, and the list that came of it. Any other change ends the undo.
+  const [undo, setUndo] = useState(null)
+  const canUndo = undo !== null && undo.after === JSON.stringify(list)
+
+  // A recipe can leave the book while it is still on the list of a phone.
+  const dishes = list.dishes
+    .map(({ slug, servings }) => ({ recipe: recipes.find((each) => each.slug === slug), servings }))
+    .filter(({ recipe }) => recipe)
+  const lines = listToBuy(dishes)
+  const isTicked = (parts) => parts.every((id) => list.ticked.includes(id))
+  const rows = [
+    ...lines.map((line) => ({ ...line, mark: markOf(line, allergies) })),
+    ...list.own.map((text) => ({ key: ownId(text), name: text, parts: [ownId(text)], own: text })),
+  ]
+  const toBuy = rows.filter(({ parts }) => !isTicked(parts))
+  const isEmpty = rows.length === 0 && dishes.length === 0
+
+  function tick(parts, isOn) {
+    changeShoppingList(({ ticked }) => {
+      const others = ticked.filter((id) => !parts.includes(id))
+      return { ticked: isOn ? [...others, ...parts] : others }
+    })
+  }
+
+  function changeWithUndo(change) {
+    let before
+    let after
+    changeShoppingList((newest) => {
+      before = newest
+      const changes = change(newest)
+      after = JSON.stringify({ ...newest, ...changes })
+      return changes
+    })
+    setUndo({ before, after })
+  }
+
+  function takeOff(slug) {
+    changeWithUndo((newest) => ({
+      dishes: newest.dishes.filter((dish) => dish.slug !== slug),
+      ticked: withoutTicksOf(slug, newest.ticked),
+    }))
+    headingRef.current.focus({ preventScroll: true })
+  }
+
+  function removeOwn(text) {
+    changeWithUndo(({ own, ticked }) => ({
+      own: own.filter((other) => other !== text),
+      ticked: ticked.filter((id) => id !== ownId(text)),
+    }))
+    headingRef.current.focus({ preventScroll: true })
+  }
+
+  const send = () =>
+    sendText({
+      title: SHOPPING_TITLE,
+      text: writeListText({
+        dishes,
+        lines: toBuy.filter(({ own }) => own === undefined),
+        own: toBuy.flatMap(({ own }) => own ?? []),
+      }),
+    })
+
+  return (
+    <main className="recipe-page">
+      <div className="flex items-center justify-between gap-x-4">
+        <PageLink slug={recipeBefore?.slug ?? ''} onOpen={goBack} className="back-link">
+          <BackIcon />
+          Back to {recipeBefore?.name ?? 'the recipes'}
+        </PageLink>
+        {toBuy.length > 0 && (
+          <SendButton
+            label="Send the shopping list"
+            copied="List copied"
+            failed="Not copied. The browser does not allow it."
+            send={send}
+          />
+        )}
+      </div>
+
+      <div className="shopping-head">
+        <h1 ref={headingRef} tabIndex={-1}>
+          {SHOPPING_TITLE}
+        </h1>
+        {/* Invisible, not gone, so nothing under them moves. */}
+        <div className="shopping-actions">
+          <button
+            type="button"
+            className={isEmpty ? 'text-link invisible' : 'text-link'}
+            onClick={() => changeWithUndo(() => EMPTY_LIST)}
+          >
+            Clear all
+          </button>
+          <button
+            type="button"
+            className={canUndo ? 'text-link' : 'text-link invisible'}
+            onClick={() => changeShoppingList(() => undo.before)}
+          >
+            Undo
+          </button>
+        </div>
+      </div>
+      {!isKept && (
+        <p role="status">Not saved: this browser keeps the list only until the page closes.</p>
+      )}
+
+      <div className="shopping-body">
+        <section aria-labelledby="to-buy">
+          <h2 id="to-buy">To buy</h2>
+          <p role="status" className="min-h-6 text-muted tabular-nums">
+            {rows.length > 0 && progressText(rows.length - toBuy.length, rows.length)}
+          </p>
+          {rows.length === 0 && (
+            <p className="mt-2 text-xl">
+              Nothing yet. Open a recipe and press “Add to shopping list”, or write a line of your
+              own.
+            </p>
+          )}
+          <ul className="ingredients">
+            {rows.map(({ key, amount, name, slug, optional, bought, mark, parts, own }) => (
+              <li key={key}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={isTicked(parts)}
+                    onChange={(event) => tick(parts, event.target.checked)}
+                  />
+                  <span className="min-w-0">
+                    {amount && <strong>{amount}</strong>} {name}
+                    {optional && <span className="quiet-word"> optional</span>}
+                    {slug && !bought && <span className="quiet-word"> homemade</span>}
+                    <AllergyMark mark={mark} />
+                  </span>
+                </label>
+                {slug && (
+                  <PageLink slug={slug} className="text-link">
+                    Recipe<span className="sr-only"> for {name}</span>
+                  </PageLink>
+                )}
+                {own !== undefined && (
+                  <RemoveButton label={`Remove ${own}`} onClick={() => removeOwn(own)} />
+                )}
+              </li>
+            ))}
+          </ul>
+          <OwnLineForm />
+        </section>
+
+        <section aria-labelledby="dishes">
+          <h2 id="dishes">Dishes</h2>
+          {dishes.length === 0 && <p className="text-muted">No dish on the list.</p>}
+          <ul className="shopping-dishes">
+            {dishes.map(({ recipe, servings }) => (
+              <li key={recipe.slug}>
+                <div>
+                  <PageLink slug={recipe.slug}>{recipe.name}</PageLink>
+                  <p className="text-muted">{amountOfDish({ recipe, servings })}</p>
+                  <AllergySign recipe={recipe} />
+                </div>
+                <RemoveButton
+                  label={`Take ${recipe.name} off the list`}
+                  onClick={() => takeOff(recipe.slug)}
+                />
+              </li>
+            ))}
+          </ul>
+          <PageLink slug="" className="text-link">
+            {dishes.length === 0 ? 'Show all recipes' : 'Add another dish'}
+          </PageLink>
+        </section>
+      </div>
+    </main>
+  )
+}
+
+function progressText(done, all) {
+  return done === all ? 'All done.' : `${done} of ${all} done`
+}
+
+function RemoveButton({ label, onClick }) {
+  return (
+    <button
+      type="button"
+      className="icon-button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+    >
+      <CloseIcon />
+    </button>
+  )
+}
+
+// A line that belongs to no recipe, such as milk for the coffee.
+function OwnLineForm() {
+  const [text, setText] = useState('')
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    const line = text.trim()
+    if (line === '') {
+      return
+    }
+    // Written again: it is needed again, so the old line loses its tick.
+    changeShoppingList(({ own, ticked }) => ({
+      own: own.includes(line) ? own : [...own, line],
+      ticked: ticked.filter((id) => id !== ownId(line)),
+    }))
+    setText('')
+  }
+
+  return (
+    <form className="own-line" onSubmit={handleSubmit}>
+      <input
+        type="text"
+        aria-label="Something else to buy"
+        placeholder="Something else, such as milk"
+        autoComplete="off"
+        enterKeyHint="done"
+        maxLength={MOST_LETTERS}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+      />
+      <button type="submit" className="text-link">
+        Add
+      </button>
+    </form>
+  )
+}

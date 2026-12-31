@@ -2,6 +2,7 @@
 // they do not run the app. The addresses are always the public ones, also in a build for another folder.
 
 import { APP_NAME } from '../src/names.js'
+import { SHOPPING_SLUG, SHOPPING_TITLE } from '../src/shoppingList.js'
 import { SITE_ADDRESS } from './siteAddress.js'
 
 const TITLE = `<title>${APP_NAME}</title>`
@@ -36,7 +37,8 @@ function writeHead({ title, description, path, picture, pictureAlt }) {
   ].join('\n    ')
 }
 
-// Takes the built index.html, and gives the page of the list, of one recipe, and of an address that does not exist.
+// Takes the built index.html, and gives the page of the list, of the shopping list, of one recipe, and of an
+// address that does not exist.
 export function makePages(builtPage) {
   const description = builtPage.match(DESCRIPTION)?.[1]
   if (!description || !builtPage.includes(TITLE)) {
@@ -57,6 +59,19 @@ export function makePages(builtPage) {
       writeHead({ title: APP_NAME, description, path: '', pictureAlt: APP_NAME }),
     ),
     notFoundPage: makePage(APP_NAME, '<meta name="robots" content="noindex" />'),
+    // A search engine has nothing to find there: each person sees a list of their own.
+    shoppingPage: makePage(
+      `${SHOPPING_TITLE} - ${APP_NAME}`,
+      [
+        '<meta name="robots" content="noindex" />',
+        writeHead({
+          title: SHOPPING_TITLE,
+          description: 'What to buy for the dishes that you pick.',
+          path: `${SHOPPING_SLUG}/`,
+          pictureAlt: APP_NAME,
+        }),
+      ].join('\n    '),
+    ),
     // `picture` is its file in the built site, and undefined when the recipe has none yet.
     recipePage: ({ slug, name, about }, picture) =>
       makePage(

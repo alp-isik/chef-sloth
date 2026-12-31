@@ -10,9 +10,11 @@ import { chooseLaziness } from './laziness.js'
 import { NotFoundPage } from './pages/NotFoundPage.jsx'
 import { RecipeListPage } from './pages/RecipeListPage.jsx'
 import { RecipePage } from './pages/RecipePage.jsx'
+import { ShoppingListPage } from './pages/ShoppingListPage.jsx'
 import { TopBar } from './parts/TopBar.jsx'
 import { recipes } from './recipes.js'
 import { correctQuery } from './search.js'
+import { SHOPPING_SLUG } from './shoppingList.js'
 import { chooseTried } from './tried.js'
 
 const pages = groupByPage(recipes)
@@ -21,6 +23,7 @@ const findRecipe = (slug) => recipes.find((recipe) => recipe.slug === slug)
 export function App() {
   const { slug, search, from } = useAddress()
   const isList = slug === ''
+  const isShopping = slug === SHOPPING_SLUG
   const query = isList ? (search.get('q') ?? '') : ''
   const searched = useMemo(() => correctQuery(recipes, query), [query])
   const lazy = isList ? chooseLaziness(search.get('lazy') ?? '') : ''
@@ -77,9 +80,11 @@ export function App() {
         lazy={lazy}
         tried={tried}
         isList={isList}
+        isShopping={isShopping}
         onChange={showList}
       />
-      {isList ? (
+      {isShopping && <ShoppingListPage recipes={recipes} recipeBefore={findRecipe(from)} />}
+      {isList && (
         <RecipeListPage
           pages={pages}
           query={query}
@@ -92,9 +97,8 @@ export function App() {
           isShowingHidden={isShowingHidden}
           onShowHidden={(isOn) => setShownFor(isOn ? allergies : null)}
         />
-      ) : (
-        <PageOfRecipe slug={slug} from={from} />
       )}
+      {!isList && !isShopping && <PageOfRecipe slug={slug} from={from} />}
     </>
   )
 }
@@ -112,6 +116,7 @@ function PageOfRecipe({ slug, from }) {
       page={page}
       recipe={recipe}
       recipeBefore={findRecipe(from)}
+      isFromShopping={from === SHOPPING_SLUG}
       serveWith={recipe.serveWith.map(findRecipe)}
       goesWith={recipe.goesWith.map(findRecipe)}
     />

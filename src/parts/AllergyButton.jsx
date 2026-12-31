@@ -64,7 +64,7 @@ export function AllergyButton() {
     <>
       <button
         type="button"
-        className="allergy-button"
+        className="bar-button"
         aria-haspopup="dialog"
         onClick={() => openDialog('allergies')}
       >

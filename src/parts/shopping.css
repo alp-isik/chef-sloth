@@ -1,0 +1,163 @@
+/* The shopping list: its button in the bar, its button on a recipe, and its page. The lines have the look of the
+   ingredients in index.css. This file loads before index.css, so it stands outside its layers. */
+
+/* The room of the number is there from the start, so the search next to it holds still. */
+.shopping-link {
+  justify-content: center;
+  min-width: 7.75rem;
+  /* As near to the next button as the other two are to each other. */
+  margin-right: -0.75rem;
+  white-space: nowrap;
+
+  &[aria-current] {
+    border-color: var(--color-ink);
+  }
+
+  @media (max-width: 43.75rem) {
+    min-width: 7.25rem;
+    margin-right: 0;
+  }
+}
+
+.shopping-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-block: 0.75rem;
+
+  button {
+    display: grid;
+    min-height: 2.75rem;
+    padding-inline: 0.875rem 1.125rem;
+    border-radius: 9999px;
+    background: var(--color-tile);
+
+    > span {
+      display: flex;
+      grid-area: 1 / 1;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    svg {
+      width: 20px;
+    }
+
+    &.is-on {
+      background: var(--color-ink);
+      color: var(--color-page);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: inset 0 0 0 1.5px var(--color-ink);
+      }
+    }
+  }
+}
+
+.shopping-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+
+  h1 {
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+}
+
+.shopping-actions {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 1.5rem;
+
+  /* Under the name: one at each side, so neither has the empty room of the other in front of it. */
+  @media (max-width: 43.75rem) {
+    flex: 1 0 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.shopping-body {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21.25rem);
+    align-items: start;
+    column-gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .icon-button {
+    color: var(--color-muted);
+  }
+}
+
+.own-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    max-width: 30rem;
+    height: 2.875rem;
+    padding-inline: 1.125rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 9999px;
+
+    &::placeholder {
+      color: var(--color-muted);
+      opacity: 1;
+    }
+  }
+}
+
+.shopping-dishes {
+  margin-top: 0.5rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  .allergy-sign {
+    position: static;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0.25rem;
+    padding-left: 0;
+
+    &.strong {
+      padding-left: 0.5rem;
+    }
+  }
+}

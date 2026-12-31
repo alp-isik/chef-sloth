@@ -86,8 +86,12 @@ function roundNumber(value, unit) {
 // "2 tbsp" for half of the servings is "1 tbsp". The first number of a range is `low`, and a
 // single number has no `high`.
 function scaleAmount({ low, high = low, unit }, factor) {
-  let from = readNumber(low) * factor
-  let to = readNumber(high) * factor
+  return writeRange(readNumber(low) * factor, readNumber(high) * factor, unit)
+}
+
+function writeRange(low, high, unit) {
+  let from = low
+  let to = high
   let shownUnit = unit
 
   const smaller = SMALLER_UNIT[unit]
@@ -130,16 +134,57 @@ function writeEndings(text, plural) {
   return text.replace(/\((s|es)\)/g, plural ? '$1' : '')
 }
 
-// "2 onion(s)" for the double is { amount: "4", name: "onions" }.
-export function scaleIngredient(text, factor) {
+// "2 onion(s)" is { amount: { low: "2", ... }, food: "onion(s)" }. "salt" has null as its amount.
+export function splitIngredient(text) {
   const match = text.match(INGREDIENT_AMOUNT)
   if (!match) {
-    return { amount: '', name: writeEndings(text, true) }
+    return { amount: null, food: text }
   }
   const [whole, about, low, high, unit] = match
-  const amount = { about, low, high, unit }
-  const name = writeEndings(text.slice(whole.length), isPlural(amount, factor))
+  return { amount: { about, low, high, unit }, food: text.slice(whole.length) }
+}
+
+// "2 onion(s)" for the double is { amount: "4", name: "onions" }.
+export function scaleIngredient(text, factor) {
+  const { amount, food } = splitIngredient(text)
+  if (!amount) {
+    return { amount: '', name: writeEndings(food, true) }
+  }
+  const name = writeEndings(food, isPlural(amount, factor))
   return { amount: joinPinch(writeAmount(amount, factor), ` ${name}`), name }
+}
+
+// The same food in more dishes. Each part is { amount, factor }, with the amount of splitIngredient(). Only the same
+// unit adds up: "100 g" and "50 g" are "150 g", but "800 g" and "2" are "800 g + 2". The ones with no unit stand last,
+// next to the name: "800 g + 2 tomatoes". An amount that no recipe says is "some".
+export function addIngredients(food, parts) {
+  const measured = parts.filter(({ amount }) => amount)
+  if (measured.length === 0) {
+    return { amount: '', name: writeEndings(food, true) }
+  }
+  const byUnit = Map.groupBy(measured, ({ amount }) => amount.unit ?? '')
+  const units = [...byUnit.keys()].sort((a, b) => Number(a === '') - Number(b === ''))
+  const amounts = units.map((unit) => addSameUnit(byUnit.get(unit)))
+  const isOne = units.length === 1 && amounts[0].isOne
+  const texts = amounts.map(({ text }) => text)
+  if (measured.length < parts.length) {
+    texts.push('some')
+  }
+  const name = writeEndings(food, !isOne)
+  return { amount: joinPinch(texts.join(' + '), ` ${name}`), name }
+}
+
+function addSameUnit(parts) {
+  const [{ amount, factor }] = parts
+  if (parts.length === 1) {
+    return { text: writeAmount(amount, factor), isOne: !isPlural(amount, factor) }
+  }
+  const add = (numberOf) =>
+    parts.reduce((sum, part) => sum + readNumber(numberOf(part.amount)) * part.factor, 0)
+  const from = add(({ low }) => low)
+  const to = add(({ low, high = low }) => high)
+  const about = parts.some((part) => part.amount.about) ? '~' : ''
+  return { text: about + writeRange(from, to, amount.unit), isOne: !amount.unit && to <= 1 }
 }
 
 // Cuts a step in pieces, so the page can show each amount in bold:
