@@ -48,9 +48,7 @@ Every recipe has its photo now, still on the same table, but each with a plate o
 
 One wall of 105 recipes looks good, but who wants something Italian had to search or scroll. Two rows of filters that worked apart from each other were hard to read, so now there is one, in two steps. All, Food, Desserts and Drinks pick a section, and the buttons under them are its parts. The wall has the same names as headings, and a search still gives one wall.
 
-A recipe can also leave the book now: "Send" opens the share sheet of the phone, and the chat shows the photo and the name. And "vegetarian" in the search finds what has no meat or fish, worked out from the ingredients.
-
-The same day the book went online, at [alp.isik.no/chef-sloth](https://alp.isik.no/chef-sloth/).
+A recipe can also leave the book now: "Send" opens the share sheet of the phone, and the chat shows the photo and the name. And "vegetarian" in the search finds what has no meat or fish, worked out from the ingredients. The same day the book went online, at [alp.isik.no/chef-sloth](https://alp.isik.no/chef-sloth/).
 
 ![The parts of the wall with their headings, a recipe with the button Send, and the drinks at night](images/2026-12-30-parts.webp)
 
