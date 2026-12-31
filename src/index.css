@@ -847,6 +847,39 @@
     }
   }
 
+  /* A box to tick, drawn here: the browser has its own white and gray for one. */
+  input[type='checkbox'] {
+    display: grid;
+    appearance: none;
+    place-items: center;
+    border: 1.5px solid var(--color-edge);
+    border-radius: 0.3125rem;
+    background: var(--color-tile);
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--color-fill-edge);
+      background: var(--color-fill);
+    }
+
+    /* The tick: two sides of a small box that is turned. */
+    &:checked::before {
+      content: '';
+      width: 32%;
+      height: 62%;
+      margin-top: -12%;
+      border: solid var(--color-on-fill);
+      border-width: 0 0.1875rem 0.1875rem 0;
+      rotate: 45deg;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--color-ink);
+      }
+    }
+  }
+
   /* A dialog in the middle of the page */
 
   .allergy-dialog,
@@ -1036,7 +1069,6 @@
       flex-shrink: 0;
       width: 1.625rem;
       height: 1.625rem;
-      accent-color: var(--color-accent);
     }
 
     label:has(:checked) {
