@@ -18,6 +18,7 @@ Easy food, desserts and drinks for little work, in one place, on the phone in th
 - **Allergies:** pick once what you can not eat, such as almonds or milk. Recipes that have it in the dish itself leave the list, and one line says how many, with a way to show them. The others get a sign on the tile when something has to be left out ("Leave out the almond flakes") or when a label decides ("Read the label: korma sauce"). The page of the recipe says the same, also at a note that names such a food, and it names what can have traces. The choice stays on this phone, and the dialog says so when the browser could not save it.
 - **"Just pick for me" for who is too tired to choose.** The photos roll past and stop on one recipe of the page: with "Drinks" open it is a drink. A recipe that needs something you can not eat never comes, and one with a label to read says so.
 - **The search looks in names, addresses, kinds, kitchens, tags and ingredients.** "salcasi" finds "salçası", "italian" finds the bolognese, and "chiken" finds the chicken and says so. "Vegetarian" or "veggie" finds what has no meat or fish in any ingredient, also not in an optional one or in a linked sauce.
+- **A shopping list for the week.** "Add to shopping list" on a recipe puts it on, with the servings that the page shows, and a second press takes it off. "Shopping" in the bar opens one list of what to buy, to tick off in the shop. The same food of two dishes is one line: 400 g and 600 g are 1000 g, but two units stay next to each other ("4 tbsp + 180 g flour"). Allergy signs stand on it as on a recipe, a line of your own fits too, and "Send" sends what is still to buy as text. It stays on this phone until "Clear all", which has an undo.
 - **Send a recipe:** the button at the top opens the share sheet of the phone. On a computer it copies the link.
 - **One page for each drink.** Buttons pick hot or iced and the flavor, and the picture, the amounts and the steps change with them. Each version has its own address. A version with something that you can not eat has no button.
 - **Easy dishes and breakfasts only.** Each one says how long the hands are busy, next to the total time, and that is 30 minutes at most. A pot may cook alone for hours.
@@ -164,7 +165,7 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 ## Where things are
 
 - `recipes/`: the recipes and their pictures.
-- `build/`: reads and checks the recipe files, and writes a page for each one. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
+- `build/`: reads and checks the recipe files, and writes a page for each one and for the shopping list. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
 - `build/foodAllergens.js`: which food has which allergen. `build/readFoods.js` finds these foods in an ingredient, `build/stepFoods.js` the ones that only a step names, and `build/noteFoods.js` the ones in a note. `build/linkedAllergens.js` takes over what a linked recipe has.
 - `build/vegetarian.js`: says if a recipe is vegetarian, with the lists in `build/vegetarianFoods.js`.
 - `src/allergens.js`: what a person can pick. `src/allergyWarnings.js` is the one place that says what a person sees of a recipe: if it fits, its warnings and its sign.
@@ -173,10 +174,11 @@ The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run buil
 - `src/App.jsx`: picks the page for the address. The pages are in `src/pages/`, and what they are made of in `src/parts/`.
 - `src/browser/`: what the app asks of the browser, such as the address, the theme and what the phone remembers.
 - `src/index.css`: the colors and the look of all pages. A large part has a file of its own in `src/parts/`.
-- `src/amounts/`: the math of the servings.
+- `src/amounts/`: the math of the servings, and the sum of one food in more dishes.
 - `src/kinds.js`: the kinds, the kitchens of the dishes, the groups and the versions of the drinks, their order on the page, the filters of the list, and the split of the list in its parts. `src/parts/FilterRow.jsx` shows the filters, and `src/parts/RowArrows.jsx` the arrows of their row for a mouse. `src/rowSteps.js` is the math of one press.
 - `src/wall.js`: which tiles of the list are large.
 - `src/pickForMe.js`: what "Just pick for me" can pick. `src/parts/PickForMe.jsx` is its button and the roll.
+- `src/shoppingList.js`: what to buy for the picked dishes: which foods are the same, and what goes on one line. The page is `src/pages/ShoppingListPage.jsx`, and `src/browser/useShoppingList.js` keeps the list. A food that got two names in the recipes goes in `SAME_FOOD`.
 - `src/laziness.js`: the stops of the slider, and which recipes fit each one.
 - `src/tried.js`: the choices of "Tried or not", what each one keeps, and the words for a recipe that nobody made yet.
 - `src/drinkVersions.js`: puts the versions of a drink on one page.

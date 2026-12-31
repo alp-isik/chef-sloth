@@ -14,7 +14,7 @@ Done work goes to the [devlog](devlog/README.md).
   - Breakfasts: the Dutch baby, the pancakes, the French toasts, the two with oats, and the Turkish ones with bread or cheese.
   - Desserts: all but the banana bread. The burnt cheesecake first: its time depends on the oven.
   - Drinks: the salted caramel hot chocolate, the lassi, the cream soda and the hot apple juice. The syrups and sauces can wait: I use bought ones, and make only the vanilla sweet cream.
-- Use it with no internet.
+- Use it with no internet. The shopping list needs it most: a page that is open works on, but a shop with no signal can not open it.
 - Add a recipe from the phone.
 
 ## Decisions
@@ -54,6 +54,13 @@ Done work goes to the [devlog](devlog/README.md).
 - **The search forgives one wrong letter, and says so:** "Nothing for “chiken”, so this is “chicken”." Only for a word of five letters or more that no recipe has, and with the right first letter: "beer" is no "beef". Small words such as "with" do not count, and "yogurt" finds "yoghurt".
 - **"Vegetarian" is worked out from the ingredients, never written in a recipe.** The build stops at a food that is in none of the lists of `build/vegetarianFoods.js`. When in doubt it is no: an optional sausage, "vodka, or chicken stock" and olives (some are filled with anchovy) all take the recipe out. Olives with the stone in are a food of their own, because nothing can be inside. Cheese counts, and a note says to look for one without rennet from calves.
 - **The search finds them, with no button of their own:** "vegetarian" and "veggie", also together with other words.
+- **The shopping list adds up only the same food in the same unit.** Else the amounts stand next to each other: "4 tbsp + 180 g flour". A wrong sum is worse than two numbers. "Butter, melted" is butter, because the words after the comma say what the cook does. Two names for one food go in a short list by hand (`SAME_FOOD`), and what a shop could sell as another thing, such as "minced beef, not a lean one", stays a line of its own.
+- **When one dish does not say how much, the line says "some":** "20 g + some fresh coriander". Water from the tap is not on the list.
+- **The button for the list stands under the servings of a recipe,** because the list buys for as many as the page shows. More servings there change the list too, and the recipe opens with the servings of the list. A tile has no button: there is no room next to its name on a phone, and a press on it must open the recipe.
+- **A tick is for the amount that was bought.** Another dish with the same food, or more servings, brings the line back. A dish that goes leaves the ticks of the others.
+- **A ticked line stays in its place,** so nothing moves under the thumb.
+- **The list stays until "Clear all",** not only a day as the ticks of a recipe: people shop for a week. Clearing it and taking a dish off can be undone until the next change.
+- **The list that somebody sends says nothing about allergies.** They stay on the phone, as everywhere else. The signs stand on the page.
 - **"Send" stands at the top of a recipe, across from the way back,** so it takes no room from the ingredients. A phone opens its share sheet. A PC copies the link, also when it has a share sheet: that is quicker there.
 - **The back button closes what is open:** the large picture, the allergies and "Just pick for me". The filters, the slider and the search make no step of their own.
 - **The ticks and the servings last a day after the last change.** Then the recipe starts fresh, also on a page that stayed open: else the next stew opens crossed out, for the 12 people of last month.

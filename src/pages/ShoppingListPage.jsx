@@ -53,6 +53,16 @@ export function ShoppingListPage({ recipes, recipeBefore }) {
     })
   }
 
+  // For the keyboard, because the button that was pressed goes away.
+  function focusHeading() {
+    headingRef.current.focus({ preventScroll: true })
+  }
+
+  function bringBack() {
+    changeShoppingList(() => undo.before)
+    focusHeading()
+  }
+
   function changeWithUndo(change) {
     let before
     let after
@@ -63,6 +73,7 @@ export function ShoppingListPage({ recipes, recipeBefore }) {
       return changes
     })
     setUndo({ before, after })
+    focusHeading()
   }
 
   function takeOff(slug) {
@@ -70,7 +81,6 @@ export function ShoppingListPage({ recipes, recipeBefore }) {
       dishes: newest.dishes.filter((dish) => dish.slug !== slug),
       ticked: withoutTicksOf(slug, newest.ticked),
     }))
-    headingRef.current.focus({ preventScroll: true })
   }
 
   function removeOwn(text) {
@@ -78,7 +88,6 @@ export function ShoppingListPage({ recipes, recipeBefore }) {
       own: own.filter((other) => other !== text),
       ticked: ticked.filter((id) => id !== ownId(text)),
     }))
-    headingRef.current.focus({ preventScroll: true })
   }
 
   const send = () =>
@@ -124,7 +133,7 @@ export function ShoppingListPage({ recipes, recipeBefore }) {
           <button
             type="button"
             className={canUndo ? 'text-link' : 'text-link invisible'}
-            onClick={() => changeShoppingList(() => undo.before)}
+            onClick={bringBack}
           >
             Undo
           </button>

@@ -90,6 +90,11 @@
     "note": "Press Allergies and pick milk and almonds: each warning says which label to read."
   },
   {
+    "name": "Shopping list",
+    "path": "/shopping-list/",
+    "note": "Open two dishes, such as Bolognese and Beef keema with peas, and press Add to shopping list under the servings. Then press Shopping on top: the beef of both is one line. Tick, take a dish off, clear all and undo. Send copies what is left on a computer, and opens the share sheet on a phone. Pick an allergy: the lines get their signs."
+  },
+  {
     "name": "Allergies",
     "path": "/chicken-korma/",
     "note": "Press Allergies on top and pick almonds: the korma says what to leave out and which label to read, and marks the lines. Its tile in the list says the same. Pick milk too: recipes with milk leave the list, and a line there shows them again. The choice stays after a reload."

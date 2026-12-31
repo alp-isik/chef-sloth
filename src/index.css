@@ -86,6 +86,7 @@
   .shopping-toggle,
   .shopping-actions,
   .own-line,
+  .shopping-body button,
   .recipe-body button {
     display: none !important;
   }
