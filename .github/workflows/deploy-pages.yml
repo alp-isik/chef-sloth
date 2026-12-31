@@ -40,6 +40,11 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      # The deploy of alp.isik.no takes the app from this one file (scripts/apps/assemble.js in the repo alp-isik).
+      - name: Pack all files of the page into one file next to them
+        run: |
+          tar --create --gzip --file "$RUNNER_TEMP/built.tar.gz" --directory dist .
+          mv "$RUNNER_TEMP/built.tar.gz" dist/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

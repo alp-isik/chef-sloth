@@ -159,7 +159,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev` shows a saved recipe at once. `npm run build` makes the site in `dist/`: only files, so any static host can serve it. The app expects to be in the folder of `SITE_ADDRESS` in `build/siteAddress.js`, the one place with the public address. For the top of a host, use `npm run build -- --base /`. `.github/workflows/deploy-pages.yml` puts it on GitHub Pages at each push to `main`. `npm run preview` opens the built site.
+`npm run dev` shows a saved recipe at once. `npm run build` makes the site in `dist/`: only files, so any static host can serve it. The app expects to be in the folder of `SITE_ADDRESS` in `build/siteAddress.js`, the one place with the public address. For the top of a host, use `npm run build -- --base /`. `.github/workflows/deploy-pages.yml` puts it on GitHub Pages at each push to `main`, packed in one file too. The deploy of the repo `alp-isik` takes that file for the folder `/chef-sloth/` of alp.isik.no: by the clock, or at once with `gh workflow run deploy.yml --repo alp-isik/alp-isik`. `npm run preview` opens the built site.
 
 The checks: `npm run lint`, `npm run format:check`, `npm test` and `npm run build`.
 
