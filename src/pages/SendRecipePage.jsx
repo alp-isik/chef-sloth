@@ -103,7 +103,7 @@ export function SendRecipePage() {
   }
 
   const keptLine = isKept
-    ? 'What you type stays in this browser until you send it.'
+    ? 'What you type stays in this browser until you clear it.'
     : 'This browser can not keep what you type, so send it before you leave.'
 
   return (
@@ -123,8 +123,8 @@ export function SendRecipePage() {
             friend.
           </p>
           <p className="mt-4 text-muted">
-            I read each recipe and cook it before it comes in the book, so it may take a while. You
-            need no account.
+            I read and try each recipe before it comes in the book, so it may take a while. You need
+            no account.
           </p>
           <p className="mt-4 text-muted">Alp, who makes this book</p>
         </div>

@@ -55,6 +55,11 @@ Done work goes to the [devlog](devlog/README.md).
 - **"Vegetarian" is worked out from the ingredients, never written in a recipe.** The build stops at a food that is in none of the lists of `build/vegetarianFoods.js`. When in doubt it is no: an optional sausage, "vodka, or chicken stock" and olives (some are filled with anchovy) all take the recipe out. Olives with the stone in are a food of their own, because nothing can be inside. Cheese counts, and a note says to look for one without rennet from calves.
 - **The search finds them, with no button of their own:** "vegetarian" and "veggie", also together with other words.
 - **"Send" stands at the top of a recipe, across from the way back,** so it takes no room from the ingredients. A phone opens its share sheet. A PC copies the link, also when it has a share sheet: that is quicker there.
+- **Who has a good recipe sends it as a text, with no account and no server.** The app only makes the text, and the person sends it: the share sheet of a phone, a copy on a computer, or an email to the address that stands on alp.isik.no already. Not an issue on GitHub, because that needs an account.
+- **A sent recipe has the form of a recipe file,** so it only needs its kind, its group and the last corrections. The name of the sender and where it is from are notes. Only the name of the dish, the ingredients and the steps are needed.
+- **What is typed stays after "Send", until "Clear".** The app can not know if a message really went out. "Clear" has an undo.
+- **The way to the form stands at the end of the list and under a search that finds nothing,** not in the bar: few people need it.
+- **An email link carries the recipe only when it is short.** Some mail apps do nothing with a long link, so the text is always copied too, and a longer recipe is pasted.
 - **The back button closes what is open:** the large picture, the allergies and "Just pick for me". The filters, the slider and the search make no step of their own.
 - **The ticks and the servings last a day after the last change.** Then the recipe starts fresh, also on a page that stayed open: else the next stew opens crossed out, for the 12 people of last month.
 - **The servings go along to another version of a drink.** Two iced lattes stay two when they become hot ones.
