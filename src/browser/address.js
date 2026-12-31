@@ -60,6 +60,11 @@ export function pathOf(slug) {
 
 export function openPage(path) {
   noteMove()
+  if (path === readAddress() && !window.history.state?.dialog) {
+    // The page is open already: another step would make the next press on "Back" do nothing.
+    window.scrollTo(0, 0)
+    return
+  }
   hasMovedOnce = true
   const state = { from: slugOf(window.location.pathname) }
   if (window.history.state?.dialog) {

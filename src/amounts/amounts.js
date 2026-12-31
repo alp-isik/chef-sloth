@@ -26,6 +26,9 @@ const FRACTIONS = [
   { value: 1, text: '' },
 ]
 
+// For a sum: "500 g" and "500 g" are "1 kg".
+const LARGER_UNIT = { g: 'kg', ml: 'l' }
+
 // Too little to measure.
 const PINCH = 'a pinch'
 
@@ -174,6 +177,14 @@ export function addIngredients(food, parts) {
   return { amount: joinPinch(texts.join(' + '), ` ${name}`), name }
 }
 
+// A kilo is written with one decimal, so "1250 g" stays in grams: no gram gets lost.
+function writeSum(from, to, unit) {
+  const fits = from >= 1000 && from % 100 === 0 && to % 100 === 0
+  return fits && LARGER_UNIT[unit]
+    ? writeRange(from / 1000, to / 1000, LARGER_UNIT[unit])
+    : writeRange(from, to, unit)
+}
+
 function addSameUnit(parts) {
   const [{ amount, factor }] = parts
   if (parts.length === 1) {
@@ -184,7 +195,7 @@ function addSameUnit(parts) {
   const from = add(({ low }) => low)
   const to = add(({ low, high = low }) => high)
   const about = parts.some((part) => part.amount.about) ? '~' : ''
-  return { text: about + writeRange(from, to, amount.unit), isOne: !amount.unit && to <= 1 }
+  return { text: about + writeSum(from, to, amount.unit), isOne: !amount.unit && to <= 1 }
 }
 
 // Cuts a step in pieces, so the page can show each amount in bold:

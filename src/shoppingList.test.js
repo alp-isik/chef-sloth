@@ -19,7 +19,7 @@ test('the same food in two dishes adds up, each with its own servings', () => {
   // Bolognese for 4, and beef keema for 8, which is twice its file.
   const dishes = [pick('bolognese'), pick('beef-keema-with-peas', 8)]
   // 400 + 2 x 600
-  expect(lineWith(dishes, 'minced beef')).toEqual(['1600 g minced beef'])
+  expect(lineWith(dishes, 'minced beef')).toEqual(['1.6 kg minced beef'])
   // 1 + 2 x 1, and the red onion is another thing: 2 x 1/2
   expect(lineWith(dishes, 'onion')).toEqual(['3 onions', '1 red onion'])
   // 2 + 2 x 3
@@ -28,6 +28,15 @@ test('the same food in two dishes adds up, each with its own servings', () => {
   expect(lineWith(dishes, 'tomato paste')).toEqual(['6 tbsp tomato paste'])
   // Bolognese does not say how much. Keema: 2 x 1 in the dish, and 2 x 1/2 for the rice.
   expect(lineWith(dishes, 'salt')).toEqual(['3 tsp + some salt'])
+})
+
+test('a sum is in kilos from 1 kg, but only when no gram gets lost', () => {
+  // 400 + 600, then 400 + 600 x 3 / 4 = 850, then 400 x 2 + 600 x 3 / 4 = 1250
+  const beefFor = (bolognese, keema) =>
+    lineWith([pick('bolognese', bolognese), pick('beef-keema-with-peas', keema)], 'minced beef')
+  expect(beefFor(4, 4)).toEqual(['1 kg minced beef'])
+  expect(beefFor(4, 3)).toEqual(['850 g minced beef'])
+  expect(beefFor(8, 3)).toEqual(['1250 g minced beef'])
 })
 
 test('two units stand next to each other, never as one sum', () => {
