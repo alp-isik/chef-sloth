@@ -12,6 +12,7 @@ import { RecipeListPage } from './pages/RecipeListPage.jsx'
 import { RecipePage } from './pages/RecipePage.jsx'
 import { SendRecipePage } from './pages/SendRecipePage.jsx'
 import { ShoppingListPage } from './pages/ShoppingListPage.jsx'
+import { SideMenu } from './parts/SideMenu.jsx'
 import { TopBar } from './parts/TopBar.jsx'
 import { recipes } from './recipes.js'
 import { correctQuery } from './search.js'
@@ -75,6 +76,12 @@ export function App() {
 
   return (
     <>
+      <SideMenu
+        filters={kinds}
+        chosen={isList ? chosenKind : null}
+        choices={choices}
+        onChange={showList}
+      />
       <TopBar
         kinds={kinds}
         chosenKind={isList ? chosenKind : null}

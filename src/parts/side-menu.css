@@ -1,0 +1,106 @@
+/* The menu at the left, from 64rem wide. Under that, the filters are two rows in the bar on top. */
+
+.side-menu {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  #root {
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    align-items: start;
+    max-width: 106rem;
+    margin-inline: auto;
+  }
+
+  #root > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  #root > .side-menu {
+    display: block;
+    position: sticky;
+    top: 0;
+    grid-row: 1 / span 9;
+    grid-column: 1;
+    height: 100dvh;
+    padding: 1rem 0.75rem 1.5rem 1.25rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--color-line);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  .side-menu .book-name {
+    margin: 0 0 1rem 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .side-menu nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+    border-radius: 9999px;
+  }
+
+  .side-section {
+    margin-top: 0.875rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .side-word a {
+    font-family: var(--font-title);
+    font-weight: 600;
+  }
+
+  .side-section:first-child .side-word a {
+    font-family: inherit;
+  }
+
+  .side-menu li a {
+    color: var(--color-muted);
+  }
+
+  .side-menu nav a[aria-current] {
+    background: var(--color-fill);
+    color: var(--color-on-fill);
+    box-shadow: inset 0 0 0 1.5px var(--color-fill-edge);
+  }
+
+  @media (hover: hover) {
+    .side-menu nav a:not([aria-current]):hover {
+      background: var(--color-tile);
+      color: var(--color-ink);
+    }
+  }
+
+  /* The name and the filters stand in the menu, so the bar has the search and the buttons. */
+  .top-bar .book-name,
+  .top-bar nav {
+    display: none;
+  }
+
+  .top-bar .search {
+    margin-left: 0;
+  }
+
+  .top-bar .shopping-link {
+    margin-left: auto;
+  }
+}
+
+@media print {
+  #root {
+    display: block;
+  }
+
+  .side-menu {
+    display: none !important;
+  }
+}
