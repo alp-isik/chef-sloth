@@ -1,5 +1,6 @@
 // The bar on top of every page: the search, the shopping list, the allergies, and light or dark. In a narrow window also
 // the name of the book and the filters of the list, which a wide one has in the menu at the left (SideMenu.jsx).
+// The name also stands here while that menu is hidden.
 
 import { addressOfChoices } from '../choices.js'
 import { AllergyButton } from './AllergyButton.jsx'
@@ -10,7 +11,16 @@ import { ShoppingLink } from './ShoppingLink.jsx'
 import { ThemeButton } from './ThemeButton.jsx'
 
 // `chosenKind` is null on a page that is not the list. `choices` are { query, lazy, tried }, see choices.js.
-export function TopBar({ isWide, kinds, chosenKind, choices, isList, isShopping, onChange }) {
+export function TopBar({
+  isWide,
+  hasMenu,
+  kinds,
+  chosenKind,
+  choices,
+  isList,
+  isShopping,
+  onChange,
+}) {
   // The list changes with each letter, so "Search" on the phone only closes the keyboard.
   function handleSubmit(event) {
     event.preventDefault()
@@ -20,7 +30,7 @@ export function TopBar({ isWide, kinds, chosenKind, choices, isList, isShopping,
   return (
     <header className={isList ? 'top-bar' : 'top-bar on-recipe'}>
       <div className="bar-line">
-        {!isWide && <BookName />}
+        {!hasMenu && <BookName />}
         <form role="search" className="search" onSubmit={handleSubmit}>
           <SearchIcon />
           {/* A new search always goes over the whole book, so it leaves the chosen kind. */}

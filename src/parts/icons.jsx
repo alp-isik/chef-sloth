@@ -26,6 +26,11 @@ function LabelIcon() {
   return <Icon path="M4 12.5V5a1 1 0 0 1 1-1h7.5l8 8-8.5 8.5zM8.5 8.5h.01" />
 }
 
+// A page with a menu at its left
+export function MenuIcon() {
+  return <Icon path="M4 5h16v14H4zM9.5 5v14" />
+}
+
 export function SearchIcon() {
   return <Icon path="M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l5 5" />
 }

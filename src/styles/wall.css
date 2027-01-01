@@ -30,6 +30,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* Nobody takes that room while the menu is hidden. */
+  .is-alone & {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   @media (max-width: 43.75rem) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem 0.75rem;

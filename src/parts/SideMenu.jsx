@@ -14,6 +14,7 @@ function skipMenu() {
 // The same props as the FilterRow.
 export function SideMenu({ filters, chosen, choices, onChange }) {
   const menuRef = useRef(null)
+  const headRef = useRef(null)
   const words = filters.filter(({ isWord }) => isWord)
   const wordOf = ({ section }) => words.find((word) => word.section === section)
   const partsOf = (word) => filters.filter((filter) => !filter.isWord && wordOf(filter) === word)
@@ -28,7 +29,8 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
       return
     }
     const end = link.offsetTop + link.offsetHeight
-    const isInView = link.offsetTop >= menu.scrollTop && end <= menu.scrollTop + menu.clientHeight
+    const top = menu.scrollTop + headRef.current.offsetHeight
+    const isInView = link.offsetTop >= top && end <= menu.scrollTop + menu.clientHeight
     if (!isInView) {
       menu.scrollTop = link.offsetTop - (menu.clientHeight - link.offsetHeight) / 2
     }
@@ -56,10 +58,12 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
 
   return (
     <div ref={menuRef} className="side-menu">
-      <button type="button" className="skip-menu" onClick={skipMenu}>
-        Skip the menu
-      </button>
-      <BookName />
+      <div ref={headRef} className="side-head">
+        <button type="button" className="skip-menu" onClick={skipMenu}>
+          Skip the menu
+        </button>
+        <BookName />
+      </div>
       <nav aria-label="Kinds">
         {words.map((word) => (
           <div key={word.label} className="side-section">

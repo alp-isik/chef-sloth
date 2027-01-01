@@ -2,7 +2,7 @@
   {
     "name": "Recipes",
     "path": "/",
-    "note": "All recipes, each part of the row under its own heading: Breakfast, Turkish, Italian and so on. A search shows one wall with no headings. On a computer every filter stands in the menu at the left. On a phone the words and the buttons on top stay in sight: press Food, and the row holds only the parts of the food. The search goes over names, addresses, kinds, kitchens, tags and ingredients: try fasulye, sutlac, italian, pumpkin, or vegetarian."
+    "note": "All recipes, each part of the row under its own heading: Breakfast, Turkish, Italian and so on. A search shows one wall with no headings. On a computer every filter stands in the menu at the left, and the button in the corner hides it. On a phone the words and the buttons on top stay in sight: press Food, and the row holds only the parts of the food. The search goes over names, addresses, kinds, kitchens, tags and ingredients: try fasulye, sutlac, italian, pumpkin, or vegetarian."
   },
   {
     "name": "How lazy are you today?",

@@ -7,7 +7,7 @@ import { App } from '../App.jsx'
 // What the app asks of the browser, which a test does not have.
 const browser = vi.hoisted(() => {
   globalThis.window = { addEventListener: () => {} }
-  return { address: null, isWide: true }
+  return { address: null, isWide: true, isMenuOpen: true }
 })
 vi.mock('../browser/address.js', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -15,6 +15,7 @@ vi.mock('../browser/address.js', async (importOriginal) => ({
   useIsDialogOpen: () => false,
 }))
 vi.mock('../browser/useIsWide.js', () => ({ useIsWide: () => browser.isWide }))
+vi.mock('../browser/useMenuOpen.js', () => ({ useMenuOpen: () => [browser.isMenuOpen, () => {}] }))
 vi.mock('../browser/useAllergies.js', () => ({ useAllergies: () => [[], () => {}, true] }))
 vi.mock('../browser/theme.js', () => ({ currentTheme: () => 'light' }))
 vi.mock('../browser/useCookingProgress.js', () => ({
@@ -22,9 +23,10 @@ vi.mock('../browser/useCookingProgress.js', () => ({
 }))
 vi.mock('../browser/useScreenOn.js', () => ({ useScreenOn: () => '' }))
 
-function open(slug, search = '', isWide = true) {
+function open(slug, search = '', isWide = true, isMenuOpen = true) {
   browser.address = { slug, search: new URLSearchParams(search), from: null }
   browser.isWide = isWide
+  browser.isMenuOpen = isMenuOpen
   return renderToStaticMarkup(<App />)
 }
 
@@ -55,6 +57,22 @@ test('a wide and a narrow screen each have the filters and the name of the book 
     expect(html.match(/class="book-name"/g)).toHaveLength(1)
     expect(html.includes('Skip the menu')).toBe(isWide)
   }
+})
+
+test('a hidden menu takes its filters along, and the name and the button to bring it back stay', () => {
+  for (const slug of ['', 'bolognese']) {
+    const html = open(slug, '', true, false)
+    expect(html).not.toContain('<nav ')
+    expect(html.match(/class="book-name"/g)).toHaveLength(1)
+    expect(html).toContain('aria-label="Show the menu"')
+  }
+  expect(open('')).toContain('aria-label="Hide the menu"')
+})
+
+test('a narrow window has no button for the menu, and always its filters', () => {
+  const html = open('', '', false, false)
+  expect(html).not.toContain('the menu"')
+  expect(html).toContain('<nav aria-label="Kinds">')
 })
 
 test('the menu comes first, then the search, the buttons and the page', () => {

@@ -2,6 +2,10 @@
 
 @media screen and (width >= 64rem) {
   #root {
+    --menu-side: max(1.25rem, env(safe-area-inset-left));
+    /* The middle of the button and the name is the middle of the search. */
+    --menu-top: calc(1.0625rem + env(safe-area-inset-top));
+
     display: flex;
     align-items: flex-start;
     max-width: 106rem;
@@ -14,6 +18,70 @@
   }
 }
 
+/* In the corner, over the menu or over the bar: it does not move when it is pressed. It takes no room, so what is under
+   it leaves that free. */
+.menu-button {
+  /* The button is in px, and the name next to it grows with the text. */
+  --top: calc(var(--menu-top) + (2.75rem - 44px) / 2);
+
+  position: sticky;
+  z-index: 2;
+  top: var(--top);
+  margin: var(--top) -44px 0 0;
+  translate: var(--menu-side);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-tile);
+    }
+  }
+}
+
+/* A low window has a bar that scrolls away (top-bar.css), and the button goes with it. */
+@media (max-height: 30rem) {
+  .menu-button:has(+ .is-alone) {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* The name has the same place and size in the menu as in the bar without it. */
+.side-head .book-name,
+.is-alone .book-name {
+  gap: 0.5rem;
+  font-size: 1.375rem;
+
+  img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+/* The name stays while the menu scrolls. */
+.side-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: var(--menu-top) 0 1rem calc(44px + 0.25rem);
+  background: var(--color-page);
+}
+
+/* Without the menu, the page has all of the width. */
+.is-alone {
+  .top-bar > *,
+  .wall-page {
+    max-width: none;
+  }
+
+  .bar-line {
+    padding-left: calc(var(--menu-side) + 44px + 0.25rem);
+  }
+
+  .search {
+    margin-left: 0.5rem;
+  }
+}
+
 /* It stays while the page scrolls, and in a low window it scrolls by itself. */
 .side-menu {
   position: sticky;
@@ -21,19 +89,15 @@
   flex-shrink: 0;
   width: 16.5rem;
   height: 100dvh;
-  padding: calc(1rem + env(safe-area-inset-top)) 0.5rem max(1.5rem, env(safe-area-inset-bottom))
-    max(1.25rem, env(safe-area-inset-left));
+  padding: 0 0.5rem max(1.5rem, env(safe-area-inset-bottom)) var(--menu-side);
+  /* What the Tab key brings into view does not stop under the name. */
+  scroll-padding-top: 5rem;
   overflow-y: auto;
   border-right: 1px solid var(--color-line);
   /* The room for its scroll bar is always there, so the numbers hold still when it comes. */
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--color-edge) transparent;
-
-  .book-name {
-    margin: 0 0 1rem 0.75rem;
-    font-size: 1.5rem;
-  }
 
   nav a {
     display: flex;
@@ -93,9 +157,9 @@
 .skip-menu {
   position: absolute;
   z-index: 1;
-  top: calc(1rem + env(safe-area-inset-top));
-  right: 0.5rem;
-  left: max(1.25rem, env(safe-area-inset-left));
+  top: var(--menu-top);
+  right: 0;
+  left: calc(44px + 0.25rem);
   min-height: 2.75rem;
   border-radius: 9999px;
   background: var(--color-ink);
@@ -107,9 +171,9 @@
   }
 }
 
-/* The name and the filters stand in the menu, so the search begins the bar. */
+/* The filters stand in the menu, so the search stands at the left of the bar. */
 @media (width >= 64rem) {
-  .top-bar .search {
+  .beside-menu:not(.is-alone) .search {
     margin-left: 0;
   }
 

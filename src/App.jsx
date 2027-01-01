@@ -1,9 +1,11 @@
-// The bar on top, and under it the page that belongs to the address. On a wide screen the menu stands at their left.
+// The bar on top, and under it the page that belongs to the address. On a wide screen the menu stands at their left,
+// until somebody hides it.
 
 import { useEffect, useMemo, useState } from 'react'
 import { changeSearch, hasMoved, listPath, openPage, useAddress } from './browser/address.js'
 import { useAllergies } from './browser/useAllergies.js'
 import { useIsWide } from './browser/useIsWide.js'
+import { useMenuOpen } from './browser/useMenuOpen.js'
 import { NO_CHOICES, readChoices } from './choices.js'
 import { groupByPage } from './drinkVersions.js'
 import { listFittingPages } from './findTiles.js'
@@ -13,6 +15,7 @@ import { RecipeListPage } from './pages/RecipeListPage.jsx'
 import { RecipePage } from './pages/RecipePage.jsx'
 import { SendRecipePage } from './pages/SendRecipePage.jsx'
 import { ShoppingListPage } from './pages/ShoppingListPage.jsx'
+import { MenuButton } from './parts/MenuButton.jsx'
 import { SideMenu } from './parts/SideMenu.jsx'
 import { TopBar } from './parts/TopBar.jsx'
 import { recipes } from './recipes.js'
@@ -26,6 +29,8 @@ const findRecipe = (slug) => recipes.find((recipe) => recipe.slug === slug)
 export function App() {
   const { slug, search, from } = useAddress()
   const isWide = useIsWide()
+  const [isMenuOpen, chooseMenuOpen] = useMenuOpen()
+  const hasMenu = isWide && isMenuOpen
   const isList = slug === ''
   const isShopping = slug === SHOPPING_SLUG
   const isSending = slug === SEND_SLUG
@@ -78,7 +83,8 @@ export function App() {
 
   return (
     <>
-      {isWide && (
+      {isWide && <MenuButton isOpen={isMenuOpen} onChange={chooseMenuOpen} />}
+      {hasMenu && (
         <SideMenu
           filters={kinds}
           chosen={isList ? chosenKind : null}
@@ -86,9 +92,10 @@ export function App() {
           onChange={showList}
         />
       )}
-      <div className="beside-menu">
+      <div className={isWide && !isMenuOpen ? 'beside-menu is-alone' : 'beside-menu'}>
         <TopBar
           isWide={isWide}
+          hasMenu={hasMenu}
           kinds={kinds}
           chosenKind={isList ? chosenKind : null}
           choices={choices}

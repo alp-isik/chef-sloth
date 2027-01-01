@@ -1,7 +1,7 @@
 # What Chef Sloth does
 
 - **A wall of pictures in parts,** with one filter: All, Food, Desserts or Drinks, and under the words the parts of that section, such as Breakfast, Italian, No oven or Coffee. A part shows when it has a recipe. Under a word, each part has its heading with its recipes under it. A chosen part and the result of a search are one wall.
-- **On a computer, a menu at the left holds every filter,** each section with its parts under it, so nothing is out of sight. It stays while the page scrolls. The open part is gold, and its word has a line. A phone and a narrow window have the words and the row of buttons on top.
+- **On a computer, a menu at the left holds every filter,** each section with its parts under it, so nothing is out of sight. It stays while the page scrolls. The open part is gold, and its word has a line. The button in the corner hides the menu, so the pictures get its room, and the browser remembers that. A phone and a narrow window have the words and the row of buttons on top.
 - **How lazy are you today?** Slide the sloth to the right: he gets sleepier, and the list keeps only what takes little work with the hands, from 25 minutes down to 5. It works together with the kinds and the search, and it stands in the address.
 - **Tried or not:** show all recipes, only the ones that were really made ("Tried by the cook"), or only the other ones ("Not tried yet"). The page of a recipe that nobody made says "Not cooked yet".
 - **The picture of a recipe opens large.** Press it, then zoom with two fingers, a double tap, a click or the wheel, and drag to move. The photos are AI-generated, and each page says so.
