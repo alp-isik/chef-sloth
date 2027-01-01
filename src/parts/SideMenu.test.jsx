@@ -106,7 +106,7 @@ test('the open filter is marked, and with a part also its word', () => {
 test('a part that was pressed under "All" in a narrow window has the mark of its own word', () => {
   const html = open('', 'kind=dish&group=Turkish&under=all')
   expect(marked(html)).toEqual(['Food true', 'Turkish page'])
-  expect(linkOf(html, 'Turkish')).toBe('/?kind=food')
+  expect(linkOf(html, 'Turkish')).toBe('/')
 })
 
 test.each(['bolognese', 'shopping-list', 'send-a-recipe', 'no-such-recipe'])(
@@ -116,11 +116,12 @@ test.each(['bolognese', 'shopping-list', 'send-a-recipe', 'no-such-recipe'])(
   },
 )
 
-test('a second press on a part shows its whole section again, and keeps the search and the slider', () => {
+test('a second press on the open filter shows all recipes again, and keeps the search and the slider', () => {
   const html = open('', 'q=milk&lazy=20&kind=drink&group=Coffee')
-  expect(linkOf(html, 'Coffee')).toBe('/?q=milk&lazy=20&kind=drink')
+  expect(linkOf(html, 'Coffee')).toBe('/?q=milk&lazy=20')
   expect(linkOf(html, 'Treats')).toBe('/?q=milk&lazy=20&kind=drink&group=Treats')
   expect(linkOf(html, 'Drinks')).toBe('/?q=milk&lazy=20&kind=drink')
+  expect(linkOf(open('', 'kind=drink'), 'Drinks')).toBe('/')
 })
 
 test('a search changes the numbers, and a filter with nothing left stays with 0', () => {

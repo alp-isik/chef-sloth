@@ -4,7 +4,7 @@ import { addressOfChoices } from '../choices.js'
 import { addressOf } from '../kinds.js'
 import { PageLink } from './PageLink.jsx'
 
-// `next` is the filter that a press opens: this one, or its word when it is on already. `mark` is its aria-current.
+// `next` is the filter that a press opens: this one, or what shows again when it is on already. `mark` is its aria-current.
 // `choices` are the other ones of the list, which stay when somebody presses a filter.
 export function FilterLink({ filter, next, mark, choices, onChange, children }) {
   const search = { ...addressOfChoices(choices), ...addressOf(next) }

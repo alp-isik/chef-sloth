@@ -46,8 +46,8 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
   const linkTo = (filter) => (
     <FilterLink
       filter={filter}
-      // A second press on a part shows all of its word again.
-      next={filter === open ? wordOf(filter) : filter}
+      // A second press on the open one takes it off: all recipes show again.
+      next={filter === open ? words[0] : filter}
       mark={markOf(filter)}
       choices={choices}
       onChange={onChange}
