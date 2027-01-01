@@ -81,8 +81,11 @@
 .kinds {
   display: flex;
   gap: 0.5rem;
-  margin: 0 calc(-1 * var(--side));
-  padding: var(--above) var(--side) var(--below);
+  /* The sides that the bar has in page.css, so the row runs to both edges of the screen, also next to a notch. */
+  --left: max(var(--side), env(safe-area-inset-left));
+  --right: max(var(--side), env(safe-area-inset-right));
+  margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left));
+  padding: var(--above) var(--right) var(--below) var(--left);
 
   a {
     display: block;
