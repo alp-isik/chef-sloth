@@ -104,6 +104,7 @@
   }
 
   .top-bar,
+  .side-menu,
   .back-link,
   .versions,
   .zoom-sign,
@@ -122,6 +123,16 @@
     overflow-y: scroll;
     /* The bar on top at its highest, on a phone, and the focus ring. So it never hides what has the focus. */
     scroll-padding-top: 14rem;
+
+    /* With the menu at the left the bar is one line. The room is then only for the page under it: else the page
+       scrolls while the Tab key goes through the menu. */
+    @media (width >= 64rem) {
+      scroll-padding-top: 0;
+
+      main :focus {
+        scroll-margin-top: 6rem;
+      }
+    }
   }
 
   body {

@@ -1,8 +1,9 @@
-// The bar on top, and under it the page that belongs to the address.
+// The bar on top, and under it the page that belongs to the address. On a wide screen the menu stands at their left.
 
 import { useEffect, useMemo, useState } from 'react'
 import { changeSearch, hasMoved, listPath, openPage, useAddress } from './browser/address.js'
 import { useAllergies } from './browser/useAllergies.js'
+import { useIsWide } from './browser/useIsWide.js'
 import { NO_CHOICES, readChoices } from './choices.js'
 import { groupByPage } from './drinkVersions.js'
 import { listFittingPages } from './findTiles.js'
@@ -24,6 +25,7 @@ const findRecipe = (slug) => recipes.find((recipe) => recipe.slug === slug)
 
 export function App() {
   const { slug, search, from } = useAddress()
+  const isWide = useIsWide()
   const isList = slug === ''
   const isShopping = slug === SHOPPING_SLUG
   const isSending = slug === SEND_SLUG
@@ -76,41 +78,46 @@ export function App() {
 
   return (
     <>
-      <SideMenu
-        filters={kinds}
-        chosen={isList ? chosenKind : null}
-        choices={choices}
-        onChange={showList}
-      />
-      <TopBar
-        kinds={kinds}
-        chosenKind={isList ? chosenKind : null}
-        choices={choices}
-        isList={isList}
-        isShopping={isShopping}
-        onChange={showList}
-      />
-      {isShopping && (
-        <ShoppingListPage
-          recipes={recipes}
-          recipeBefore={findRecipe(from)}
-          isFromSending={from === SEND_SLUG}
-        />
-      )}
-      {isSending && <SendRecipePage />}
-      {isList && (
-        <RecipeListPage
-          pages={pages}
+      {isWide && (
+        <SideMenu
+          filters={kinds}
+          chosen={isList ? chosenKind : null}
           choices={choices}
-          searched={searched}
-          chosenKind={chosenKind}
           onChange={showList}
-          allergies={allergies}
-          isShowingHidden={isShowingHidden}
-          onShowHidden={(isOn) => setShownFor(isOn ? allergies : null)}
         />
       )}
-      {!isList && !isShopping && !isSending && <PageOfRecipe slug={slug} from={from} />}
+      <div className="beside-menu">
+        <TopBar
+          isWide={isWide}
+          kinds={kinds}
+          chosenKind={isList ? chosenKind : null}
+          choices={choices}
+          isList={isList}
+          isShopping={isShopping}
+          onChange={showList}
+        />
+        {isShopping && (
+          <ShoppingListPage
+            recipes={recipes}
+            recipeBefore={findRecipe(from)}
+            isFromSending={from === SEND_SLUG}
+          />
+        )}
+        {isSending && <SendRecipePage />}
+        {isList && (
+          <RecipeListPage
+            pages={pages}
+            choices={choices}
+            searched={searched}
+            chosenKind={chosenKind}
+            onChange={showList}
+            allergies={allergies}
+            isShowingHidden={isShowingHidden}
+            onShowHidden={(isOn) => setShownFor(isOn ? allergies : null)}
+          />
+        )}
+        {!isList && !isShopping && !isSending && <PageOfRecipe slug={slug} from={from} />}
+      </div>
     </>
   )
 }

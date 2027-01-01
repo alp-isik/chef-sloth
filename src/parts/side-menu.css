@@ -1,106 +1,119 @@
-/* The menu at the left, from 64rem wide. Under that, the filters are two rows in the bar on top. */
+/* The menu at the left. It is only there from 64rem wide (browser/useIsWide.js). A print has no menu. */
 
-.side-menu {
-  display: none;
-}
-
-@media (min-width: 64rem) {
+@media screen and (width >= 64rem) {
   #root {
-    display: grid;
-    grid-template-columns: 16.5rem minmax(0, 1fr);
-    align-items: start;
+    display: flex;
+    align-items: flex-start;
     max-width: 106rem;
     margin-inline: auto;
   }
 
-  #root > * {
-    grid-column: 2;
+  .beside-menu {
+    flex: 1;
     min-width: 0;
   }
+}
 
-  #root > .side-menu {
-    display: block;
-    position: sticky;
-    top: 0;
-    grid-row: 1 / span 9;
-    grid-column: 1;
-    height: 100dvh;
-    padding: 1rem 0.75rem 1.5rem 1.25rem;
-    overflow-y: auto;
-    border-right: 1px solid var(--color-line);
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-line) transparent;
-  }
+/* It stays while the page scrolls, and in a low window it scrolls by itself. */
+.side-menu {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  width: 16.5rem;
+  height: 100dvh;
+  padding: calc(1rem + env(safe-area-inset-top)) 0.5rem max(1.5rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+  overflow-y: auto;
+  border-right: 1px solid var(--color-line);
+  /* The room for its scroll bar is always there, so the numbers hold still when it comes. */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-edge) transparent;
 
-  .side-menu .book-name {
+  .book-name {
     margin: 0 0 1rem 0.75rem;
     font-size: 1.5rem;
   }
 
-  .side-menu nav a {
+  nav a {
     display: flex;
     align-items: center;
     justify-content: space-between;
     min-height: 2.25rem;
     padding: 0.25rem 0.875rem;
     border-radius: 9999px;
-  }
 
-  .side-section {
-    margin-top: 0.875rem;
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
 
-    &:first-child {
-      margin-top: 0;
+    @media (hover: hover) {
+      &:not([aria-current='page']):hover {
+        background: var(--color-tile);
+        color: var(--color-ink);
+      }
     }
   }
 
-  .side-word a {
-    font-family: var(--font-title);
-    font-weight: 600;
-  }
-
-  .side-section:first-child .side-word a {
-    font-family: inherit;
-  }
-
-  .side-menu li a {
+  li a,
+  .is-empty a {
     color: var(--color-muted);
   }
 
-  .side-menu nav a[aria-current] {
+  /* The word over the open part has a line, as in the rows of a narrow window. */
+  [aria-current='true'] .side-label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3125rem;
+  }
+
+  [aria-current='page'] {
     background: var(--color-fill);
     color: var(--color-on-fill);
     box-shadow: inset 0 0 0 1.5px var(--color-fill-edge);
-  }
 
-  @media (hover: hover) {
-    .side-menu nav a:not([aria-current]):hover {
-      background: var(--color-tile);
-      color: var(--color-ink);
+    /* High contrast takes the gold away. */
+    @media (forced-colors: active) {
+      outline: 2px solid;
+      outline-offset: -2px;
     }
   }
+}
 
-  /* The name and the filters stand in the menu, so the bar has the search and the buttons. */
-  .top-bar .book-name,
-  .top-bar nav {
-    display: none;
+.side-section + .side-section {
+  margin-top: 0.875rem;
+}
+
+.side-section:not(:first-child) .side-word {
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+
+/* Only for the keyboard: it lies over the name while it has the focus. */
+.skip-menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(1rem + env(safe-area-inset-top));
+  left: max(1.25rem, env(safe-area-inset-left));
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-page);
+
+  &:not(:focus) {
+    opacity: 0;
+    pointer-events: none;
   }
+}
 
+/* The name and the filters stand in the menu, so the search begins the bar. */
+@media (width >= 64rem) {
   .top-bar .search {
     margin-left: 0;
   }
 
   .top-bar .shopping-link {
     margin-left: auto;
-  }
-}
-
-@media print {
-  #root {
-    display: block;
-  }
-
-  .side-menu {
-    display: none !important;
   }
 }

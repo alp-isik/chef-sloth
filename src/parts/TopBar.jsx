@@ -1,17 +1,16 @@
-// The bar on top of every page: the icon and the name of the book, the search, the shopping list, the allergies, light
-// or dark, and the filters of the list.
+// The bar on top of every page: the search, the shopping list, the allergies, and light or dark. In a narrow window also
+// the name of the book and the filters of the list, which a wide one has in the menu at the left (SideMenu.jsx).
 
 import { addressOfChoices } from '../choices.js'
-import { APP_NAME } from '../names.js'
 import { AllergyButton } from './AllergyButton.jsx'
+import { BookName } from './BookName.jsx'
 import { FilterRow } from './FilterRow.jsx'
-import { SearchIcon, SLOTH_PICTURE } from './icons.jsx'
-import { PageLink } from './PageLink.jsx'
+import { SearchIcon } from './icons.jsx'
 import { ShoppingLink } from './ShoppingLink.jsx'
 import { ThemeButton } from './ThemeButton.jsx'
 
 // `chosenKind` is null on a page that is not the list. `choices` are { query, lazy, tried }, see choices.js.
-export function TopBar({ kinds, chosenKind, choices, isList, isShopping, onChange }) {
+export function TopBar({ isWide, kinds, chosenKind, choices, isList, isShopping, onChange }) {
   // The list changes with each letter, so "Search" on the phone only closes the keyboard.
   function handleSubmit(event) {
     event.preventDefault()
@@ -21,10 +20,7 @@ export function TopBar({ kinds, chosenKind, choices, isList, isShopping, onChang
   return (
     <header className={isList ? 'top-bar' : 'top-bar on-recipe'}>
       <div className="bar-line">
-        <PageLink slug="" className="book-name">
-          <img src={SLOTH_PICTURE} alt="" width="40" height="40" />
-          {APP_NAME}
-        </PageLink>
+        {!isWide && <BookName />}
         <form role="search" className="search" onSubmit={handleSubmit}>
           <SearchIcon />
           {/* A new search always goes over the whole book, so it leaves the chosen kind. */}
@@ -47,9 +43,11 @@ export function TopBar({ kinds, chosenKind, choices, isList, isShopping, onChang
           <ThemeButton />
         </div>
       </div>
-      <nav aria-label="Kinds">
-        <FilterRow filters={kinds} chosen={chosenKind} choices={choices} onChange={onChange} />
-      </nav>
+      {!isWide && (
+        <nav aria-label="Kinds">
+          <FilterRow filters={kinds} chosen={chosenKind} choices={choices} onChange={onChange} />
+        </nav>
+      )}
     </header>
   )
 }

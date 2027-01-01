@@ -4,9 +4,7 @@
 // A second press on a part takes it off, so all of the word that is on shows again.
 
 import { useEffect, useRef } from 'react'
-import { addressOfChoices } from '../choices.js'
-import { addressOf } from '../kinds.js'
-import { PageLink } from './PageLink.jsx'
+import { FilterLink } from './FilterLink.jsx'
 import { RowArrows } from './RowArrows.jsx'
 
 // `filters` are the words and the parts of kinds.js, and `chosen` is the one that is on, or null on a recipe. `choices`
@@ -55,25 +53,25 @@ export function FilterRow({ filters, chosen, choices, onChange }) {
   }
 
   const linkTo = (filter) => {
-    const { label, count, most, isWord } = filter
+    const { label, isWord } = filter
     const isPartThatIsOn = !isWord && label === chosen?.label
     const next = isPartThatIsOn
       ? words.find((word) => word.section === rowSection)
       : { ...filter, section: rowSection }
-    const search = { ...addressOfChoices(choices), ...addressOf(next) }
-    const open = () => {
+    const open = (search) => {
       placedPart.current = !isWord && rowSection === '' ? label : ''
       onChange(search)
     }
     return (
-      <PageLink search={search} onOpen={open} aria-current={markOf(filter)}>
+      <FilterLink
+        filter={filter}
+        next={next}
+        mark={markOf(filter)}
+        choices={choices}
+        onChange={open}
+      >
         {label}
-        {/* The room of the highest number, so the row holds still when a filter changes it. */}
-        <span className="count" style={{ minWidth: `${String(most).length}ch` }}>
-          {' '}
-          {count}
-        </span>
-      </PageLink>
+      </FilterLink>
     )
   }
 
