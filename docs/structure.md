@@ -15,7 +15,7 @@
 - `src/kinds.js`: the kinds, the kitchens of the dishes, the groups and the versions of the drinks, their order on the page, the filters of the list, and the split of the list in its parts. `src/parts/FilterRow.jsx` shows the filters, and `src/parts/RowArrows.jsx` the arrows of their row for a mouse. `src/rowSteps.js` is the math of one press.
 - `src/wall.js`: which tiles of the list are large.
 - `src/pickForMe.js`: what "Just pick for me" can pick. `src/parts/PickForMe.jsx` is its button and its dialog, and `src/parts/usePickRoll.js` the roll.
-- `src/shoppingList.js`: what to buy for the picked dishes: which foods are the same, and what goes on one line. The page is `src/pages/ShoppingListPage.jsx`, and `src/browser/useShoppingList.js` keeps the list. A food that got two names in the recipes goes in `SAME_FOOD`.
+- `src/shoppingList.js`: what to buy for the picked dishes: which foods are the same, and what goes on one line. The page is `src/pages/ShoppingListPage.jsx`, and `src/browser/useShoppingList.js` keeps the list. `src/undo.js` says what "Undo" on it brings back. A food that got two names in the recipes goes in `SAME_FOOD`.
 - `src/laziness.js`: the stops of the slider, and which recipes fit each one.
 - `src/tried.js`: the choices of "Tried or not", what each one keeps, and the words for a recipe that nobody made yet.
 - `src/drinkVersions.js`: puts the versions of a drink on one page.

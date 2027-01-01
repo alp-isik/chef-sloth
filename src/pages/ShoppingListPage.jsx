@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { markOf } from '../allergyWarnings.js'
 import { goBack } from '../browser/address.js'
+import { noteMove } from '../browser/secondPress.js'
 import { sendText } from '../browser/send.js'
 import { useAllergies } from '../browser/useAllergies.js'
 import { usePageStart } from '../browser/usePageStart.js'
@@ -21,6 +22,7 @@ import {
   withoutTicksOf,
   writeListText,
 } from '../shoppingList.js'
+import { removedText, undoAfter } from '../undo.js'
 
 const MOST_LETTERS = 100
 const ownId = (text) => `own|${text}`
@@ -31,8 +33,8 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
   const headingRef = usePageStart(SHOPPING_TITLE)
   const { list, isKept } = useShoppingList()
   const [allergies] = useAllergies()
-  // The list before the last "Clear" or a dish that went, the list that came of it, and what to say about it. Undo
-  // shows only while the list is still that one: else it would take away what was added after it.
+  // What undo.js made of the last "Clear all" or of what went, and what to say about it. Undo shows only while the list
+  // is still as that left it: else it would take away what was added after it.
   const [undo, setUndo] = useState(null)
   const canUndo = undo !== null && undo.after === JSON.stringify(list)
 
@@ -62,33 +64,49 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
   }
 
   function bringBack() {
+    // On a phone the note goes away, and what is under it does not get a quick second tap.
+    noteMove()
     changeShoppingList(() => undo.before)
     focusHeading()
   }
 
-  // Keeps the list from before and from after the change, so "Undo" knows what to bring back, and if it still can.
-  function changeWithUndo(said, change) {
+  // Makes the change, and returns the list from before and from after it.
+  function changeList(change) {
     let before
     let after
     changeShoppingList((newest) => {
-      before = newest
       const changes = change(newest)
-      after = JSON.stringify({ ...newest, ...changes })
+      before = newest
+      after = { ...newest, ...changes }
       return changes
     })
-    setUndo({ before, after, said })
+    return { before, after }
+  }
+
+  function clearAll() {
+    const change = changeList(() => EMPTY_LIST)
+    setUndo({ ...undoAfter(null, { ...change, names: [] }), said: 'List cleared' })
+    noteMove()
+    focusHeading()
+  }
+
+  function remove(name, change) {
+    const next = undoAfter(undo, { ...changeList(change), names: [name] })
+    setUndo({ ...next, said: removedText(next.names) })
+    // The rows move, and on a phone "Undo" can come under the finger. A quick next tap only counts on another X.
+    noteMove('.shopping-body .icon-button')
     focusHeading()
   }
 
   function takeOff({ slug, name }) {
-    changeWithUndo(`Removed: ${name}`, (newest) => ({
+    remove(name, (newest) => ({
       dishes: newest.dishes.filter((dish) => dish.slug !== slug),
       ticked: withoutTicksOf(slug, newest.ticked),
     }))
   }
 
   function removeOwn(text) {
-    changeWithUndo(`Removed: ${text}`, ({ own, ticked }) => ({
+    remove(text, ({ own, ticked }) => ({
       own: own.filter((other) => other !== text),
       ticked: ticked.filter((id) => id !== ownId(text)),
     }))
@@ -134,7 +152,7 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
           <button
             type="button"
             className={isEmpty ? 'text-link invisible' : 'text-link'}
-            onClick={() => changeWithUndo('List cleared', () => EMPTY_LIST)}
+            onClick={clearAll}
           >
             Clear all
           </button>
