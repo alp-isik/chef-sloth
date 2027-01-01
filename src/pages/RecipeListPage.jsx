@@ -2,6 +2,7 @@
 
 import { useId } from 'react'
 import { changeSearch } from '../browser/address.js'
+import { noteMove } from '../browser/secondPress.js'
 import { usePageStart } from '../browser/usePageStart.js'
 import { addressOfChoices } from '../choices.js'
 import { emptyListText } from '../emptyList.js'
@@ -66,6 +67,8 @@ export function RecipeListPage({
   }
 
   function showAll() {
+    // The tiles come in the place of the button, and a double tap would open one.
+    noteMove()
     onChange({})
     headingRef.current.focus({ preventScroll: true })
   }

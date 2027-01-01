@@ -120,7 +120,7 @@
   }
 
   li a,
-  .is-empty a {
+  .is-empty a:not([aria-current='page']) {
     color: var(--color-muted);
   }
 
