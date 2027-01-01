@@ -1,0 +1,49 @@
+/* A picture on its tile, on every page. */
+
+.picture {
+  display: grid;
+  position: relative;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-tile);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.25s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+  }
+}
+
+/* With no picture yet, the name stands on the tile. */
+.name-only {
+  /* On a small phone a bit smaller, so a long word such as "Fiskegrateng" fits. */
+  --name-size: clamp(1.1875rem, 2.2vw, 1.75rem);
+  padding: 1rem;
+
+  > :not(.allergy-sign) {
+    color: var(--color-muted);
+    font-family: var(--font-title);
+    font-size: var(--name-size);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 43.75rem) {
+    --name-size: clamp(1rem, 5vw, 1.1875rem);
+    padding: 0.75rem;
+  }
+}

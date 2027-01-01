@@ -1,5 +1,5 @@
 /* The shopping list: its button in the bar, its button on a recipe, and its page. The lines have the look of the
-   ingredients in index.css. This file loads before index.css, so it stands outside its layers. */
+   ingredients in styles/recipe-page.css. This file loads before index.css, so it stands outside its layers. */
 
 /* The room of the number is there from the start, so the search next to it holds still. */
 .shopping-link {

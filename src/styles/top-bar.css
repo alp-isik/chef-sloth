@@ -1,0 +1,114 @@
+/* The bar on top: the icon with the name, the search and the buttons. The filters under them are in filters.css. */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: env(safe-area-inset-top);
+  background: var(--color-page);
+}
+
+.bar-line {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1rem 0.75rem;
+}
+
+.book-name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.75rem;
+  white-space: nowrap;
+
+  img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 22%;
+  }
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  max-width: 30rem;
+  height: 2.875rem;
+  margin-left: auto;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 9999px;
+
+  &:focus-within {
+    border-color: var(--color-ink);
+  }
+
+  /* The focus shows on the whole field, not on the text inside. */
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -1px;
+  }
+
+  svg {
+    width: 20px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    outline: none;
+    text-overflow: ellipsis;
+  }
+
+  input::placeholder {
+    color: var(--color-muted);
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .bar-line {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
+    padding-block: 0.5rem;
+  }
+
+  /* The name and the two buttons share one line, also on a phone of 320 px. */
+  .book-name {
+    gap: 0.5rem;
+    font-size: clamp(1.1rem, 9vw - 0.7rem, 1.75rem);
+  }
+
+  .bar-buttons {
+    margin-left: auto;
+  }
+
+  /* On the second line, with the shopping list next to it. */
+  .search {
+    flex: 1 1 60%;
+    order: 1;
+    max-width: none;
+  }
+
+  .shopping-link {
+    order: 2;
+  }
+
+  /* On a phone the recipe gets the whole screen while somebody cooks. */
+  .top-bar.on-recipe {
+    position: static;
+  }
+}
+
+/* A phone on its side has no room for a bar that stays. */
+@media (max-height: 30rem) {
+  .top-bar {
+    position: static;
+  }
+}

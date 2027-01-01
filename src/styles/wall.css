@@ -1,0 +1,118 @@
+/* The wall of recipes: its parts with their headings, its columns and its tiles. */
+
+.wall-part {
+  margin-top: 1.5rem;
+
+  + .wall-part {
+    margin-top: 3rem;
+  }
+
+  > h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-title);
+    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+  }
+}
+
+.wall {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.875rem 1.125rem;
+
+  .large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  @media (max-width: 62.5rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 43.75rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+  }
+}
+
+.recipe-tile {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 1rem;
+  outline-offset: 4px;
+
+  h2,
+  h3 {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin-top: 0.125rem;
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+
+  .name-only {
+    h2,
+    h3 {
+      margin: 0;
+      font-size: var(--name-size);
+    }
+
+    + p {
+      margin-top: 0.6875rem;
+    }
+  }
+
+  .large & {
+    /* As high as the two small tiles next to it, and never lower than a square. */
+    .picture {
+      flex: 1 0 auto;
+      border-radius: 1.25rem;
+    }
+
+    h2,
+    h3 {
+      font-family: var(--font-title);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover img {
+      scale: 1.035;
+    }
+
+    &:hover :is(h2, h3) {
+      color: var(--color-accent);
+    }
+  }
+
+  @media (max-width: 43.75rem) {
+    h2,
+    h3 {
+      margin-top: 0.5625rem;
+      font-size: 1.09375rem;
+    }
+
+    p {
+      font-size: 0.9375rem;
+    }
+
+    .large & {
+      .picture {
+        flex: none;
+        aspect-ratio: 1.08;
+      }
+
+      h2,
+      h3 {
+        font-size: 1.4375rem;
+      }
+    }
+  }
+}

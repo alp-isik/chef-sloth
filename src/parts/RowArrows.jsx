@@ -1,5 +1,5 @@
-// An arrow at each end of a row that goes on sideways, only for a mouse (index.css): a finger swipes, and with the
-// keyboard the row follows the focus. An arrow is only there while the row has more that way.
+// An arrow at each end of a row that goes on sideways, only for a mouse (styles/filters.css): a finger swipes, and
+// with the keyboard the row follows the focus. An arrow is only there while the row has more that way.
 
 import { useEffect, useState } from 'react'
 import { noteMove } from '../browser/secondPress.js'

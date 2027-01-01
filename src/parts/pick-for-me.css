@@ -1,4 +1,4 @@
-/* The button and the slot machine of PickForMe.jsx. index.css has the look of the dialog itself.
+/* The button and the slot machine of PickForMe.jsx. styles/controls.css has the look of the dialog itself.
    This file loads before index.css, so it stands outside its layers. */
 
 .pick-button {

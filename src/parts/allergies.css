@@ -1,6 +1,6 @@
 /* The allergies: their dialog, the line about the hidden recipes, the warnings on the page of a
-   recipe, the marks in its ingredients and the signs on the tiles. index.css has the look of the dialog itself.
-   This file loads before index.css, so it stands outside its layers. */
+   recipe, the marks in its ingredients and the signs on the tiles. styles/controls.css has the
+   look of the dialog itself. This file loads before index.css, so it stands outside its layers. */
 
 .allergy-dialog {
   fieldset {

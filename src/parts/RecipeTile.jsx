@@ -5,8 +5,8 @@ import { AllergySign } from './AllergySign.jsx'
 import { PageLink } from './PageLink.jsx'
 import { RecipePicture } from './RecipePicture.jsx'
 
-// As wide as the columns of the wall in index.css: two on a phone, three on a tablet, four on a computer, and from
-// 90rem on the wall does not grow.
+// As wide as the columns of the wall in styles/wall.css: two on a phone, three on a tablet, four on a computer, and
+// from 90rem on the wall does not grow.
 const SIZES =
   '(min-width: 90rem) 21rem, (max-width: 43.75rem) 46vw, (max-width: 62.5rem) 31vw, 24vw'
 const LARGE_SIZES =
