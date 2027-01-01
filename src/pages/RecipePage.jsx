@@ -1,6 +1,7 @@
 // One recipe: its name, versions and facts on top, and under them the ingredients and the steps to cook from.
 
 import { listFitting, signOf } from '../allergyWarnings.js'
+import { servingsToKeep } from '../amounts/servings.js'
 import { goBack, pathOf } from '../browser/address.js'
 import { sendLink } from '../browser/send.js'
 import { useAllergies } from '../browser/useAllergies.js'
@@ -44,18 +45,22 @@ export function RecipePage({ page, recipe, recipeBefore, isFromShopping, serveWi
   const [allergies] = useAllergies()
   const { versions } = page
   // Who shopped for eight cooks for eight, also when the servings of the page are forgotten after a day.
-  const shoppingDish = useShoppingList().list.dishes.find(({ slug }) => slug === recipe.slug)
-  const planned = shoppingDish?.servings ?? recipe.servings
+  const { dishes } = useShoppingList().list
+  const servingsOnList = (slug) => dishes.find((dish) => dish.slug === slug)?.servings
+  const planned = servingsOnList(recipe.slug) ?? recipe.servings
   // As in the list, only the versions that fit. The open one stays, also when a link leads to one that does not.
   const fitting = listFitting(versions, allergies)
   const offered = versions.filter((version) => version === recipe || fitting.includes(version))
   const hasPicture = versions.some(({ picture }) => picture !== '')
 
-  // Two iced lattes stay two when they become hot ones, also when the file of the other one is written for four.
   function keepServings(slug) {
-    const servings = readProgress(recipe.slug).servings ?? planned
-    const written = versions.find((version) => version.slug === slug).servings
-    saveProgress(slug, { servings: servings === written ? null : servings })
+    saveProgress(slug, {
+      servings: servingsToKeep({
+        shown: readProgress(recipe.slug).servings ?? planned,
+        listed: servingsOnList(slug),
+        written: versions.find((version) => version.slug === slug).servings,
+      }),
+    })
   }
 
   return (

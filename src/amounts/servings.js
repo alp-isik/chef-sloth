@@ -18,3 +18,10 @@ export function timeText({ work, time }) {
 export function listFacts({ makes, servings, time, size }) {
   return [makes || servingsText(servings), time, size].filter(Boolean).join(', ')
 }
+
+// The servings of another version of a drink, when somebody goes to it. Two iced lattes stay two when they become hot
+// ones. But a version on the shopping list opens with the servings that the list buys for. null: as the file says.
+export function servingsToKeep({ shown, listed, written }) {
+  const servings = listed ?? shown
+  return servings === written ? null : servings
+}

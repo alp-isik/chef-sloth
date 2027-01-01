@@ -69,7 +69,7 @@ Done work goes to the [devlog](devlog/README.md).
 - **An email link carries the recipe only when it is short.** Some mail apps do nothing with a long link, so the text is always copied too, and a longer recipe is pasted.
 - **The back button closes what is open:** the large picture, the allergies and "Just pick for me". The filters, the slider and the search make no step of their own.
 - **The ticks and the servings last a day after the last change.** Then the recipe starts fresh, also on a page that stayed open: else the next stew opens crossed out, for the 12 people of last month.
-- **The servings go along to another version of a drink.** Two iced lattes stay two when they become hot ones.
+- **The servings go along to another version of a drink.** Two iced lattes stay two when they become hot ones. A version on the shopping list opens with the servings of the list, so the page and the list never say two things.
 - **Frying oil does not change with the servings,** because the pan stays the same size.
 - **A syrup or sauce is a recipe of its own,** and each drink links to it. The build stops at a link to a recipe that is not there.
 - **The recipe of a syrup or sauce is the main thing, and a bought one is fine too.** Making it is a part of the book, but a pan and a sieve for one spoon of syrup is not for every day. So the ingredient keeps its link "Recipe", with a quiet "or buy it" behind the name.

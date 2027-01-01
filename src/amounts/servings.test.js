@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { listFacts, timeText } from './servings.js'
+import { listFacts, timeText, servingsToKeep } from './servings.js'
 
 test.each([
   [{ kind: 'dish', servings: 6, time: '~3 h', size: '' }, '6 servings, ~3 h'],
@@ -18,4 +18,11 @@ test.each([
   [{ work: '', time: '' }, ''],
 ])('the time of %o is "%s"', (recipe, expected) => {
   expect(timeText(recipe)).toBe(expected)
+})
+
+test('servings go along to another version, but not over those on the shopping list', () => {
+  expect(servingsToKeep({ shown: 2, listed: undefined, written: 4 })).toBe(2)
+  expect(servingsToKeep({ shown: 4, listed: undefined, written: 4 })).toBe(null)
+  expect(servingsToKeep({ shown: 3, listed: 4, written: 1 })).toBe(4)
+  expect(servingsToKeep({ shown: 3, listed: 1, written: 1 })).toBe(null)
 })
