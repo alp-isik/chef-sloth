@@ -124,7 +124,7 @@ export function listKinds(recipes, shown = recipes) {
 // The filter that belongs to an address. The dishes have no filter for all of them, so an old link to them opens
 // Food. A group that is not there opens its kind, and a kind that is not there opens every recipe.
 // A part stands under its own section, or with under=all under the word "All".
-export function chooseKind(kinds, kind, group, under = '') {
+export function chooseKind(kinds, kind, group, under) {
   const wholeKind = kind === 'dish' ? 'food' : kind
   const chosen =
     kinds.find((filter) => filter.kind === kind && filter.group === group) ??

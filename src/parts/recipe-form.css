@@ -24,7 +24,6 @@
 
     &::placeholder {
       color: var(--color-muted);
-      opacity: 1;
     }
 
     &:focus-visible {
@@ -40,7 +39,6 @@
 
   /* A long recipe makes the field longer, so all of it stays in sight. */
   textarea {
-    resize: vertical;
     min-height: 11rem;
 
     @supports (field-sizing: content) {

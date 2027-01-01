@@ -269,7 +269,6 @@
 
     input::placeholder {
       color: var(--color-muted);
-      opacity: 1;
     }
   }
 
@@ -310,8 +309,6 @@
     }
 
     .count {
-      display: inline-block;
-      margin-left: 0.5rem;
       text-shadow: none;
     }
 
@@ -361,10 +358,6 @@
 
     a {
       display: block;
-    }
-
-    .count {
-      margin-left: 0.5rem;
     }
 
     .new-section {
@@ -525,7 +518,7 @@
 
   .count {
     display: inline-block;
-    margin-left: 0.125rem;
+    margin-left: 0.5rem;
     text-align: right;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
@@ -556,7 +549,6 @@
     }
 
     .bar-buttons {
-      gap: 0.25rem;
       margin-left: auto;
     }
 
@@ -704,7 +696,6 @@
       h2,
       h3 {
         margin: 0;
-        color: var(--color-muted);
         font-size: var(--name-size);
       }
 
@@ -1082,7 +1073,6 @@
     max-width: 38rem;
     margin-top: 1.25rem;
     font-size: 1.3125rem;
-    line-height: 1.45;
 
     > li {
       counter-increment: step;

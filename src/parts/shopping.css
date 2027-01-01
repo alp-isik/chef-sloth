@@ -120,7 +120,6 @@
 
     &::placeholder {
       color: var(--color-muted);
-      opacity: 1;
     }
   }
 }

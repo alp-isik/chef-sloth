@@ -4,7 +4,7 @@
 import { markOf, signOf } from '../allergyWarnings.js'
 import { AllergyMark } from './AllergyMark.jsx'
 
-export function TextSigns({ text, allergens = [], dishes, allergies }) {
+export function TextSigns({ text, allergens, dishes, allergies }) {
   const named = dishes.filter(({ name }) => text.includes(name.toLowerCase()))
   const marks = [
     markOf({ allergens }, allergies),

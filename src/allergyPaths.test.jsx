@@ -27,7 +27,6 @@ vi.mock('./browser/address.js', () => ({
   openPage: () => {},
   goBack: () => {},
   replacePage: () => {},
-  openPicture: () => {},
   pathOf: (slug) => `/${slug}/`,
   listPath: () => '/',
 }))
