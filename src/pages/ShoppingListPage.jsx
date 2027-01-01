@@ -31,7 +31,7 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
   const headingRef = usePageStart(SHOPPING_TITLE)
   const { list, isKept } = useShoppingList()
   const [allergies] = useAllergies()
-  // The list before the last "Clear" or a dish that went, and the list that came of it. Undo
+  // The list before the last "Clear" or a dish that went, the list that came of it, and what to say about it. Undo
   // shows only while the list is still that one: else it would take away what was added after it.
   const [undo, setUndo] = useState(null)
   const canUndo = undo !== null && undo.after === JSON.stringify(list)
@@ -67,7 +67,7 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
   }
 
   // Keeps the list from before and from after the change, so "Undo" knows what to bring back, and if it still can.
-  function changeWithUndo(change) {
+  function changeWithUndo(said, change) {
     let before
     let after
     changeShoppingList((newest) => {
@@ -76,19 +76,19 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
       after = JSON.stringify({ ...newest, ...changes })
       return changes
     })
-    setUndo({ before, after })
+    setUndo({ before, after, said })
     focusHeading()
   }
 
-  function takeOff(slug) {
-    changeWithUndo((newest) => ({
+  function takeOff({ slug, name }) {
+    changeWithUndo(`Removed: ${name}`, (newest) => ({
       dishes: newest.dishes.filter((dish) => dish.slug !== slug),
       ticked: withoutTicksOf(slug, newest.ticked),
     }))
   }
 
   function removeOwn(text) {
-    changeWithUndo(({ own, ticked }) => ({
+    changeWithUndo(`Removed: ${text}`, ({ own, ticked }) => ({
       own: own.filter((other) => other !== text),
       ticked: ticked.filter((id) => id !== ownId(text)),
     }))
@@ -134,17 +134,17 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
           <button
             type="button"
             className={isEmpty ? 'text-link invisible' : 'text-link'}
-            onClick={() => changeWithUndo(() => EMPTY_LIST)}
+            onClick={() => changeWithUndo('List cleared', () => EMPTY_LIST)}
           >
             Clear all
           </button>
-          <button
-            type="button"
-            className={canUndo ? 'text-link' : 'text-link invisible'}
-            onClick={bringBack}
-          >
-            Undo
-          </button>
+          {/* On a phone it lies over the lower edge of the screen, because this line is often far above. */}
+          <div className={canUndo ? 'undo-note' : 'undo-note invisible'}>
+            <span>{undo?.said}</span>
+            <button type="button" className="text-link" onClick={bringBack}>
+              Undo
+            </button>
+          </div>
         </div>
       </div>
       {!isKept && (
@@ -190,7 +190,7 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
                 </div>
                 <RemoveButton
                   label={`Take ${recipe.name} off the list`}
-                  onClick={() => takeOff(recipe.slug)}
+                  onClick={() => takeOff(recipe)}
                 />
               </li>
             ))}

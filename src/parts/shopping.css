@@ -78,11 +78,65 @@
   flex-direction: row-reverse;
   gap: 1.5rem;
 
-  /* Under the name: one at each side, so neither has the empty room of the other in front of it. */
+  /* Under the name. */
   @media (max-width: 43.75rem) {
     flex: 1 0 100%;
     flex-direction: row;
-    justify-content: space-between;
+  }
+}
+
+/* "Undo" alone, next to "Clear all". On a phone it says what went, with the look of what the sloth says in
+   lazy-slider.css. */
+.undo-note {
+  span {
+    display: none;
+  }
+
+  @media (max-width: 43.75rem), (hover: none) {
+    display: flex;
+    position: fixed;
+    z-index: 1;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    left: max(1rem, env(safe-area-inset-left));
+    align-items: center;
+    gap: 1rem;
+    width: fit-content;
+    max-width: min(30rem, 100vw - 2rem);
+    margin-inline: auto;
+    padding: 0.125rem 1.125rem;
+    border: 2px solid var(--color-page);
+    border-radius: 0.875rem;
+    background: var(--color-ink);
+    color: var(--color-page);
+
+    span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .text-link {
+      flex-shrink: 0;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+}
+
+/* Room for it under the last line of the page. */
+.recipe-page:has(.undo-note) {
+  @media (max-width: 43.75rem), (hover: none) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* The keyboard leaves no room for it, and it would lie on the field. */
+.recipe-page:has(.own-line input:focus) .undo-note {
+  @media (hover: none) {
+    visibility: hidden;
   }
 }
 
