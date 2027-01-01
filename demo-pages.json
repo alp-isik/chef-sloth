@@ -2,7 +2,7 @@
   {
     "name": "Recipes",
     "path": "/",
-    "note": "All recipes, each part of the row under its own heading: Breakfast, Turkish, Italian and so on. In a part, the ones with a picture come first. A search shows one wall with no headings. The words and the buttons on top stay in sight: press Food, and the row holds only the parts of the food. The search goes over names, addresses, kinds, kitchens, tags and ingredients: try fasulye, sutlac, italian, pumpkin, or vegetarian."
+    "note": "All recipes, each part of the row under its own heading: Breakfast, Turkish, Italian and so on. A search shows one wall with no headings. The words and the buttons on top stay in sight: press Food, and the row holds only the parts of the food. The search goes over names, addresses, kinds, kitchens, tags and ingredients: try fasulye, sutlac, italian, pumpkin, or vegetarian."
   },
   {
     "name": "How lazy are you today?",
@@ -32,7 +32,7 @@
   {
     "name": "Desserts",
     "path": "/?kind=dessert",
-    "note": "Cakes, puddings and cookies, under two headings: From the oven and No oven. One with no picture yet shows its name on a plain tile. Pick an allergy such as eggs, then press \"Show them\": the sign stands above the name."
+    "note": "Cakes, puddings and cookies, under two headings: From the oven and No oven. Pick an allergy such as eggs, then press \"Show them\": each one with eggs has a red sign on its picture."
   },
   {
     "name": "Drinks",
@@ -47,7 +47,7 @@
   {
     "name": "Latte",
     "path": "/iced-latte/",
-    "note": "Pick hot or iced and a flavor: the picture, the amounts and the steps change, the address too, and nothing above the ingredients moves. A kind with no picture yet shows its name."
+    "note": "Pick hot or iced and a flavor: the picture, the amounts and the steps change, the address too, and nothing above the ingredients moves."
   },
   {
     "name": "Shaken espresso",
