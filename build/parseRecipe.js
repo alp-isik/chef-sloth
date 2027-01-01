@@ -6,27 +6,7 @@
 import { checkRecipe } from './checkRecipe.js'
 import { readNote } from './noteFoods.js'
 import { readFoods } from './readFoods.js'
-
-const FIELDS = [
-  'also',
-  'kind',
-  'tried',
-  'group',
-  'page',
-  'choice',
-  'flavor',
-  'about',
-  'servings',
-  'makes',
-  'bought',
-  'work',
-  'time',
-  'tags',
-  'serve with',
-  'glass',
-  'size',
-]
-const SECTIONS = ['Ingredients', 'Steps', 'Notes']
+import { readParts } from './recipeParts.js'
 
 // "Meat (10-15 min): Heat the oil." has the name "Meat", the time "10-15 min" and the text after it.
 // The name is short and ends at the first colon, before the first sentence ends.
@@ -76,97 +56,6 @@ function readStep(text) {
   }
   const [, name, time = '', rest] = match
   return { name, time, text: rest }
-}
-
-// Cuts the file in its name, its fields and its sections. Each part keeps its line number.
-function readParts(lines, addProblem) {
-  const fields = {}
-  const sections = {}
-  let name = ''
-  let section = null
-
-  function readField(text, line) {
-    const match = text.match(/^([^:]+):\s*(.*)$/)
-    if (!match) {
-      addProblem(
-        line,
-        `"${text}" does not fit here. A line above the ingredients looks like "time: 30 min".`,
-      )
-      return
-    }
-    const [, field, value] = match
-    if (!FIELDS.includes(field)) {
-      addProblem(line, `"${field}" is not a field. The fields are: ${FIELDS.join(', ')}.`)
-    } else if (fields[field]) {
-      addProblem(line, `"${field}" is in the file twice. Keep one.`)
-    } else {
-      fields[field] = { value, line }
-      if (value === '') {
-        addProblem(line, `"${field}" is empty. Fill it in, or remove the line.`)
-      }
-    }
-  }
-
-  function startSection(title, line) {
-    section = title
-    if (!SECTIONS.includes(title)) {
-      addProblem(
-        line,
-        `"${title}" is not a part of a recipe. The parts are: ${SECTIONS.join(', ')}.`,
-      )
-    } else if (sections[title]) {
-      addProblem(line, `"${title}" is in the file twice. Keep one.`)
-    }
-    sections[title] ??= []
-  }
-
-  function readStepLine(text, line) {
-    const match = text.match(/^(\d+)\. +(.+)$/)
-    if (!match) {
-      addProblem(line, `A step is one line that starts with its number, such as "1. ": "${text}"`)
-      return
-    }
-    const expected = sections.Steps.length + 1
-    if (Number(match[1]) !== expected) {
-      addProblem(line, `This is step ${expected}, but the number says ${match[1]}.`)
-    }
-    sections.Steps.push({ text: match[2], line })
-  }
-
-  function readListLine(text, line) {
-    const match = text.match(/^- +(.+)$/)
-    if (!match) {
-      addProblem(line, `A line under "${section}" starts with "- ": "${text}"`)
-      return
-    }
-    sections[section].push({ text: match[1], line })
-  }
-
-  lines.forEach((rawText, index) => {
-    const text = rawText.trim()
-    const line = index + 1
-    if (text === '') {
-      return
-    }
-    if (/[½¼¾⅓⅔⅛]/.test(text)) {
-      addProblem(line, 'Write a fraction with a slash, such as 1/2, so the amount can change.')
-    }
-    if (text.startsWith('## ')) {
-      startSection(text.slice(3).trim(), line)
-    } else if (name === '' && section === null) {
-      name = text.replace(/^# +/, '')
-      if (!text.startsWith('# ')) {
-        addProblem(line, 'The first line is the name, such as "# Pancakes".')
-      }
-    } else if (section === null) {
-      readField(text, line)
-    } else if (section === 'Steps') {
-      readStepLine(text, line)
-    } else {
-      readListLine(text, line)
-    }
-  })
-  return { name, fields, sections }
 }
 
 export function parseRecipe(fileText, slug) {
