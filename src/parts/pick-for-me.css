@@ -19,10 +19,11 @@
 
 /* The lower edge holds still, so the buttons never move under a finger when the warnings differ. */
 .pick-dialog {
-  --below: max(1rem, 50dvh - 22rem);
+  --above: max(1rem, env(safe-area-inset-top));
+  --below: max(1rem, env(safe-area-inset-bottom), 50dvh - 22rem);
   flex-direction: column;
   width: min(26rem, calc(100vw - 2rem));
-  max-height: calc(100dvh - 1rem - var(--below));
+  max-height: calc(100dvh - var(--above) - var(--below));
   margin-bottom: var(--below);
 
   &[open] {

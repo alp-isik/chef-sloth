@@ -115,12 +115,14 @@ input[type='checkbox'] {
   }
 }
 
-/* A dialog in the middle of the page */
+/* A dialog in the middle of the page. It stays clear of the notch and of the line at the bottom of a phone. */
 
 .allergy-dialog,
 .pick-dialog {
   width: min(34rem, calc(100vw - 2rem));
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(
+    100dvh - 2 * max(1rem, env(safe-area-inset-top), env(safe-area-inset-bottom))
+  );
   margin: auto;
   padding: 1.5rem;
   border: 1px solid var(--color-line);
