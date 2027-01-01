@@ -25,8 +25,8 @@
     grid-row: span 2;
   }
 
-  /* Up to 80rem the menu at the left takes the room of the fourth column. */
-  @media (width < 80rem) {
+  /* From 64rem the menu at the left takes the room of the fourth column, until the window is wider. */
+  @media (width <= 62.5rem), (64rem <= width < 80rem) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

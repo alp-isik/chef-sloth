@@ -94,9 +94,9 @@
   position: absolute;
   z-index: 1;
   top: calc(1rem + env(safe-area-inset-top));
+  right: 0.5rem;
   left: max(1.25rem, env(safe-area-inset-left));
   min-height: 2.75rem;
-  padding-inline: 1.25rem;
   border-radius: 9999px;
   background: var(--color-ink);
   color: var(--color-page);

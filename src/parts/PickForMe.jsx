@@ -188,8 +188,8 @@ export function PickForMe({ tiles, hiddenCount }) {
 function NothingFits({ hasTiles }) {
   return hasTiles ? (
     <p>
-      Everything here has something that you can not eat. Close this, then press another kind on top
-      or search for something else.
+      Everything here has something that you can not eat. Close this, then press another kind or
+      search for something else.
     </p>
   ) : (
     <p>There is no recipe here to pick from. Close this, then show all recipes.</p>
