@@ -16,8 +16,10 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
   const menuRef = useRef(null)
   const headRef = useRef(null)
   const words = filters.filter(({ isWord }) => isWord)
-  const wordOf = ({ section }) => words.find((word) => word.section === section)
-  const partsOf = (word) => filters.filter((filter) => !filter.isWord && wordOf(filter) === word)
+  const sections = words.map((word) => ({
+    word,
+    parts: filters.filter(({ isWord, section }) => !isWord && section === word.section),
+  }))
   // `chosen` can be a part that was pressed under "All" in the rows. Here it stands under its own word.
   const open = filters.find(({ label }) => label === chosen?.label)
 
@@ -40,7 +42,7 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
     if (filter === open) {
       return 'page'
     }
-    return open && filter === wordOf(open) ? 'true' : undefined
+    return filter.isWord && filter.section === open?.section ? 'true' : undefined
   }
 
   const linkTo = (filter) => (
@@ -65,14 +67,14 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
         <BookName />
       </div>
       <nav aria-label="Kinds">
-        {words.map((word) => (
+        {sections.map(({ word, parts }) => (
           <div key={word.label} className="side-section">
             <div className={word.count === 0 ? 'side-word is-empty' : 'side-word'}>
               {linkTo(word)}
             </div>
-            {partsOf(word).length > 0 && (
+            {parts.length > 0 && (
               <ul>
-                {partsOf(word).map((part) => (
+                {parts.map((part) => (
                   <li key={part.label}>{linkTo(part)}</li>
                 ))}
               </ul>

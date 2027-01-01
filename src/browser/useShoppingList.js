@@ -54,6 +54,7 @@ function subscribe(listener) {
 }
 
 // `change` gets the newest list, also when another tab just wrote it, and returns what is different in it.
+// Returns the list from before and from after the change, for an undo.
 export function changeShoppingList(change) {
   const newest = current.isKept ? read() : current.list
   const list = { ...newest, ...change(newest) }
@@ -64,6 +65,7 @@ export function changeShoppingList(change) {
     // Site data is blocked or full: the list lasts until the page closes, and the page of the list says so.
     show(list, false)
   }
+  return { before: newest, after: list }
 }
 
 const readCurrent = () => current

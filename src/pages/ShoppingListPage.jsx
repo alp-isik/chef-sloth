@@ -70,28 +70,15 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
     focusHeading()
   }
 
-  // Makes the change, and returns the list from before and from after it.
-  function changeList(change) {
-    let before
-    let after
-    changeShoppingList((newest) => {
-      const changes = change(newest)
-      before = newest
-      after = { ...newest, ...changes }
-      return changes
-    })
-    return { before, after }
-  }
-
   function clearAll() {
-    const change = changeList(() => EMPTY_LIST)
+    const change = changeShoppingList(() => EMPTY_LIST)
     setUndo({ ...undoAfter(null, { ...change, names: [] }), said: 'List cleared' })
     noteMove()
     focusHeading()
   }
 
   function remove(name, change) {
-    const next = undoAfter(undo, { ...changeList(change), names: [name] })
+    const next = undoAfter(undo, { ...changeShoppingList(change), names: [name] })
     setUndo({ ...next, said: removedText(next.names) })
     // The rows move, and on a phone "Undo" can come under the finger. A quick next tap only counts on another X.
     noteMove('.shopping-body .icon-button')

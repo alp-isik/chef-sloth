@@ -1,5 +1,5 @@
 // If the window has room for the menu at the left (parts/SideMenu.jsx). Under that width, the filters are two rows in the
-// bar on top. The same width stands in side-menu.css.
+// bar on top. The same width stands in the CSS: search for 64rem.
 
 import { useSyncExternalStore } from 'react'
 

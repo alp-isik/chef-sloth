@@ -65,3 +65,15 @@ test('what is in the storage and makes no sense counts as nothing', async () => 
   saved.set(KEY, 'no list')
   expect((await openTab()).read().list).toEqual({ dishes: [], own: [], ticked: [] })
 })
+
+test('a change says what the list was and what it is now, also when nothing is saved', async () => {
+  for (const canSave of [true, false]) {
+    vi.stubGlobal('localStorage', storage({ canSave }))
+    const tab = await openTab()
+    const { before, after } = tab.change(() => ({ own: ['milk'] }))
+    expect(before.own).toEqual([])
+    expect(after).toEqual(tab.read().list)
+    tab.change(() => before)
+    expect(tab.read().list).toEqual(before)
+  }
+})
