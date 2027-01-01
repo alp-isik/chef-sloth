@@ -2,6 +2,7 @@
 // Until something else changes, the same button brings everything back.
 
 import { useState } from 'react'
+import { noteMove } from '../browser/secondPress.js'
 
 export function StartAgainButton({ progress, onChange }) {
   const [before, setBefore] = useState(null)
@@ -14,6 +15,8 @@ export function StartAgainButton({ progress, onChange }) {
   const isNeeded = !isFresh || canUndo
 
   function handleClick() {
+    // The button gets its other word, and a double tap would take back what it just did.
+    noteMove()
     if (canUndo) {
       onChange(before)
       return

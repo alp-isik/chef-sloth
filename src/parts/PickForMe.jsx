@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useRef } from 'react'
 import { listFacts, timeText } from '../amounts/servings.js'
 import { closeDialog, openDialog, useIsDialogOpen } from '../browser/address.js'
 import { closeOnBackdrop } from '../browser/pressOutside.js'
+import { noteMove } from '../browser/secondPress.js'
 import { useAllergies } from '../browser/useAllergies.js'
 import { AllergyWarning } from './AllergyWarning.jsx'
 import { CloseIcon, SLOTH_PICTURE } from './icons.jsx'
@@ -32,10 +33,8 @@ export function PickForMe({ tiles, hiddenCount }) {
   const buttonRef = useRef(null)
   const dialogRef = useRef(null)
   const mainButtonRef = useRef(null)
-  const { spin, isDone, loaded, stripRef, startSpin, stopSpin, spinAgain, clearSpin } = usePickRoll(
-    tiles,
-    allergies,
-  )
+  const { spin, isDone, loaded, stripRef, startSpin, stopSpin, isLatePress, clearSpin } =
+    usePickRoll(tiles, allergies)
   const result = spin?.result
   const canSpinAgain = Boolean(result) && !spin.isOnly
 
@@ -69,12 +68,23 @@ export function PickForMe({ tiles, hiddenCount }) {
   }
 
   function pressMain() {
+    // Each press puts another button in its place.
+    noteMove()
     if (!isDone) {
       stopSpin()
     } else if (!canSpinAgain) {
       dialogRef.current.close()
     } else {
-      spinAgain()
+      startSpin()
+    }
+  }
+
+  // The roll ended by itself just before somebody pressed "Stop".
+  function stopLatePress(event) {
+    if (isLatePress(event)) {
+      event.preventDefault()
+      event.stopPropagation()
+      noteMove()
     }
   }
 
@@ -160,7 +170,7 @@ export function PickForMe({ tiles, hiddenCount }) {
           )}
         </div>
 
-        <div className="pick-end">
+        <div className="pick-end" onClickCapture={stopLatePress}>
           <button ref={mainButtonRef} type="button" onClick={pressMain}>
             {mainText()}
           </button>

@@ -12,7 +12,7 @@ import { addPick, listCandidates, listRoll, pickNext } from '../pickForMe.js'
 const ROLL_MS = 1800
 // A picture that takes longer comes later, and its tile shows the name.
 const PICTURES_MS = 1500
-// Who presses "Stop" just after the end does not want a new roll.
+// Who presses "Stop" just after the end wants none of the buttons that came in its place.
 const LATE_PRESS_MS = 400
 const LINES = [
   'Fine, this one.',
@@ -71,6 +71,7 @@ export function usePickRoll(tiles, allergies) {
   // The number of the newest spin. An older one that still waits for its pictures sees that it is too late.
   const newestId = useRef(0)
   const doneAt = useRef(0)
+  const isStopped = useRef(false)
 
   function load(recipe) {
     const picture = rollPicture(recipe)
@@ -94,6 +95,7 @@ export function usePickRoll(tiles, allergies) {
   async function startSpin() {
     const candidates = listCandidates(tiles, allergies)
     doneAt.current = 0
+    isStopped.current = false
     newestId.current += 1
     const id = newestId.current
     if (candidates.length === 0) {
@@ -122,15 +124,17 @@ export function usePickRoll(tiles, allergies) {
   // The result shows at once.
   function stopSpin() {
     if (!isDone) {
+      isStopped.current = true
       stripRef.current.getAnimations().forEach((animation) => animation.cancel())
       finish(spin.id)
     }
   }
 
-  function spinAgain() {
-    if (performance.now() - doneAt.current > LATE_PRESS_MS) {
-      startSpin()
-    }
+  // Was this press meant for "Stop"? After a press on "Stop" itself, secondPress.js knows that by the place, but not for
+  // the keyboard (0 in `detail`).
+  function isLatePress({ detail }) {
+    const isJustDone = doneAt.current > 0 && performance.now() - doneAt.current < LATE_PRESS_MS
+    return isJustDone && (!isStopped.current || detail === 0)
   }
 
   // For the next time that somebody opens it.
@@ -139,5 +143,5 @@ export function usePickRoll(tiles, allergies) {
     setSpin(null)
   }
 
-  return { spin, isDone, loaded, stripRef, startSpin, stopSpin, spinAgain, clearSpin }
+  return { spin, isDone, loaded, stripRef, startSpin, stopSpin, isLatePress, clearSpin }
 }

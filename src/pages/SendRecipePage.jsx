@@ -3,6 +3,7 @@
 
 import { useRef, useState } from 'react'
 import { goBack } from '../browser/address.js'
+import { noteMove } from '../browser/secondPress.js'
 import { copyText, sendText } from '../browser/send.js'
 import { usePageStart } from '../browser/usePageStart.js'
 import { useRecipeDraft } from '../browser/useRecipeDraft.js'
@@ -97,6 +98,8 @@ export function SendRecipePage() {
   }
 
   function handleClear() {
+    // The button gets its other word, and a double tap would take back what it just did.
+    noteMove()
     change(canUndo ? cleared : EMPTY_DRAFT)
     setHasTried(false)
     setCleared(canUndo ? null : draft)
