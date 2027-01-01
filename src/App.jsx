@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { changeSearch, hasMoved, listPath, openPage, useAddress } from './browser/address.js'
 import { useAllergies } from './browser/useAllergies.js'
+import { NO_CHOICES, readChoices } from './choices.js'
 import { groupByPage } from './drinkVersions.js'
 import { listFittingPages } from './findTiles.js'
 import { chooseKind, listKinds } from './kinds.js'
-import { chooseLaziness } from './laziness.js'
 import { NotFoundPage } from './pages/NotFoundPage.jsx'
 import { RecipeListPage } from './pages/RecipeListPage.jsx'
 import { RecipePage } from './pages/RecipePage.jsx'
@@ -17,7 +17,6 @@ import { recipes } from './recipes.js'
 import { correctQuery } from './search.js'
 import { SEND_SLUG } from './sentRecipe.js'
 import { SHOPPING_SLUG } from './shoppingList.js'
-import { chooseTried } from './tried.js'
 
 const pages = groupByPage(recipes)
 const findRecipe = (slug) => recipes.find((recipe) => recipe.slug === slug)
@@ -27,10 +26,10 @@ export function App() {
   const isList = slug === ''
   const isShopping = slug === SHOPPING_SLUG
   const isSending = slug === SEND_SLUG
-  const query = isList ? (search.get('q') ?? '') : ''
+  const choices = isList ? readChoices(search) : NO_CHOICES
+  const { query, lazy, tried } = choices
+  // The search with its typing mistakes made good.
   const searched = useMemo(() => correctQuery(recipes, query), [query])
-  const lazy = isList ? chooseLaziness(search.get('lazy') ?? '') : ''
-  const tried = isList ? chooseTried(search.get('tried') ?? '') : ''
   const [allergies] = useAllergies()
   // The choice of allergies for which the person wants to see the hidden recipes too. Each change makes a new
   // list, so it hides them again, also when the same ones are picked once more.
@@ -79,9 +78,7 @@ export function App() {
       <TopBar
         kinds={kinds}
         chosenKind={isList ? chosenKind : null}
-        query={query}
-        lazy={lazy}
-        tried={tried}
+        choices={choices}
         isList={isList}
         isShopping={isShopping}
         onChange={showList}
@@ -97,10 +94,8 @@ export function App() {
       {isList && (
         <RecipeListPage
           pages={pages}
-          query={query}
+          choices={choices}
           searched={searched}
-          lazy={lazy}
-          tried={tried}
           chosenKind={chosenKind}
           onChange={showList}
           allergies={allergies}

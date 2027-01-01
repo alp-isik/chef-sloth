@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { changeSearch } from '../browser/address.js'
 import { usePageStart } from '../browser/usePageStart.js'
+import { addressOfChoices } from '../choices.js'
 import { emptyListText } from '../emptyList.js'
 import { findTiles } from '../findTiles.js'
 import { addressOf, placeOf, sortForWall, splitInParts } from '../kinds.js'
@@ -17,31 +18,30 @@ import { recipesText } from '../words.js'
 
 const FIRST_RECIPE = 'slow-cooked-white-beans-with-beef'
 
-// `searched` is the `query` with its typing mistakes made good.
+// `choices` are { query, lazy, tried }, see choices.js. `searched` is the query with its typing mistakes made good.
 export function RecipeListPage({
   pages,
-  query,
+  choices,
   searched,
-  lazy,
-  tried,
   chosenKind,
   onChange,
   allergies,
   isShowingHidden,
   onShowHidden,
 }) {
+  const { query, lazy, tried } = choices
   const place = placeOf(chosenKind)
   const headingRef = usePageStart(place)
   const isSearch = query.trim() !== ''
-  const isLazy = lazy !== ''
 
-  const findWith = (choices) =>
+  // What the list shows with these values of the slider and "Tried or not".
+  const findWith = (others) =>
     findTiles(pages, {
       query: searched,
       filter: chosenKind,
       allergies,
       isShowingHidden,
-      ...choices,
+      ...others,
     })
   const { tiles: found, hiddenCount, hiddenIds } = findWith({ lazy, tried })
   const isNothingFound = found.length === 0 && hiddenCount === 0
@@ -59,14 +59,8 @@ export function RecipeListPage({
   const heading = isSearch ? foundText : listName
 
   // The page stays where it is, so the control does not move away under the finger.
-  function changeInPlace(choice) {
-    changeSearch({
-      q: query,
-      lazy,
-      tried,
-      ...addressOf(chosenKind),
-      ...choice,
-    })
+  function changeInPlace(change) {
+    changeSearch({ ...addressOfChoices({ ...choices, ...change }), ...addressOf(chosenKind) })
   }
 
   function showAll() {
@@ -91,14 +85,14 @@ export function RecipeListPage({
             Nothing for “{query.trim()}”, so this is “{searched}”.
           </p>
         )}
-        {(isSearch || isLazy || tried !== '') && found.length > 0 && (
+        {(isSearch || lazy !== '' || tried !== '') && found.length > 0 && (
           <p className="sr-only">{foundText}</p>
         )}
         {isNothingFound && (
           <p className="text-xl">
-            {emptyListText({ query: query.trim(), place, lazy, tried }, (choices) => {
-              const { tiles: others, hiddenCount: hiddenOthers } = findWith(choices)
-              return others.length + hiddenOthers > 0
+            {emptyListText({ query: query.trim(), place, lazy, tried }, (others) => {
+              const { tiles: otherTiles, hiddenCount: otherHidden } = findWith(others)
+              return otherTiles.length + otherHidden > 0
             })}
           </p>
         )}

@@ -4,11 +4,14 @@
 // A second press on a part takes it off, so all of the word that is on shows again.
 
 import { useEffect, useRef } from 'react'
+import { addressOfChoices } from '../choices.js'
 import { addressOf } from '../kinds.js'
 import { PageLink } from './PageLink.jsx'
 import { RowArrows } from './RowArrows.jsx'
 
-export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
+// `filters` are the words and the parts of kinds.js, and `chosen` is the one that is on, or null on a recipe. `choices`
+// are the other ones of the list, which stay when somebody presses a filter.
+export function FilterRow({ filters, chosen, choices, onChange }) {
   const rowRef = useRef(null)
   // The part that the row does not move for, because it was pressed there under "All".
   const placedPart = useRef('')
@@ -57,7 +60,7 @@ export function FilterRow({ filters, chosen, query, lazy, tried, onChange }) {
     const next = isPartThatIsOn
       ? words.find((word) => word.section === rowSection)
       : { ...filter, section: rowSection }
-    const search = { q: query, lazy, tried, ...addressOf(next) }
+    const search = { ...addressOfChoices(choices), ...addressOf(next) }
     const open = () => {
       placedPart.current = !isWord && rowSection === '' ? label : ''
       onChange(search)
