@@ -3,7 +3,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { CHOICES, FLAVORS } from '../src/kinds.js'
+import { findPageProblems } from './drinkPages.js'
 import { findCircle, withLinkedAllergens } from './linkedAllergens.js'
 import { withOptionalAllergens } from './optionalSteps.js'
 import { parseRecipe } from './parseRecipe.js'
@@ -22,57 +22,21 @@ function findGoesWith({ slug, serveWith }, recipes) {
     .map((other) => other.slug)
 }
 
-// The versions of a drink on one page must fit together: each button leads to exactly one recipe.
-function findPageProblems(recipes) {
+// A link must lead to another recipe that is there. `slugs` are those of all files.
+function findLinkProblems(links, ownSlug, slugs) {
   const problems = []
-  const pages = Object.groupBy(
-    recipes.filter(({ page }) => page !== ''),
-    ({ page }) => page,
-  )
-  for (const [page, versions] of Object.entries(pages)) {
-    const [first, ...others] = versions
-    const add = ({ slug }, message) => problems.push(`recipes/${slug}.md - ${message}`)
-    const nameOf = ({ choice, flavor }) => [choice, flavor].filter(Boolean).join(', ')
-
-    if (others.length === 0) {
-      add(first, `It is the only recipe with "page: ${page}". Check the name, or remove the line.`)
+  for (const { slug, line } of links) {
+    if (!slugs.includes(slug)) {
+      problems.push({
+        line,
+        message: `There is no recipe "${slug}". A link holds the name of its file, without ".md".`,
+      })
     }
-    const other = recipes.find((recipe) => recipe.page === '' && recipe.name === page)
-    if (other) {
-      add(
-        other,
-        `Its name is also the page of ${first.slug}.md. Add "page: ${page}", or rename it.`,
-      )
-    }
-    versions.forEach((version, index) => {
-      if (version.group !== first.group) {
-        add(version, `The page "${page}" is in the group "${first.group}" in ${first.slug}.md.`)
-      }
-      const same = versions.slice(0, index).find((each) => nameOf(each) === nameOf(version))
-      if (same) {
-        add(version, `${same.slug}.md is already "${nameOf(version)}" on the page "${page}".`)
-      }
-    })
-
-    const usesOf = (field) => versions.filter((version) => version[field] !== '').length
-    const uneven = ['choice', 'flavor'].filter(
-      (field) => usesOf(field) > 0 && usesOf(field) < versions.length,
-    )
-    for (const field of uneven) {
-      const without = versions.find((version) => version[field] === '')
-      add(without, `Other recipes on the page "${page}" have a "${field}". Add one here too.`)
-    }
-    if (uneven.length > 0) {
-      continue
-    }
-    const inUse = (field, values) =>
-      values.filter((value) => versions.some((version) => version[field] === value))
-    for (const choice of inUse('choice', CHOICES)) {
-      for (const flavor of inUse('flavor', FLAVORS)) {
-        if (!versions.some((each) => each.choice === choice && each.flavor === flavor)) {
-          add(first, `The page "${page}" has no recipe for "${choice}, ${flavor}". Add one.`)
-        }
-      }
+    if (slug === ownSlug) {
+      problems.push({
+        line,
+        message: `"${slug}" is this recipe itself. Name another one, or remove it.`,
+      })
     }
   }
   return problems
@@ -122,7 +86,6 @@ export function readRecipes(folder) {
     .readdirSync(folder, { withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-
   const slugs = files.map(slugOf)
 
   const recipes = files.map((file) => {
@@ -137,17 +100,8 @@ export function readRecipes(folder) {
     for (const { line, message } of problemsInFile) {
       problems.push(`recipes/${file}:${line} - ${message}`)
     }
-    for (const { slug, line } of links) {
-      if (!slugs.includes(slug)) {
-        problems.push(
-          `recipes/${file}:${line} - There is no recipe "${slug}". A link holds the name of its file, without ".md".`,
-        )
-      }
-      if (slug === ownSlug) {
-        problems.push(
-          `recipes/${file}:${line} - "${slug}" is this recipe itself. Name another one, or remove it.`,
-        )
-      }
+    for (const { line, message } of findLinkProblems(links, ownSlug, slugs)) {
+      problems.push(`recipes/${file}:${line} - ${message}`)
     }
     return { slug: ownSlug, ...recipe }
   })
