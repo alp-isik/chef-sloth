@@ -180,6 +180,7 @@
 
   /* His head sinks to the side. */
   img {
+    width: 100%;
     border-radius: 9999px;
     rotate: calc(var(--lazy) * -65deg);
     transition: rotate 0.15s ease-out;
