@@ -65,6 +65,7 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
     focusHeading()
   }
 
+  // Keeps the list from before and from after the change, so "Undo" knows what to bring back, and if it still can.
   function changeWithUndo(change) {
     let before
     let after
@@ -162,30 +163,14 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
             </p>
           )}
           <ul className="ingredients">
-            {rows.map(({ key, amount, name, slug, optional, bought, mark, parts, own }) => (
-              <li key={key}>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={isTicked(parts)}
-                    onChange={(event) => tick(parts, event.target.checked)}
-                  />
-                  <span className="min-w-0">
-                    {amount && <strong>{amount}</strong>} {name}
-                    {optional && <span className="quiet-word"> optional</span>}
-                    {slug && !bought && <span className="quiet-word"> homemade</span>}
-                    <AllergyMark mark={mark} />
-                  </span>
-                </label>
-                {slug && (
-                  <PageLink slug={slug} className="text-link">
-                    Recipe<span className="sr-only"> for {name}</span>
-                  </PageLink>
-                )}
-                {own !== undefined && (
-                  <RemoveButton label={`Remove ${own}`} onClick={() => removeOwn(own)} />
-                )}
-              </li>
+            {rows.map((row) => (
+              <FoodLine
+                key={row.key}
+                line={row}
+                isTicked={isTicked(row.parts)}
+                onTick={(isOn) => tick(row.parts, isOn)}
+                onRemove={() => removeOwn(row.own)}
+              />
             ))}
           </ul>
           <OwnLineForm />
@@ -220,6 +205,35 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
 
 function progressText(done, all) {
   return done === all ? 'All done.' : `${done} of ${all} done`
+}
+
+// One line to tick off. `own` is its text when the person wrote it, and only such a line can be removed: the others go
+// with their dish.
+function FoodLine({ line, isTicked, onTick, onRemove }) {
+  const { amount, name, slug, optional, bought, mark, own } = line
+  return (
+    <li>
+      <label>
+        <input
+          type="checkbox"
+          checked={isTicked}
+          onChange={(event) => onTick(event.target.checked)}
+        />
+        <span className="min-w-0">
+          {amount && <strong>{amount}</strong>} {name}
+          {optional && <span className="quiet-word"> optional</span>}
+          {slug && !bought && <span className="quiet-word"> homemade</span>}
+          <AllergyMark mark={mark} />
+        </span>
+      </label>
+      {slug && (
+        <PageLink slug={slug} className="text-link">
+          Recipe<span className="sr-only"> for {name}</span>
+        </PageLink>
+      )}
+      {own !== undefined && <RemoveButton label={`Remove ${own}`} onClick={onRemove} />}
+    </li>
+  )
 }
 
 function RemoveButton({ label, onClick }) {
