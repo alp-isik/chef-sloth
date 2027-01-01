@@ -1,3 +1,5 @@
+// One recipe: its name, versions and facts on top, and under them the ingredients and the steps to cook from.
+
 import { listFitting, signOf } from '../allergyWarnings.js'
 import { goBack, pathOf } from '../browser/address.js'
 import { sendLink } from '../browser/send.js'
@@ -32,9 +34,10 @@ const SCREEN_TEXT = {
   off: 'The screen can turn off while this page is open.',
 }
 
-// `recipe` is the chosen version of the `page`. `recipeBefore` is the recipe that this one was opened from,
-// when there is one, such as the drink of a syrup, and `isFromShopping` says that it was the shopping list. `serveWith` are the dishes that this one names,
-// `goesWith` the ones that name this one.
+// - `recipe` is the chosen version of the `page`.
+// - `recipeBefore` is the recipe that this one was opened from, when there is one, such as the drink of a syrup.
+// - `isFromShopping`: it was opened from the shopping list.
+// - `serveWith` are the dishes that this one names, `goesWith` the ones that name this one.
 export function RecipePage({ page, recipe, recipeBefore, isFromShopping, serveWith, goesWith }) {
   const headingRef = usePageStart(recipe.name)
   const screen = useScreenOn()

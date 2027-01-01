@@ -1,3 +1,5 @@
+// The list of recipes: the controls above it, what a search finds, and the wall of tiles.
+
 import { useId } from 'react'
 import { changeSearch } from '../browser/address.js'
 import { usePageStart } from '../browser/usePageStart.js'

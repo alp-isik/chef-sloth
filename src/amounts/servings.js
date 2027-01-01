@@ -1,3 +1,5 @@
+// The words for the servings and the time of a recipe.
+
 export const MOST_SERVINGS = 100
 
 export function servingsText(servings) {

@@ -1,5 +1,5 @@
 /* One recipe. On a wide screen the picture stands on the right, and the ingredients next to the steps.
-   The form that sends a recipe and the shopping list stand on the same page. */
+   The shopping list and the form that sends a recipe use .recipe-page too, for its width and its headings. */
 
 .recipe-page {
   max-width: 73.75rem;

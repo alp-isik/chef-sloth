@@ -1,3 +1,5 @@
+// The button for light or dark. It shows the sun or the moon of the mode that it turns on.
+
 import { useEffect, useState } from 'react'
 import { chooseTheme, currentTheme, followSystemTheme } from '../browser/theme.js'
 import { MoonIcon, SunIcon } from './icons.jsx'

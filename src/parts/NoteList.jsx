@@ -1,3 +1,5 @@
+// The notes under the steps, with their amounts and their allergy signs.
+
 import { TextSigns } from './TextSigns.jsx'
 import { TextWithAmounts } from './TextWithAmounts.jsx'
 

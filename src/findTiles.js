@@ -1,5 +1,6 @@
-// The tiles of the list: what the search finds, what is lazy enough, what was tried or not, and nothing that has what the
-// person can not eat in the dish itself. A drink page stays when one of its versions fits, and its tile then stands for the ones that fit.
+// The tiles of the list: what the search finds, what is lazy enough, what was tried or not, and nothing that has what
+// the person can not eat in the dish itself. A drink page stays when one of its versions fits, and its tile then
+// stands for the ones that fit.
 // What can be left out, or has a label to read, stays with a sign.
 
 import { listFitting, listInTheDish } from './allergyWarnings.js'

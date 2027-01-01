@@ -1,26 +1,27 @@
 # Where things are
 
 - `recipes/`: the recipes and their pictures.
-- `build/`: reads and checks the recipe files, and writes a page for each one, for the shopping list and for the form that sends a recipe. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, `parseRecipe.js` reads one and `checkRecipe.js` finds the mistakes in it, with `optionalSteps.js` and `stepAmounts.js` for its steps. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
+- `build/`: reads and checks the recipe files, and writes a page for each one, for the shopping list and for the form that sends a recipe. `recipePlugin.js` is where it starts: it gives the recipes to the app. `readRecipes.js` reads all files, and `parseRecipe.js` reads one: it gets the lines from `recipeParts.js`, and `checkRecipe.js` finds the mistakes in them, with `optionalSteps.js` and `stepAmounts.js` for the steps. `drinkPages.js` checks the drinks that share a page. `pageHead.js` writes what a chat shows for a link, and `appNamePlugin.js` puts in the name of the app.
 - `build/foodAllergens.js`: which food has which allergen. `build/readFoods.js` finds these foods in an ingredient, `build/stepFoods.js` the ones that only a step names, and `build/noteFoods.js` the ones in a note. `build/linkedAllergens.js` takes over what a linked recipe has.
 - `build/vegetarian.js`: says if a recipe is vegetarian, with the lists in `build/vegetarianFoods.js`.
 - `src/allergens.js`: what a person can pick. `src/allergyWarnings.js` is the one place that says what a person sees of a recipe: if it fits, its warnings and its sign.
 - `src/allergyPaths.test.jsx`: opens the list, the search, the slider and every page with each allergy, and stops at a recipe that has it without its sign.
+- `src/choices.js`: what a person chose above the list: the search, the lazy slider and "Tried or not". It reads them from the address.
 - `src/findTiles.js`: what the list shows for a search, a kind, the lazy slider, "Tried or not" and the allergies. `src/emptyList.js` is what it says when nothing is left.
 - `src/App.jsx`: picks the page for the address. The pages are in `src/pages/`, and what they are made of in `src/parts/`.
 - `src/browser/`: what the app asks of the browser, such as the address, the theme and what the phone remembers.
-- `src/index.css`: the colors and the look of all pages. A large part has a file of its own in `src/parts/`.
+- `src/index.css`: the fonts, the colors and the list of the shared styles. They stand in `src/styles/`, one file for each kind of thing, in the order that counts. A large part has its own styles next to it in `src/parts/`.
 - `src/amounts/`: the math of the servings, and the sum of one food in more dishes.
 - `src/kinds.js`: the kinds, the kitchens of the dishes, the groups and the versions of the drinks, their order on the page, the filters of the list, and the split of the list in its parts. `src/parts/FilterRow.jsx` shows the filters, and `src/parts/RowArrows.jsx` the arrows of their row for a mouse. `src/rowSteps.js` is the math of one press.
 - `src/wall.js`: which tiles of the list are large.
-- `src/pickForMe.js`: what "Just pick for me" can pick. `src/parts/PickForMe.jsx` is its button and the roll.
+- `src/pickForMe.js`: what "Just pick for me" can pick. `src/parts/PickForMe.jsx` is its button and its dialog, and `src/parts/usePickRoll.js` the roll.
 - `src/shoppingList.js`: what to buy for the picked dishes: which foods are the same, and what goes on one line. The page is `src/pages/ShoppingListPage.jsx`, and `src/browser/useShoppingList.js` keeps the list. A food that got two names in the recipes goes in `SAME_FOOD`.
 - `src/laziness.js`: the stops of the slider, and which recipes fit each one.
 - `src/tried.js`: the choices of "Tried or not", what each one keeps, and the words for a recipe that nobody made yet.
 - `src/drinkVersions.js`: puts the versions of a drink on one page.
 - `src/recipes.js`: the one place where the pages get their recipes from.
 - `src/search.js`: the search, and the typing mistakes it forgives.
-- `src/zoom.js`: the math of the large picture.
+- `src/parts/ZoomPicture.jsx`: the picture of a recipe, which opens `ZoomStage.jsx`, the large one. `useFingers.js` follows the fingers on it, and `src/zoom.js` is the math.
 - `src/words.js`: small helpers for the sentences.
 - `src/sentRecipe.js`: the text, the subject and the mail link of a recipe that somebody sends. The page is `src/pages/SendRecipePage.jsx`, and `src/browser/useRecipeDraft.js` keeps what is typed.
 - `src/names.js`: the name of the app, and the public email address of who makes it.

@@ -1,3 +1,5 @@
+// The page for an address that no recipe has.
+
 import { usePageStart } from '../browser/usePageStart.js'
 import { PageLink } from '../parts/PageLink.jsx'
 

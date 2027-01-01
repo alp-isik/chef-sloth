@@ -1,5 +1,5 @@
-// The search over names, kinds, kitchens, tags and ingredients, and the word "vegetarian". It also reads the address, which can say more than
-// the short name: "slow-cooked-white-beans-with-beef".
+// The search over names, kinds, kitchens, tags and ingredients, and the word "vegetarian". It also reads the address,
+// which can say more than the short name: "slow-cooked-white-beans-with-beef".
 
 import { scaleIngredient } from './amounts/amounts.js'
 import { kindLabel } from './kinds.js'
