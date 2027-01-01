@@ -31,7 +31,8 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
   const headingRef = usePageStart(SHOPPING_TITLE)
   const { list, isKept } = useShoppingList()
   const [allergies] = useAllergies()
-  // The list before the last "Clear" or a dish that went, and the list that came of it. Any other change ends the undo.
+  // The list before the last "Clear" or a dish that went, and the list that came of it. Undo
+  // shows only while the list is still that one: else it would take away what was added after it.
   const [undo, setUndo] = useState(null)
   const canUndo = undo !== null && undo.after === JSON.stringify(list)
 

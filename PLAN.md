@@ -59,7 +59,7 @@ Done work goes to the [devlog](devlog/README.md).
 - **The button for the list stands under the servings of a recipe,** because the list buys for as many as the page shows. More servings there change the list too, and the recipe opens with the servings of the list. A tile has no button: there is no room next to its name on a phone, and a press on it must open the recipe.
 - **A tick is for the amount that was bought.** Another dish with the same food, or more servings, brings the line back. A dish that goes leaves the ticks of the others.
 - **A ticked line stays in its place,** so nothing moves under the thumb.
-- **The list stays until "Clear all",** not only a day as the ticks of a recipe: people shop for a week. Clearing it and taking a dish off can be undone until the next change.
+- **The list stays until "Clear all",** not only a day as the ticks of a recipe: people shop for a week. Clearing it and taking a dish off can be undone while the list is still as that left it.
 - **The list that somebody sends says nothing about allergies.** They stay on the phone, as everywhere else. The signs stand on the page.
 - **"Send" stands at the top of a recipe, across from the way back,** so it takes no room from the ingredients. A phone opens its share sheet. A PC copies the link, also when it has a share sheet: that is quicker there.
 - **Who has a good recipe sends it as a text, with no account and no server.** The app only makes the text, and the person sends it: the share sheet of a phone, a copy on a computer, or an email to the address that stands on alp.isik.no already. Not an issue on GitHub, because that needs an account.
