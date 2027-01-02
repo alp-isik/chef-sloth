@@ -33,3 +33,12 @@ test('a link to the page that is open adds no step, so one press on "Back" leave
     { path: '/shopping-list/', state: { from: '' } },
   ])
 })
+
+// Else the page keeps its canonical address, and a phone shares the iced drink from the page of the hot one.
+test('another version of a drink is a page change too, with no step for the back button', () => {
+  steps = [{ path: '/iced-latte/', state: null }]
+  expect(address.hasMoved()).toBe(false)
+  address.replacePage('/latte/')
+  expect(address.hasMoved()).toBe(true)
+  expect(steps).toEqual([{ path: '/latte/', state: null }])
+})

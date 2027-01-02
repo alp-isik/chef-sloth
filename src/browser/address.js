@@ -79,6 +79,7 @@ export function openPage(path) {
 
 // Another version of the same drink: the page stays where it is, with no new step for the back button.
 export function replacePage(path) {
+  hasMovedOnce = true
   window.history.replaceState(window.history.state, '', path)
   announce()
 }
