@@ -11,7 +11,7 @@
     color: var(--color-muted);
   }
 
-  .choices {
+  .tick-boxes {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
     column-gap: 0.75rem;

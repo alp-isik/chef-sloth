@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { readRecipes } from '../build/readRecipes.js'
 import { groupByPage } from './drinkVersions.js'
 import { findTiles, listFittingPages } from './findTiles.js'
-import { listKinds } from './kinds.js'
+import { listFilters } from './filters.js'
 import { listCandidates } from './pickForMe.js'
 
 const recipes = readRecipes('recipes').map((recipe) => ({ ...recipe, picture: '' }))
@@ -69,18 +69,18 @@ test('the number on each filter is the number of tiles that it shows, also 0', (
   ])
   for (const choice of choices) {
     for (const allergies of [[], ['milk'], ['eggs', 'wheat']]) {
-      const kinds = listKinds(pages, listFittingPages(pages, { allergies, ...choice }))
+      const filters = listFilters(pages, listFittingPages(pages, { allergies, ...choice }))
       // Four words and fifteen buttons.
-      expect(kinds).toHaveLength(19)
-      for (const filter of kinds) {
+      expect(filters).toHaveLength(19)
+      for (const filter of filters) {
         const { tiles } = findFor(allergies, { filter, ...choice })
         expect(filter.count, filter.label).toBe(tiles.length)
       }
     }
   }
   const milk = { allergies: ['milk'], query: '', lazy: '', tried: '' }
-  const kinds = listKinds(pages, listFittingPages(pages, milk))
-  const breakfast = kinds.find(({ label }) => label === 'Breakfast')
+  const filters = listFilters(pages, listFittingPages(pages, milk))
+  const breakfast = filters.find(({ label }) => label === 'Breakfast')
   expect(breakfast).toMatchObject({ count: 0 })
 })
 

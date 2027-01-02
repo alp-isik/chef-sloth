@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { groupByPage, listChoices, tileOf } from './drinkVersions.js'
+import { groupByPage, listVersionButtons, tileOf } from './drinkVersions.js'
 
 function drink(slug, name, page, choice, flavor, picture = '') {
   const kind = { kind: 'drink', group: 'Coffee', servings: 1, makes: '', time: '', size: '350 ml' }
@@ -28,7 +28,7 @@ test('one page for each recipe, and one for all versions of a drink, in the orde
 })
 
 test('each button changes one thing and keeps the other', () => {
-  expect(listChoices(LATTE_PAGE.versions, ICED_VANILLA)).toEqual([
+  expect(listVersionButtons(LATTE_PAGE.versions, ICED_VANILLA)).toEqual([
     {
       label: 'Kind',
       options: [

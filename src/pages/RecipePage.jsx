@@ -9,7 +9,7 @@ import { readProgress, saveProgress, useCookingProgress } from '../browser/useCo
 import { usePageStart } from '../browser/usePageStart.js'
 import { useScreenOn } from '../browser/useScreenOn.js'
 import { changeShoppingList, useShoppingList } from '../browser/useShoppingList.js'
-import { listChoices } from '../drinkVersions.js'
+import { listVersionButtons } from '../drinkVersions.js'
 import { AllergyMark } from '../parts/AllergyMark.jsx'
 import { AllergyWarning } from '../parts/AllergyWarning.jsx'
 import { BackIcon } from '../parts/icons.jsx'
@@ -94,7 +94,7 @@ export function RecipePage({ page, recipe, recipeBefore, isFromShopping, serveWi
             {page.name}
           </h1>
           {versions.length > 1 && (
-            <VersionPicker choices={listChoices(offered, recipe)} onLeave={keepServings} />
+            <VersionPicker rows={listVersionButtons(offered, recipe)} onLeave={keepServings} />
           )}
           <RecipeSummary versions={versions} chosen={recipe} />
           <ServeWith title="Serve with" recipes={serveWith} />

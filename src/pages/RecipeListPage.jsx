@@ -6,8 +6,9 @@ import { noteMove } from '../browser/secondPress.js'
 import { usePageStart } from '../browser/usePageStart.js'
 import { addressOfChoices } from '../choices.js'
 import { emptyListText } from '../emptyList.js'
+import { addressOfFilter, placeOf, splitInParts } from '../filters.js'
 import { findTiles } from '../findTiles.js'
-import { addressOf, placeOf, sortForWall, splitInParts } from '../kinds.js'
+import { sortForWall } from '../kinds.js'
 import { HiddenLine } from '../parts/HiddenLine.jsx'
 import { LazySlider } from '../parts/LazySlider.jsx'
 import { PageFoot } from '../parts/PageFoot.jsx'
@@ -26,14 +27,14 @@ export function RecipeListPage({
   pages,
   choices,
   searched,
-  chosenKind,
+  chosenFilter,
   onChange,
   allergies,
   isShowingHidden,
   onShowHidden,
 }) {
   const { query, lazy, tried } = choices
-  const place = placeOf(chosenKind)
+  const place = placeOf(chosenFilter)
   const headingRef = usePageStart(place)
   const isSearch = query.trim() !== ''
 
@@ -41,7 +42,7 @@ export function RecipeListPage({
   const findWith = (others) =>
     findTiles(pages, {
       query: searched,
-      filter: chosenKind,
+      filter: chosenFilter,
       allergies,
       isShowingHidden,
       ...others,
@@ -54,16 +55,19 @@ export function RecipeListPage({
     ...sorted.filter(({ slug }) => slug !== FIRST_RECIPE),
   ]
   // What a search finds is one wall.
-  const parts = isSearch ? [{ label: '', tiles: ordered }] : splitInParts(ordered, chosenKind)
+  const parts = isSearch ? [{ label: '', tiles: ordered }] : splitInParts(ordered, chosenFilter)
   const tiles = parts.flatMap((part) => part.tiles)
 
-  const listName = chosenKind.kind === '' ? 'All recipes' : chosenKind.label
+  const listName = chosenFilter.kind === '' ? 'All recipes' : chosenFilter.label
   const foundText = isNothingFound ? 'Nothing found' : `${recipesText(found.length)} found`
   const heading = isSearch ? foundText : listName
 
   // The page stays where it is, so the control does not move away under the finger.
   function changeInPlace(change) {
-    changeSearch({ ...addressOfChoices({ ...choices, ...change }), ...addressOf(chosenKind) })
+    changeSearch({
+      ...addressOfChoices({ ...choices, ...change }),
+      ...addressOfFilter(chosenFilter),
+    })
   }
 
   function showAll() {

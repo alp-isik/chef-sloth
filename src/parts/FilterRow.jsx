@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react'
 import { FilterLink } from './FilterLink.jsx'
 import { RowArrows } from './RowArrows.jsx'
 
-// `filters` are the words and the parts of kinds.js, and `chosen` is the one that is on, or null on a recipe. `choices`
+// `filters` are the words and the parts of filters.js, and `chosen` is the one that is on, or null on a recipe. `choices`
 // are the other ones of the list, which stay when somebody presses a filter.
 export function FilterRow({ filters, chosen, choices, onChange }) {
   const rowRef = useRef(null)
@@ -45,7 +45,7 @@ export function FilterRow({ filters, chosen, choices, onChange }) {
   }
 
   // The filter that is on is the "page". With a part on, the word that it stands under is marked too.
-  const markOf = ({ label, section, isWord }) => {
+  const ariaCurrentOf = ({ label, section, isWord }) => {
     if (label === chosen?.label) {
       return 'page'
     }
@@ -66,7 +66,7 @@ export function FilterRow({ filters, chosen, choices, onChange }) {
       <FilterLink
         filter={filter}
         next={next}
-        mark={markOf(filter)}
+        ariaCurrent={ariaCurrentOf(filter)}
         choices={choices}
         onChange={open}
       >
@@ -84,8 +84,8 @@ export function FilterRow({ filters, chosen, choices, onChange }) {
           <li key={word.label}>{linkTo(word)}</li>
         ))}
       </ul>
-      <div className="kinds-line">
-        <ul ref={rowRef} className="kinds sideways" onFocus={showWhole}>
+      <div className="parts-line">
+        <ul ref={rowRef} className="parts sideways" onFocus={showWhole}>
           {parts.map((filter, index) => (
             <li key={filter.label} className={isNewSection(index) ? 'new-section' : undefined}>
               {linkTo(filter)}
