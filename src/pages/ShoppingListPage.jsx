@@ -8,24 +8,24 @@ import { sendText } from '../browser/send.js'
 import { useAllergies } from '../browser/useAllergies.js'
 import { usePageStart } from '../browser/usePageStart.js'
 import { changeShoppingList, EMPTY_LIST, useShoppingList } from '../browser/useShoppingList.js'
-import { AllergyMark } from '../parts/AllergyMark.jsx'
 import { AllergySign } from '../parts/AllergySign.jsx'
-import { BackIcon, CloseIcon } from '../parts/icons.jsx'
+import { FoodLine } from '../parts/FoodLine.jsx'
+import { BackIcon } from '../parts/icons.jsx'
+import { OwnLineForm } from '../parts/OwnLineForm.jsx'
 import { PageLink } from '../parts/PageLink.jsx'
+import { RemoveButton } from '../parts/RemoveButton.jsx'
 import { SendButton } from '../parts/SendButton.jsx'
 import '../parts/shopping.css'
 import { SEND_SLUG } from '../sentRecipe.js'
 import {
   amountOfDish,
   listToBuy,
+  ownId,
   SHOPPING_TITLE,
   withoutTicksOf,
   writeListText,
 } from '../shoppingList.js'
 import { removedText, undoAfter } from '../undo.js'
-
-const MOST_LETTERS = 100
-const ownId = (text) => `own|${text}`
 
 // `recipeBefore` is the recipe that the list was opened from, when there is one. `isFromSending`: it was opened from the
 // form that sends a recipe.
@@ -211,84 +211,4 @@ export function ShoppingListPage({ recipes, recipeBefore, isFromSending }) {
 
 function progressText(done, all) {
   return done === all ? 'All done.' : `${done} of ${all} done`
-}
-
-// One line to tick off. `own` is its text when the person wrote it, and only such a line can be removed: the others go
-// with their dish.
-function FoodLine({ line, isTicked, onTick, onRemove }) {
-  const { amount, name, slug, optional, bought, mark, own } = line
-  return (
-    <li>
-      <label>
-        <input
-          type="checkbox"
-          checked={isTicked}
-          onChange={(event) => onTick(event.target.checked)}
-        />
-        <span className="min-w-0">
-          {amount && <strong>{amount}</strong>} {name}
-          {optional && <span className="quiet-word"> optional</span>}
-          {slug && !bought && <span className="quiet-word"> homemade</span>}
-          <AllergyMark mark={mark} />
-        </span>
-      </label>
-      {slug && (
-        <PageLink slug={slug} className="text-link">
-          Recipe<span className="sr-only"> for {name}</span>
-        </PageLink>
-      )}
-      {own !== undefined && <RemoveButton label={`Remove ${own}`} onClick={onRemove} />}
-    </li>
-  )
-}
-
-function RemoveButton({ label, onClick }) {
-  return (
-    <button
-      type="button"
-      className="icon-button"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-    >
-      <CloseIcon />
-    </button>
-  )
-}
-
-// A line that belongs to no recipe, such as milk for the coffee.
-function OwnLineForm() {
-  const [text, setText] = useState('')
-
-  function handleSubmit(event) {
-    event.preventDefault()
-    const line = text.trim()
-    if (line === '') {
-      return
-    }
-    // Written again: it is needed again, so the old line loses its tick.
-    changeShoppingList(({ own, ticked }) => ({
-      own: own.includes(line) ? own : [...own, line],
-      ticked: ticked.filter((id) => id !== ownId(line)),
-    }))
-    setText('')
-  }
-
-  return (
-    <form className="own-line" onSubmit={handleSubmit}>
-      <input
-        type="text"
-        aria-label="Something else to buy"
-        placeholder="Something else, such as milk"
-        autoComplete="off"
-        enterKeyHint="done"
-        maxLength={MOST_LETTERS}
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-      />
-      <button type="submit" className="text-link">
-        Add
-      </button>
-    </form>
-  )
 }

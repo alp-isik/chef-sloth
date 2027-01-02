@@ -112,6 +112,37 @@ test('the text for a chat has the dishes, and what is still to buy', () => {
   )
 })
 
+// The amounts are for the servings in each file.
+test.each([
+  ['parmesan', 'chicken-risotto', 'creamy-tomato-chickpeas', '110 g parmesan, grated'],
+  ['cheddar', 'beef-enchiladas', 'loaded-fries', '300 g cheddar, grated'],
+  ['cocoa powder', 'chocolate-mug-cake', 'tiramisu', '4 tbsp cocoa powder, unsweetened'],
+  [
+    'dried tomatoes',
+    'creamy-tomato-chicken',
+    'creamy-tomato-chickpeas',
+    '160 g dried tomatoes in oil',
+  ],
+  ['breadcrumbs', 'izmir-kofte', 'fiskegrateng', '50 g + 4 tbsp breadcrumbs (strøkavring)'],
+  [
+    'chicken thighs',
+    'oven-chicken-doner',
+    'chicken-shawarma',
+    '1.6 kg chicken thighs, no bone and no skin (lårfilet)',
+  ],
+])('%s with two names, in %s and %s, is one line', (food, first, second, line) => {
+  expect(lineWith([pick(first), pick(second)], food)).toEqual([line])
+})
+
+// The ticks of a phone are kept with the words of the recipe, so a food that gets another name here keeps them.
+test('a tick is for the words of the recipe, not for the name on the list', () => {
+  const dishes = [pick('chicken-risotto', 4), pick('creamy-tomato-chickpeas', 4)]
+  expect(listToBuy(dishes).find(({ name }) => name.includes('parmesan')).parts).toEqual([
+    'chicken-risotto|4|60 g parmesan, grated',
+    'creamy-tomato-chickpeas|4|50 g grated parmesan',
+  ])
+})
+
 test('each name of SAME_FOOD is in a recipe', () => {
   const foods = recipes
     .flatMap(({ ingredients }) => ingredients)

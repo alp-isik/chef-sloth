@@ -21,16 +21,30 @@ const COOKS_WORDS =
 // The same food under two names in the recipes: the first one becomes the second one.
 export const SAME_FOOD = {
   'baking soda': 'baking soda (natron)',
+  bananas: 'banana(s)',
   'black tea bags': 'black tea bag(s)',
+  breadcrumbs: 'breadcrumbs (strøkavring)',
+  'chicken thigh fillet': 'chicken thighs, no bone and no skin (lårfilet)',
+  'chicken thighs, no skin or bone (lårfilet)': 'chicken thighs, no bone and no skin (lårfilet)',
+  'chili flakes (pul biber)': 'pul biber (Turkish chili flakes)',
   'cinnamon stick': 'cinnamon stick(s)',
   'cinnamon sticks': 'cinnamon stick(s)',
+  'cocoa powder': 'cocoa powder, unsweetened',
   'cold whipping cream': 'whipping cream (kremfløte)',
   'cold whole milk': 'whole milk',
+  cumin: 'ground cumin',
+  'dried tomatoes in oil, from a jar': 'dried tomatoes in oil',
   egg: 'egg(s)',
   eggs: 'egg(s)',
   'fresh chives': 'fresh chives (gressløk)',
   'garlic cloves': 'garlic clove(s)',
+  'grated cheddar': 'cheddar, grated',
+  'grated parmesan': 'parmesan, grated',
   'hot chicken stock': 'chicken stock',
+  'minced beef, not the lean one': 'minced beef, not a lean one',
+  oregano: 'dried oregano',
+  'red pepper paste, mild (tatlı biber salçası)':
+    'Turkish red pepper paste, mild (tatlı biber salçası)',
   'soft butter': 'butter',
   'sour cream': 'sour cream (rømme)',
   sumac: 'sumac (sumak)',
@@ -48,6 +62,9 @@ const PART_SEPARATOR = '|'
 
 // Another number of servings is another amount to buy, so it is another part, and its line loses the tick.
 const partId = ({ recipe, servings }, text) => [recipe.slug, servings, text].join(PART_SEPARATOR)
+
+// The id of a line that a person wrote.
+export const ownId = (text) => `own|${text}`
 
 export function withoutTicksOf(slug, ticked) {
   return ticked.filter((id) => !id.startsWith(slug + PART_SEPARATOR))

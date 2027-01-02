@@ -26,6 +26,7 @@ let folder
 beforeEach(() => {
   folder = fs.mkdtempSync(path.join(os.tmpdir(), 'recipes-'))
   fs.mkdirSync(path.join(folder, 'pictures'))
+  fs.mkdirSync(path.join(folder, 'pictures-small'))
 })
 
 afterEach(() => {
@@ -144,6 +145,7 @@ describe('a food that only a step names', () => {
 test('a recipe can have a picture with its name', () => {
   writeRecipe('vanilla-syrup.md', SYRUP)
   fs.writeFileSync(path.join(folder, 'pictures', 'vanilla-syrup.webp'), '')
+  fs.writeFileSync(path.join(folder, 'pictures-small', 'vanilla-syrup.webp'), '')
   expect(readRecipes(folder)).toHaveLength(1)
 })
 
@@ -267,6 +269,14 @@ test('a file name that cannot be an address, and a picture with no recipe', () =
   writeRecipe('Vanilla Syrup.md', SYRUP)
   fs.writeFileSync(path.join(folder, 'pictures', 'soup.webp'), '')
   expect(() => readRecipes(folder)).toThrow(/Vanilla Syrup\.md:1[^]*soup\.webp - No recipe/)
+})
+
+test('a picture with no small one stops the build', () => {
+  writeRecipe('vanilla-syrup.md', SYRUP)
+  fs.writeFileSync(path.join(folder, 'pictures', 'vanilla-syrup.webp'), '')
+  expect(() => readRecipes(folder)).toThrow(
+    'recipes/pictures/vanilla-syrup.webp - Its small one is missing.',
+  )
 })
 
 test('a recipe takes over the allergens of the recipe that it links to', () => {

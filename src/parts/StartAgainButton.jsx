@@ -1,4 +1,5 @@
-// Clears the ticks and brings the written servings back, for the next time somebody cooks this.
+// Clears the ticks and the servings that somebody chose, for the next time somebody cooks this. The page has the written
+// servings again, and for a dish on the shopping list those of the list, which stay as they are.
 // Until something else changes, the same button brings everything back.
 
 import { useState } from 'react'
