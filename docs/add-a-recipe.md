@@ -110,7 +110,7 @@ A note is for ideas and swaps. When it names a food of the table, the page puts 
 
 The page never says that a recipe is safe or free of something. The build stops at "without", "free", "safe" or "no milk" in `about`.
 
-A picture goes in `recipes/pictures/`, with the name of the recipe. `lentil-soup.webp` is a square picture of 960 pixels. The same one at 560 pixels goes in `recipes/pictures-small/`: the tiles use it, so the list loads fast. A recipe without one shows its name on a plain tile.
+A picture goes in `recipes/pictures/`, with the name of the recipe. `lentil-soup.webp` is a square picture of 960 pixels. The same one at 560 pixels goes in `recipes/pictures-small/`: the tiles use it, so the list loads fast. The build stops when it is missing. A recipe without one shows its name on a plain tile.
 
 The build reads every file and stops at a mistake:
 

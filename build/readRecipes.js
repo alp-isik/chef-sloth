@@ -54,13 +54,20 @@ function findCircleProblems(recipes) {
 }
 
 function findPictureProblems(folder, recipes) {
-  return fs
-    .readdirSync(path.join(folder, 'pictures'))
-    .filter((picture) => !recipes.some(({ slug }) => `${slug}.webp` === picture))
-    .map(
-      (picture) =>
+  return fs.readdirSync(path.join(folder, 'pictures')).flatMap((picture) => {
+    if (!recipes.some(({ slug }) => `${slug}.webp` === picture)) {
+      return [
         `recipes/pictures/${picture} - No recipe has this name. A picture has the name of its recipe and ends in .webp.`,
-    )
+      ]
+    }
+    // Without it, the tile loads the large picture.
+    if (!fs.existsSync(path.join(folder, 'pictures-small', picture))) {
+      return [
+        `recipes/pictures/${picture} - Its small one is missing. Put the same picture at 560 pixels in recipes/pictures-small/, with the same name.`,
+      ]
+    }
+    return []
+  })
 }
 
 // A food that is only in a step is not in the ingredients, so its allergens would give no warning.
