@@ -3,16 +3,16 @@
 // Every other recipe is a page with one version.
 
 import { listFacts } from './amounts/servings.js'
-import { CHOICES, FLAVORS } from './kinds.js'
+import { DRINK_CHOICES, FLAVORS } from './kinds.js'
 
 const FIELDS = [
-  { field: 'choice', label: 'Kind', order: CHOICES },
+  { field: 'choice', label: 'Kind', order: DRINK_CHOICES },
   { field: 'flavor', label: 'Flavor', order: FLAVORS },
 ]
 
 function compareVersions(a, b) {
   return (
-    CHOICES.indexOf(a.choice) - CHOICES.indexOf(b.choice) ||
+    DRINK_CHOICES.indexOf(a.choice) - DRINK_CHOICES.indexOf(b.choice) ||
     FLAVORS.indexOf(a.flavor) - FLAVORS.indexOf(b.flavor)
   )
 }
@@ -37,7 +37,7 @@ export function groupByPage(recipes) {
 }
 
 // The rows of buttons above a recipe. Each button leads to the version that differs only in that field.
-export function listChoices(versions, chosen) {
+export function listVersionButtons(versions, chosen) {
   return FIELDS.filter(({ field }) => chosen[field] !== '').map(({ field, label, order }) => ({
     label,
     options: order.flatMap((value) => {

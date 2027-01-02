@@ -3,7 +3,7 @@ import { readRecipes } from '../build/readRecipes.js'
 import { ALLERGENS } from './allergens.js'
 import { listTraces, listWarnings } from './allergyWarnings.js'
 import { groupByPage, pageKey, tileOf } from './drinkVersions.js'
-import { isInFilter } from './kinds.js'
+import { isInFilter } from './filters.js'
 import { addPick, listCandidates, listRoll, pickNext } from './pickForMe.js'
 
 const recipes = readRecipes('recipes').map((recipe) => ({ ...recipe, picture: '' }))

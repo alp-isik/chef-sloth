@@ -1,7 +1,7 @@
 // Checks the drinks that share a page. Its versions must fit together: each button leads to exactly one recipe.
 // Each check gets the `page` with its `versions`, and calls addProblem(recipe, message) for what is wrong.
 
-import { CHOICES, FLAVORS } from '../src/kinds.js'
+import { DRINK_CHOICES, FLAVORS } from '../src/kinds.js'
 
 // The buttons of a version in words: "Iced, Vanilla".
 const buttonsOf = ({ choice, flavor }) => [choice, flavor].filter(Boolean).join(', ')
@@ -55,7 +55,7 @@ function findUnevenFields(versions) {
 // Each choice comes in each flavor of the page. Else a button has no recipe to open.
 function checkEachButton({ page, versions }, addProblem) {
   const [first] = versions
-  const choices = CHOICES.filter((choice) => versions.some((each) => each.choice === choice))
+  const choices = DRINK_CHOICES.filter((choice) => versions.some((each) => each.choice === choice))
   const flavors = FLAVORS.filter((flavor) => versions.some((each) => each.flavor === flavor))
   for (const choice of choices) {
     for (const flavor of flavors) {

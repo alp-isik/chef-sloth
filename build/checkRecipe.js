@@ -3,7 +3,7 @@
 
 import { ALLERGENS } from '../src/allergens.js'
 import { MOST_SERVINGS } from '../src/amounts/servings.js'
-import { CHOICES, FLAVORS, GROUPS, isSyrup, KINDS } from '../src/kinds.js'
+import { DRINK_CHOICES, FLAVORS, GROUPS, isSyrup, KINDS } from '../src/kinds.js'
 import { findOptionalsNotInSteps } from './optionalSteps.js'
 import { readFoods } from './readFoods.js'
 import { findFixedCounts, findGrowingSizes, hasBadBrackets } from './stepAmounts.js'
@@ -137,7 +137,7 @@ function checkVersion({ fields }, addProblem) {
     )
   }
   for (const [field, values] of [
-    ['choice', CHOICES],
+    ['choice', DRINK_CHOICES],
     ['flavor', FLAVORS],
   ]) {
     if (!fields[field]) {

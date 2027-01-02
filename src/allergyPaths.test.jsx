@@ -8,7 +8,7 @@ import { readFoods } from '../build/readFoods.js'
 import { ALLERGENS, NUTS } from './allergens.js'
 import { App } from './App.jsx'
 import { groupByPage, tileOf } from './drinkVersions.js'
-import { listKinds } from './kinds.js'
+import { listFilters } from './filters.js'
 import { STOPS } from './laziness.js'
 import { AllergyWarning } from './parts/AllergyWarning.jsx'
 import { RecipeTile } from './parts/RecipeTile.jsx'
@@ -42,7 +42,7 @@ vi.mock('./browser/useScreenOn.js', () => ({ useScreenOn: () => '' }))
 const bySlug = new Map(recipes.map((recipe) => [recipe.slug, recipe]))
 const pages = groupByPage(recipes)
 const tiles = pages.map((page) => tileOf(page))
-const kinds = listKinds(pages)
+const filters = listFilters(pages)
 
 beforeEach(() => {
   browser.address = null
@@ -94,8 +94,8 @@ function expectFittingTiles(html, id) {
   return found.length
 }
 
-test.each(ALLERGENS)('%s: the list, with each kind and each stop of the slider', (id) => {
-  for (const { kind, group } of kinds) {
+test.each(ALLERGENS)('%s: the list, with each filter and each stop of the slider', (id) => {
+  for (const { kind, group } of filters) {
     for (const { minutes } of STOPS) {
       expectFittingTiles(open('', { kind, group, lazy: minutes }, id), id)
     }

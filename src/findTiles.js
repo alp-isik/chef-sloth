@@ -5,7 +5,7 @@
 
 import { listFitting, listInTheDish } from './allergyWarnings.js'
 import { tileOf } from './drinkVersions.js'
-import { isInFilter } from './kinds.js'
+import { isInFilter } from './filters.js'
 import { fitsLaziness } from './laziness.js'
 import { searchRecipes } from './search.js'
 import { fitsTried } from './tried.js'
@@ -17,7 +17,7 @@ function listFound({ versions }, { query, lazy, tried }) {
   )
 }
 
-// The pages with something left for this person, for the numbers on the buttons of the kinds.
+// The pages with something left for this person, for the numbers on the filters.
 export function listFittingPages(pages, { allergies, ...choices }) {
   return pages.filter((page) => listFitting(listFound(page, choices), allergies).length > 0)
 }

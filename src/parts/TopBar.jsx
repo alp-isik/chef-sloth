@@ -10,12 +10,12 @@ import { SearchIcon } from './icons.jsx'
 import { ShoppingLink } from './ShoppingLink.jsx'
 import { ThemeButton } from './ThemeButton.jsx'
 
-// `chosenKind` is null on a page that is not the list. `choices` are { query, lazy, tried }, see choices.js.
+// `chosenFilter` is null on a page that is not the list. `choices` are { query, lazy, tried }, see choices.js.
 export function TopBar({
   isWide,
   hasMenu,
-  kinds,
-  chosenKind,
+  filters,
+  chosenFilter,
   choices,
   isList,
   isShopping,
@@ -33,7 +33,7 @@ export function TopBar({
         {!hasMenu && <BookName />}
         <form role="search" className="search" onSubmit={handleSubmit}>
           <SearchIcon />
-          {/* A new search always goes over the whole book, so it leaves the chosen kind. */}
+          {/* A new search always goes over the whole book, so it leaves the chosen filter. */}
           <input
             type="search"
             aria-label="Search a recipe, a tag or an ingredient"
@@ -55,7 +55,12 @@ export function TopBar({
       </div>
       {!isWide && (
         <nav aria-label="Kinds">
-          <FilterRow filters={kinds} chosen={chosenKind} choices={choices} onChange={onChange} />
+          <FilterRow
+            filters={filters}
+            chosen={chosenFilter}
+            choices={choices}
+            onChange={onChange}
+          />
         </nav>
       )}
     </header>

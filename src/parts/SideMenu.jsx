@@ -38,7 +38,7 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
     }
   }, [open?.label])
 
-  const markOf = (filter) => {
+  const ariaCurrentOf = (filter) => {
     if (filter === open) {
       return 'page'
     }
@@ -50,7 +50,7 @@ export function SideMenu({ filters, chosen, choices, onChange }) {
       filter={filter}
       // A second press on the open one takes it off: all recipes show again.
       next={filter === open ? words[0] : filter}
-      mark={markOf(filter)}
+      ariaCurrent={ariaCurrentOf(filter)}
       choices={choices}
       onChange={onChange}
     >

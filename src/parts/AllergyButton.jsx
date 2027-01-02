@@ -19,7 +19,7 @@ const IN_THE_BOOK = new Set(
 const NUTS_IN_THE_BOOK = NUTS.filter((id) => IN_THE_BOOK.has(id))
 const OTHERS_IN_THE_BOOK = OTHER_ALLERGENS.filter((id) => IN_THE_BOOK.has(id))
 
-function Choice({ name, isPicked, onChange }) {
+function TickBox({ name, isPicked, onChange }) {
   return (
     <label>
       <input type="checkbox" checked={isPicked} onChange={onChange} />
@@ -55,9 +55,9 @@ export function AllergyButton() {
     setAllergies(isAllNuts ? others : [...others, ...NUTS])
   }
 
-  const listChoices = (ids) =>
+  const listTickBoxes = (ids) =>
     ids.map((id) => (
-      <Choice key={id} name={id} isPicked={allergies.includes(id)} onChange={() => toggle(id)} />
+      <TickBox key={id} name={id} isPicked={allergies.includes(id)} onChange={() => toggle(id)} />
     ))
 
   return (
@@ -98,14 +98,14 @@ export function AllergyButton() {
         </p>
         <fieldset>
           <legend>Nuts</legend>
-          <div className="choices">
-            <Choice name="All nuts" isPicked={isAllNuts} onChange={toggleAllNuts} />
-            {listChoices(NUTS_IN_THE_BOOK)}
+          <div className="tick-boxes">
+            <TickBox name="All nuts" isPicked={isAllNuts} onChange={toggleAllNuts} />
+            {listTickBoxes(NUTS_IN_THE_BOOK)}
           </div>
         </fieldset>
         <fieldset>
           <legend>Other food</legend>
-          <div className="choices">{listChoices(OTHERS_IN_THE_BOOK)}</div>
+          <div className="tick-boxes">{listTickBoxes(OTHERS_IN_THE_BOOK)}</div>
         </fieldset>
         <form method="dialog" className="dialog-end">
           <p role="status" className={isKept ? 'text-muted' : undefined}>

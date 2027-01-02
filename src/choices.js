@@ -1,4 +1,4 @@
-// What a person chose above the list, next to the kind: { query, lazy, tried }.
+// What a person chose above the list, next to the filter (filters.js): { query, lazy, tried }.
 // - `query` is the text in the search.
 // - `lazy` is the stop of the slider (laziness.js).
 // - `tried` is the choice of "Tried or not" (tried.js).

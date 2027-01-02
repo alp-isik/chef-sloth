@@ -1,4 +1,4 @@
-// Opens the list and the recipes as a visitor: what "Tried or not" and the kinds show for an address, and what
+// Opens the list and the recipes as a visitor: what "Tried or not" and the filters show for an address, and what
 // each page says.
 
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -81,7 +81,7 @@ test('a search with a typing mistake says what it shows', () => {
   expect(tilesIn(html).length).toBeGreaterThan(0)
 })
 
-test('the links to the kinds keep it, next to the search and the slider', () => {
+test('the links of the filters keep it, next to the search and the slider', () => {
   const html = open('', 'tried=yes&lazy=20&q=chicken')
   expect(html).toContain('href="/?q=chicken&amp;lazy=20&amp;tried=yes&amp;kind=food"')
 })
@@ -93,7 +93,7 @@ const marked = (html) =>
   )
 // The buttons of the row under the words.
 const inRow = (html) =>
-  [...html.match(/<ul class="kinds sideways">(.*?)<\/ul>/)[1].matchAll(/<a [^>]*>([^<]+)</g)].map(
+  [...html.match(/<ul class="parts sideways">(.*?)<\/ul>/)[1].matchAll(/<a [^>]*>([^<]+)</g)].map(
     ([, label]) => label,
   )
 

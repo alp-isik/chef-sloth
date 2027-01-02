@@ -1,14 +1,14 @@
 // The versions of a drink, such as hot or iced, in quiet rows above its recipe. Each one is a link, so
 // it has an address of its own. The page stays where it is, and the focus on the link.
-// `onLeave` gets the one that opens.
+// `rows` come from listVersionButtons(), and `onLeave` gets the one that opens.
 
 import { replacePage } from '../browser/address.js'
 import { PageLink } from './PageLink.jsx'
 
-export function VersionPicker({ choices, onLeave }) {
+export function VersionPicker({ rows, onLeave }) {
   return (
     <div className="versions">
-      {choices.map(({ label, options }) => (
+      {rows.map(({ label, options }) => (
         <nav key={label} aria-label={label}>
           <ul>
             {options.map(({ value, slug, isChosen }) => (

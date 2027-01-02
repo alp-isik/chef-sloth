@@ -9,7 +9,7 @@ import { useMenuOpen } from './browser/useMenuOpen.js'
 import { NO_CHOICES, readChoices } from './choices.js'
 import { groupByPage } from './drinkVersions.js'
 import { listFittingPages } from './findTiles.js'
-import { chooseKind, listKinds } from './kinds.js'
+import { chooseFilter, listFilters } from './filters.js'
 import { NotFoundPage } from './pages/NotFoundPage.jsx'
 import { RecipeListPage } from './pages/RecipeListPage.jsx'
 import { RecipePage } from './pages/RecipePage.jsx'
@@ -43,9 +43,9 @@ export function App() {
   // list, so it hides them again, also when the same ones are picked once more.
   const [shownFor, setShownFor] = useState(null)
   const isShowingHidden = shownFor === allergies
-  const kinds = useMemo(
+  const filters = useMemo(
     () =>
-      listKinds(
+      listFilters(
         pages,
         listFittingPages(pages, {
           allergies: isShowingHidden ? [] : allergies,
@@ -56,8 +56,8 @@ export function App() {
       ),
     [allergies, isShowingHidden, searched, lazy, tried],
   )
-  const chosenKind = chooseKind(
-    kinds,
+  const chosenFilter = chooseFilter(
+    filters,
     search.get('kind') ?? '',
     search.get('group') ?? '',
     search.get('under') ?? '',
@@ -71,7 +71,7 @@ export function App() {
     }
   }, [slug, search])
 
-  // On the list, a search or another kind changes the address with no new step for the back button.
+  // On the list, a search or another filter changes the address with no new step for the back button.
   function showList(values) {
     if (!isList) {
       openPage(listPath(values))
@@ -86,8 +86,8 @@ export function App() {
       {isWide && <MenuButton isOpen={isMenuOpen} onChange={chooseMenuOpen} />}
       {hasMenu && (
         <SideMenu
-          filters={kinds}
-          chosen={isList ? chosenKind : null}
+          filters={filters}
+          chosen={isList ? chosenFilter : null}
           choices={choices}
           onChange={showList}
         />
@@ -96,8 +96,8 @@ export function App() {
         <TopBar
           isWide={isWide}
           hasMenu={hasMenu}
-          kinds={kinds}
-          chosenKind={isList ? chosenKind : null}
+          filters={filters}
+          chosenFilter={isList ? chosenFilter : null}
           choices={choices}
           isList={isList}
           isShopping={isShopping}
@@ -116,7 +116,7 @@ export function App() {
             pages={pages}
             choices={choices}
             searched={searched}
-            chosenKind={chosenKind}
+            chosenFilter={chosenFilter}
             onChange={showList}
             allergies={allergies}
             isShowingHidden={isShowingHidden}
