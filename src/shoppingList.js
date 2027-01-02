@@ -55,6 +55,9 @@ const PART_SEPARATOR = '|'
 // Another number of servings is another amount to buy, so it is another part, and its line loses the tick.
 const partId = ({ recipe, servings }, text) => [recipe.slug, servings, text].join(PART_SEPARATOR)
 
+// The id of a line that a person wrote.
+export const ownId = (text) => `own|${text}`
+
 export function withoutTicksOf(slug, ticked) {
   return ticked.filter((id) => !id.startsWith(slug + PART_SEPARATOR))
 }
